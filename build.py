@@ -25,6 +25,14 @@ REV = site["reviewed"].upper()
 SAFE = re.compile(r"^[a-z0-9]+$")
 RESERVED = {"max", "use"}
 
+
+def find(folder, name):
+    """Look in the folder first, then the repo root (files uploaded loose on GitHub end up there)."""
+    for base in (ROOT / folder, ROOT):
+        if (base / name).is_file():
+            return base / name
+    return None
+
 # ---------- logos: each file is embedded once as a CSS class, then reused ----------
 logo_css, logo_seen = [], {}
 
@@ -36,8 +44,8 @@ def logo(lid):
         cls = ""
         for stem in (lid, lid + "-tile"):
             for x in MIME:
-                p = ROOT / "logos" / f"{stem}{x}"
-                if p.is_file():
+                p = find("logos", f"{stem}{x}")
+                if p:
                     cls = re.sub(r"[^a-z0-9]", "", lid)
                     logo_css.append(f".L-{cls}{{background-image:url(data:{MIME[x]};base64,{b64(p)})}}")
                     if stem.endswith("-tile"):
@@ -158,8 +166,8 @@ for p in d["settings"]:
 hd.append('</div></section><section class="grp" id="h-brokers"><h2><span>Data brokers</span><span>get your details taken down</span></h2>')
 bs = d.get("broker_service")
 if bs:
-    wide = ROOT / "logos" / f'{bs.get("logo", "")}.png'
-    img = f'<img class="wide" src="data:image/png;base64,{b64(wide)}" alt="{e(bs["name"])}" height="24">' if wide.is_file() else f'<b>{e(bs["name"])}</b>'
+    wide = find("logos", f'{bs.get("logo", "")}.png')
+    img = f'<img class="wide" src="data:image/png;base64,{b64(wide)}" alt="{e(bs["name"])}" height="24">' if wide else f'<b>{e(bs["name"])}</b>'
     href, rel = (bs["ref"], "sponsored noreferrer noopener") if bs.get("ref") else (bs.get("url", "#"), "noreferrer noopener")
     hd.append(f'<article class="it feat">{img}<p class="ds">{e(bs["note"])}</p>'
               + tags([bs.get("cost", "Paid")], (REFTAG if bs.get("ref") else "") + f'<a class="go" href="{e(href)}" rel="{rel}">VISIT {e(bs["name"]).upper()} →</a>') + '</article>')
@@ -278,7 +286,7 @@ pick_css += [
 ]
 
 FONTS = "".join(
-    f'@font-face{{font-family:"{fam}";src:url(data:font/woff;base64,{b64(ROOT / "fonts" / (f + ".woff"))}) format("woff");font-weight:{w};font-display:swap}}'
+    f'@font-face{{font-family:"{fam}";src:url(data:font/woff;base64,{b64(find("fonts", f + ".woff"))}) format("woff");font-weight:{w};font-display:swap}}'
     for fam, f, w in [("Anon", "AnonymousPro-Regular", 400), ("Anon", "AnonymousPro-Bold", 700)])
 
 CSS = FONTS + (ROOT / "style.css").read_text() + "\n".join(route_css + pick_css + logo_css)
