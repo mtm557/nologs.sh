@@ -1,0 +1,1890 @@
+{
+  "site": {
+    "name": "nologs.sh",
+    "tagline": "Swap the apps that watch you for ones that don't, and know when one goes bad.",
+    "reviewed": "Nov 2026",
+    "repo": "#",
+    "onion": "",
+    "host_logs": "Fill in your host and how long it keeps server logs.",
+    "support": {
+      "buymeacoffee": "#",
+      "liberapay": "#",
+      "monero": ""
+    },
+    "referral_note": "Some links are referral links. They're marked, they never change what's recommended, and this site doesn't track who clicks.",
+    "newsletter": {
+      "action": "",
+      "method": "post",
+      "email_field": "email",
+      "note": "Set action to your list's signup URL (for example a self-hosted listmonk form) to switch signups on."
+    },
+    "about": {
+      "who": "Run independently by one person. Add a line about yourself here.",
+      "contact": ""
+    }
+  },
+  "categories": [
+    {
+      "id": "browser",
+      "name": "Browser",
+      "apps": [
+        {
+          "id": "chrome",
+          "name": "Chrome",
+          "by": "Google",
+          "collects": "Signing in syncs your history to Google, the largest ad company in the world.",
+          "source": "closed"
+        },
+        {
+          "id": "firefox",
+          "name": "Firefox",
+          "by": "Mozilla",
+          "collects": "Sends telemetry to Mozilla by default, and keeps adding AI features.",
+          "source": "open"
+        },
+        {
+          "id": "edge",
+          "name": "Edge",
+          "by": "Microsoft",
+          "collects": "Sends diagnostic and usage data to Microsoft by default.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Helium",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Chromium-based",
+            "Ad blocking built in",
+            "No telemetry"
+          ],
+          "id": "helium",
+          "url": "https://helium.computer",
+          "note": "Built on ungoogled-chromium, so your Chrome extensions still work, minus Google's tracking. Still in beta."
+        },
+        {
+          "name": "Waterfox",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Firefox-based",
+            "No telemetry",
+            "No AI features"
+          ],
+          "id": "waterfox",
+          "based": "United Kingdom",
+          "url": "https://www.waterfox.com",
+          "note": "Firefox without the telemetry, sponsored content or AI. Independent again since 2023."
+        },
+        {
+          "name": "LibreWolf",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Firefox-based",
+            "No telemetry",
+            "uBlock Origin built in"
+          ],
+          "id": "librewolf",
+          "url": "https://librewolf.net",
+          "note": "Firefox with the telemetry stripped out and strict privacy defaults. Ships with uBlock Origin."
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "apps": [
+        {
+          "id": "google",
+          "name": "Google Search",
+          "by": "Google",
+          "collects": "Searches are tied to your account and used to target ads.",
+          "source": "closed"
+        },
+        {
+          "id": "bing",
+          "name": "Bing",
+          "by": "Microsoft",
+          "collects": "Searches feed Microsoft's ad network.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "DuckDuckGo",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "closed",
+          "tags": [
+            "No search history kept",
+            "Built-in tracker blocking"
+          ],
+          "id": "duckduckgo",
+          "based": "United States",
+          "url": "https://duckduckgo.com",
+          "note": "The easiest swap. Searches aren't tied to a profile and there's no account."
+        },
+        {
+          "name": "Startpage",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "closed",
+          "tags": [
+            "Google results, privately"
+          ],
+          "id": "startpage",
+          "based": "Netherlands",
+          "url": "https://www.startpage.com",
+          "note": "Google's results without Google knowing it's you. Handy if you miss Google's quality."
+        },
+        {
+          "name": "Brave Search",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "closed",
+          "tags": [
+            "Its own index"
+          ],
+          "id": "bravesearch",
+          "url": "https://search.brave.com",
+          "note": "Runs on its own web index instead of renting Google's or Bing's."
+        },
+        {
+          "name": "Kagi",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Paid",
+          "source": "closed",
+          "tags": [
+            "No ads",
+            "You pay, so you're not the product"
+          ],
+          "id": "kagi",
+          "url": "https://kagi.com",
+          "note": "A paid search engine with no ads and no tracking. The business model is your subscription."
+        },
+        {
+          "name": "SearXNG",
+          "level": "max",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Metasearch"
+          ],
+          "id": "searxng",
+          "url": "https://docs.searxng.org",
+          "note": "Run your own search engine that queries many engines at once without revealing who you are."
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "name": "Email",
+      "apps": [
+        {
+          "id": "gmail",
+          "name": "Gmail",
+          "by": "Google",
+          "collects": "Your mail sits on Google's servers without end-to-end encryption.",
+          "source": "closed"
+        },
+        {
+          "id": "outlook",
+          "name": "Outlook",
+          "by": "Microsoft",
+          "collects": "Free accounts show ads and store mail without end-to-end encryption.",
+          "source": "closed"
+        },
+        {
+          "id": "yahoomail",
+          "name": "Yahoo Mail",
+          "by": "Yahoo",
+          "collects": "Free accounts show ads, and mail isn't end-to-end encrypted.",
+          "source": "closed",
+          "abbr": "Y!"
+        },
+        {
+          "id": "icloudmail",
+          "name": "iCloud Mail",
+          "by": "Apple",
+          "collects": "Not end-to-end encrypted, even with Advanced Data Protection on.",
+          "source": "closed",
+          "logo_mono": true
+        }
+      ],
+      "alts": [
+        {
+          "name": "Proton Mail",
+          "level": "basic",
+          "effort": "medium",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Audited"
+          ],
+          "id": "protonmail",
+          "based": "Switzerland",
+          "url": "https://proton.me/mail",
+          "note": "Encrypted email from the team behind Proton VPN. Free plan, easy import from Gmail."
+        },
+        {
+          "name": "Tuta",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Encrypts subject lines"
+          ],
+          "id": "tuta",
+          "based": "Germany",
+          "url": "https://tuta.com",
+          "note": "Encrypts more than most, including subject lines and your calendar."
+        },
+        {
+          "name": "Fastmail",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Paid",
+          "source": "closed",
+          "tags": [
+            "No ads",
+            "Custom domains",
+            "Masked email"
+          ],
+          "id": "fastmail",
+          "based": "Australia",
+          "url": "https://www.fastmail.com",
+          "note": "Fast, polished paid email with no ads or tracking. Not end-to-end encrypted, so it trades some privacy for convenience."
+        }
+      ]
+    },
+    {
+      "id": "messaging",
+      "name": "Messaging",
+      "apps": [
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "by": "Meta",
+          "collects": "Messages are encrypted, but who you talk to, and when, goes to Meta.",
+          "logo_mono": true,
+          "source": "closed"
+        },
+        {
+          "id": "messenger",
+          "name": "Messenger",
+          "by": "Meta",
+          "collects": "Tied to your Facebook identity and its ad profile.",
+          "source": "closed"
+        },
+        {
+          "id": "imessage",
+          "name": "iMessage",
+          "by": "Apple",
+          "collects": "Encrypted between Apple devices, but iCloud backups aren't unless you turn on Advanced Data Protection.",
+          "source": "closed",
+          "logo_mono": true
+        },
+        {
+          "id": "sms",
+          "name": "Text messages",
+          "by": "Your carrier",
+          "collects": "SMS isn't encrypted, so your carrier can read and store every text.",
+          "abbr": "SMS"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Signal",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Audited",
+            "Non-profit"
+          ],
+          "id": "signal",
+          "based": "United States",
+          "url": "https://signal.org",
+          "note": "Encrypted texts, calls and groups that everyone can use. Even Signal can't see who you talk to."
+        },
+        {
+          "name": "Session",
+          "level": "max",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "No phone number",
+            "Onion routing",
+            "End-to-end encrypted"
+          ],
+          "id": "session",
+          "based": "Switzerland",
+          "url": "https://getsession.org",
+          "note": "Sign up with no phone number or email. Messages travel through an onion-routed network, so no one sees who's talking."
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Cloud storage",
+      "apps": [
+        {
+          "id": "gdrive",
+          "name": "Google Drive",
+          "by": "Google",
+          "collects": "Files aren't end-to-end encrypted, so Google can scan them.",
+          "source": "closed"
+        },
+        {
+          "id": "dropbox",
+          "name": "Dropbox",
+          "by": "Dropbox",
+          "collects": "Files aren't end-to-end encrypted by default.",
+          "logo_mono": true,
+          "source": "closed"
+        },
+        {
+          "id": "onedrive",
+          "name": "OneDrive",
+          "by": "Microsoft",
+          "collects": "Files aren't end-to-end encrypted.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Proton Drive",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Audited"
+          ],
+          "id": "protondrive",
+          "based": "Switzerland",
+          "url": "https://proton.me/drive",
+          "note": "Encrypted cloud storage that feels like Google Drive, with apps on every platform."
+        },
+        {
+          "name": "Filen",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted"
+          ],
+          "id": "filen",
+          "based": "Germany",
+          "url": "https://filen.io",
+          "note": "Encrypted cloud storage with a generous free plan and lifetime deals."
+        },
+        {
+          "name": "Syncthing",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Peer-to-peer",
+            "No cloud"
+          ],
+          "id": "syncthing",
+          "url": "https://syncthing.net",
+          "note": "Syncs folders straight between your own devices. Your files never sit on anyone else's server."
+        },
+        {
+          "name": "Nextcloud",
+          "level": "max",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Files, calendar and contacts"
+          ],
+          "id": "nextcloud",
+          "based": "Germany",
+          "url": "https://nextcloud.com",
+          "note": "Your own Google Drive on your own server, with files, calendar, contacts and more."
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "name": "Docs",
+      "apps": [
+        {
+          "id": "gdocs",
+          "name": "Google Docs",
+          "by": "Google",
+          "collects": "Documents are stored where Google can read them.",
+          "source": "closed"
+        },
+        {
+          "id": "m365",
+          "name": "Microsoft 365",
+          "by": "Microsoft",
+          "collects": "Documents are stored where Microsoft can read them.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "LibreOffice",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "Opens Word and Excel files"
+          ],
+          "id": "libreoffice",
+          "url": "https://www.libreoffice.org",
+          "note": "A full office suite on your computer. Writer, Calc and Impress open your existing Office files."
+        },
+        {
+          "name": "Proton Docs",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Real-time collaboration"
+          ],
+          "id": "protondocs",
+          "based": "Switzerland",
+          "url": "https://proton.me/drive/docs",
+          "note": "Google Docs-style editing and sharing, but encrypted so Proton can't read your documents."
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "Notes",
+      "apps": [
+        {
+          "id": "gkeep",
+          "name": "Google Keep",
+          "by": "Google",
+          "collects": "Notes aren't end-to-end encrypted.",
+          "source": "closed"
+        },
+        {
+          "id": "evernote",
+          "name": "Evernote",
+          "by": "Bending Spoons",
+          "collects": "Notes aren't end-to-end encrypted.",
+          "logo_mono": true,
+          "source": "closed"
+        },
+        {
+          "id": "notion",
+          "name": "Notion",
+          "by": "Notion Labs",
+          "collects": "Your pages live on Notion's servers without end-to-end encryption.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Standard Notes",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Audited"
+          ],
+          "id": "standardnotes",
+          "url": "https://standardnotes.com",
+          "note": "Simple encrypted notes that sync everywhere. Built to last, with a plain, focused editor."
+        },
+        {
+          "name": "Privacy Notes",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "Encrypted vault",
+            "Burn after reading",
+            "Optional encrypted sync"
+          ],
+          "id": "privacynotes",
+          "based": "Switzerland",
+          "url": "https://privacynotes.app",
+          "note": "A Markdown editor with a secret vault. Notes are encrypted on your device before any optional sync."
+        },
+        {
+          "name": "Obsidian",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "closed",
+          "hosting": "offline",
+          "tags": [
+            "Plain Markdown files",
+            "Optional encrypted sync"
+          ],
+          "id": "obsidian",
+          "url": "https://obsidian.md",
+          "note": "Your notes are plain files on your own device. Nothing leaves it unless you turn on sync."
+        },
+        {
+          "name": "Anytype",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Freemium",
+          "source": "available",
+          "hosting": "offline",
+          "tags": [
+            "Local-first",
+            "End-to-end encrypted",
+            "Notion-style"
+          ],
+          "id": "anytype",
+          "based": "Switzerland",
+          "url": "https://anytype.io",
+          "note": "The closest thing to Notion that keeps your data on your devices. Source code is public, but under its own license."
+        }
+      ]
+    },
+    {
+      "id": "photos",
+      "name": "Photos",
+      "apps": [
+        {
+          "id": "gphotos",
+          "name": "Google Photos",
+          "by": "Google",
+          "collects": "Photos are analysed for faces, places and objects.",
+          "source": "closed"
+        },
+        {
+          "id": "icloudphotos",
+          "name": "iCloud Photos",
+          "by": "Apple",
+          "collects": "End-to-end encrypted only if you turn on Advanced Data Protection.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Photos pick 1",
+          "level": "basic",
+          "effort": "medium",
+          "cost": "Freemium",
+          "tags": [
+            "End-to-end encrypted"
+          ]
+        },
+        {
+          "name": "Photos pick 2",
+          "level": "max",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "apps": [
+        {
+          "id": "gcal",
+          "name": "Google Calendar",
+          "by": "Google",
+          "collects": "Where you'll be, and with whom, stored readable by Google.",
+          "source": "closed"
+        },
+        {
+          "id": "outlookcal",
+          "name": "Outlook Calendar",
+          "by": "Microsoft",
+          "collects": "Events stored without end-to-end encryption.",
+          "source": "closed"
+        },
+        {
+          "id": "applecal",
+          "name": "Apple Calendar",
+          "by": "Apple",
+          "collects": "iCloud calendars are end-to-end encrypted only with Advanced Data Protection on.",
+          "source": "closed",
+          "logo_mono": true
+        }
+      ],
+      "alts": [
+        {
+          "name": "Proton Calendar",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted"
+          ],
+          "id": "protoncal",
+          "based": "Switzerland",
+          "url": "https://proton.me/calendar",
+          "note": "Encrypted events, invites and sharing. Comes free with a Proton account."
+        },
+        {
+          "name": "EteSync",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Freemium",
+          "source": "open",
+          "hosting": "canselfhost",
+          "tags": [
+            "End-to-end encrypted",
+            "Calendars, contacts and tasks"
+          ],
+          "id": "etesync",
+          "url": "https://www.etesync.com",
+          "note": "Encrypted sync for calendars, contacts and tasks. Use their service or run your own server."
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "name": "Maps",
+      "apps": [
+        {
+          "id": "gmaps",
+          "name": "Google Maps",
+          "by": "Google",
+          "collects": "Trips and searches build a location profile tied to your account.",
+          "source": "closed"
+        },
+        {
+          "id": "waze",
+          "name": "Waze",
+          "by": "Google",
+          "collects": "Shares your live location while you drive.",
+          "source": "closed"
+        },
+        {
+          "id": "applemaps",
+          "name": "Apple Maps",
+          "by": "Apple",
+          "collects": "Better than most, but your trips still run through Apple's servers.",
+          "source": "closed",
+          "logo_mono": true
+        }
+      ],
+      "alts": [
+        {
+          "name": "Organic Maps",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "No ads",
+            "No tracking"
+          ],
+          "id": "organicmaps",
+          "url": "https://organicmaps.app",
+          "note": "Download maps once and navigate fully offline. Great for hiking and travel."
+        },
+        {
+          "name": "OpenStreetMap",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Community-made map"
+          ],
+          "id": "osm",
+          "url": "https://www.openstreetmap.org",
+          "note": "The free, community-built map behind many private map apps. Browse it in any browser."
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media server",
+      "apps": [
+        {
+          "id": "plex",
+          "name": "Plex",
+          "by": "Plex",
+          "collects": "Needs a Plex account to stream your own files, and was breached in 2022 and again in 2025.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Jellyfin",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "No account with anyone",
+            "No tracking"
+          ],
+          "id": "jellyfin",
+          "url": "https://jellyfin.org",
+          "note": "Streams your own movies, shows and music from your own machine. Every feature is free."
+        }
+      ]
+    },
+    {
+      "id": "passwords",
+      "name": "Passwords",
+      "apps": [
+        {
+          "id": "lastpass",
+          "name": "LastPass",
+          "by": "LastPass",
+          "collects": "Encrypted customer vaults were stolen in a 2022 breach.",
+          "source": "closed"
+        },
+        {
+          "id": "chromepw",
+          "name": "Chrome passwords",
+          "by": "Google",
+          "collects": "Ties every password to your Google account.",
+          "source": "closed"
+        },
+        {
+          "id": "nordpass",
+          "name": "NordPass",
+          "by": "Nord Security",
+          "collects": "Closed source, from the same company as NordVPN.",
+          "source": "closed",
+          "abbr": "NP"
+        },
+        {
+          "id": "keeper",
+          "name": "Keeper",
+          "by": "Keeper Security",
+          "collects": "Closed source, so you can't check how your vault is handled.",
+          "source": "closed",
+          "abbr": "Ke"
+        },
+        {
+          "id": "dashlane",
+          "name": "Dashlane",
+          "by": "Dashlane",
+          "collects": "Closed-source apps, so you have to take its security on trust.",
+          "source": "closed",
+          "abbr": "Da"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Bitwarden",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "hosting": "canselfhost",
+          "tags": [
+            "Audited",
+            "End-to-end encrypted"
+          ],
+          "id": "bitwarden",
+          "based": "United States",
+          "url": "https://bitwarden.com",
+          "note": "Works on every device and browser, with a generous free plan. You can also run your own server."
+        },
+        {
+          "name": "Proton Pass",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Email aliases",
+            "Audited"
+          ],
+          "id": "protonpass",
+          "based": "Switzerland",
+          "url": "https://proton.me/pass",
+          "note": "Passwords, passkeys and hide-my-email aliases in one encrypted app."
+        },
+        {
+          "name": "KeePassXC",
+          "level": "max",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "Local vault file",
+            "No account"
+          ],
+          "id": "keepassxc",
+          "url": "https://keepassxc.org",
+          "note": "Your vault is one encrypted file on your computer. No cloud and no account, so you choose how to sync it."
+        }
+      ]
+    },
+    {
+      "id": "twofa",
+      "name": "2FA codes",
+      "apps": [
+        {
+          "id": "gauth",
+          "name": "Google Authenticator",
+          "by": "Google",
+          "collects": "Cloud sync backs your codes up to your Google account.",
+          "source": "closed"
+        },
+        {
+          "id": "authy",
+          "name": "Authy",
+          "by": "Twilio",
+          "collects": "Needs your phone number; Twilio leaked 33 million numbers in 2024.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "OTP Auth",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "closed",
+          "hosting": "offline",
+          "tags": [
+            "Collects no data",
+            "Encrypted backups"
+          ],
+          "id": "otpauth",
+          "platforms": [
+            "iOS"
+          ],
+          "url": "https://apps.apple.com/app/id659877384",
+          "note": "Polished authenticator for iPhone, iPad and Mac. The developer collects no data."
+        },
+        {
+          "name": "Aegis",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "Encrypted vault",
+            "Encrypted backups"
+          ],
+          "id": "aegis",
+          "platforms": [
+            "Android"
+          ],
+          "url": "https://getaegis.app",
+          "note": "Keeps your codes in an encrypted vault on your phone, with no account or cloud."
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "name": "VPN",
+      "apps": [
+        {
+          "id": "nordvpn",
+          "name": "NordVPN",
+          "by": "Nord Security",
+          "collects": "A VPN moves your trust from your ISP to the VPN company.",
+          "source": "closed"
+        },
+        {
+          "id": "surfshark",
+          "name": "Surfshark",
+          "by": "Surfshark",
+          "collects": "A VPN moves your trust from your ISP to the VPN company.",
+          "source": "closed",
+          "logo_mono": true
+        },
+        {
+          "id": "expressvpn",
+          "name": "ExpressVPN",
+          "by": "Kape",
+          "collects": "A VPN moves your trust from your ISP to the VPN company.",
+          "source": "closed"
+        },
+        {
+          "id": "pia",
+          "name": "Private Internet Access",
+          "by": "Kape",
+          "collects": "A VPN moves your trust from your ISP to the VPN company.",
+          "source": "closed",
+          "abbr": "PIA"
+        },
+        {
+          "id": "tunnelbear",
+          "name": "TunnelBear",
+          "by": "McAfee",
+          "collects": "Owned by McAfee, so your trust shifts to a big security company.",
+          "source": "closed",
+          "abbr": "TB"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Proton VPN",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "Audited",
+            "Unlimited free plan"
+          ],
+          "id": "protonvpn",
+          "based": "Switzerland",
+          "url": "https://protonvpn.com",
+          "note": "A free plan with no data cap, from the makers of Proton Mail."
+        },
+        {
+          "name": "Windscribe",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "Audited",
+            "Free plan"
+          ],
+          "id": "windscribe",
+          "based": "Canada",
+          "url": "https://windscribe.com",
+          "note": "Every app is open source, with a free plan and a built-in tracker blocker."
+        },
+        {
+          "name": "IVPN",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Paid",
+          "source": "open",
+          "tags": [
+            "Audited",
+            "No email needed",
+            "Accepts cash"
+          ],
+          "id": "ivpn",
+          "based": "Gibraltar",
+          "url": "https://www.ivpn.net",
+          "note": "Sign up without an email address and pay in cash or Monero if you like."
+        },
+        {
+          "name": "AirVPN",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Paid",
+          "source": "open",
+          "tags": [
+            "Port forwarding"
+          ],
+          "id": "airvpn",
+          "based": "Italy",
+          "url": "https://airvpn.org",
+          "note": "Run by privacy activists, with an open-source client and deep settings for power users."
+        }
+      ]
+    },
+    {
+      "id": "dns",
+      "name": "ISP snooping",
+      "apps": [
+        {
+          "id": "isp",
+          "name": "Your internet provider",
+          "by": "Your ISP",
+          "collects": "Can see every site you visit, and in some countries is allowed to sell what it learns.",
+          "abbr": "ISP"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Use a VPN",
+          "link": true,
+          "level": "basic",
+          "label": "See VPN",
+          "note": "A trusted VPN hides your browsing from your internet provider. Pick one from the VPN section."
+        }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "name": "Keyboard",
+      "apps": [
+        {
+          "id": "gboard",
+          "name": "Gboard",
+          "by": "Google",
+          "collects": "Typing data can be used to improve Google's predictions.",
+          "source": "closed"
+        },
+        {
+          "id": "swiftkey",
+          "name": "SwiftKey",
+          "by": "Microsoft",
+          "collects": "Typing data can be sent to Microsoft to improve predictions.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Keyboard pick 1",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "No network access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI assistant",
+      "apps": [
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT",
+          "by": "OpenAI",
+          "collects": "Chats can be used to train models unless you opt out.",
+          "logo_mono": true,
+          "source": "closed"
+        },
+        {
+          "id": "gemini",
+          "name": "Gemini",
+          "by": "Google",
+          "collects": "Chats can be reviewed and used for training unless you opt out.",
+          "source": "closed"
+        },
+        {
+          "id": "claude",
+          "name": "Claude",
+          "by": "Anthropic",
+          "collects": "Chats can be used to train models unless you opt out.",
+          "source": "closed"
+        },
+        {
+          "id": "metaai",
+          "name": "Meta AI",
+          "by": "Meta",
+          "collects": "Since December 2025 your chats shape the ads you see, with no opt-out in most countries.",
+          "source": "closed",
+          "abbr": "MA"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Euria",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "closed",
+          "tags": [
+            "Open-source models",
+            "Hosted in Switzerland"
+          ],
+          "id": "euria",
+          "based": "Switzerland",
+          "url": "https://www.infomaniak.com/en/euria",
+          "note": "Free assistant from Infomaniak. Your chats stay in its Swiss data centres and only serve your request."
+        },
+        {
+          "name": "Ensu by Ente",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "No account",
+            "Runs on your device"
+          ],
+          "id": "ensu",
+          "url": "https://ente.com/ensu",
+          "note": "A ChatGPT-style app that runs a model on your own phone or computer. Nothing you type leaves the device."
+        },
+        {
+          "name": "Ollama",
+          "level": "max",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "Runs on your computer",
+            "Pick any open model"
+          ],
+          "id": "ollama",
+          "url": "https://ollama.com",
+          "note": "Download open models and run them on your own machine, then plug them into the apps you use."
+        }
+      ]
+    },
+    {
+      "id": "torrents",
+      "name": "Torrents",
+      "apps": [
+        {
+          "id": "utorrent",
+          "name": "uTorrent",
+          "by": "Rainberry",
+          "collects": "Ad-supported, and once bundled a cryptocurrency miner with its installer.",
+          "source": "closed"
+        },
+        {
+          "id": "bittorrent",
+          "name": "BitTorrent",
+          "by": "Rainberry",
+          "collects": "Ad-supported client from the same company as uTorrent.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "qBittorrent",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "No ads",
+            "Built-in search"
+          ],
+          "id": "qbittorrent",
+          "url": "https://www.qbittorrent.org",
+          "note": "The clean, ad-free torrent client. Everything uTorrent does, without the junk."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Code editor",
+      "apps": [
+        {
+          "id": "vscode",
+          "name": "VS Code",
+          "by": "Microsoft",
+          "collects": "Microsoft's build sends telemetry by default, on top of the open-source core.",
+          "source": "mixed",
+          "abbr": "VS"
+        },
+        {
+          "id": "cursor",
+          "name": "Cursor",
+          "by": "Anysphere",
+          "collects": "Sends your code to its servers to power the AI features.",
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Zed",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Written in Rust",
+            "AI optional",
+            "Works with local models"
+          ],
+          "id": "zed",
+          "url": "https://zed.dev",
+          "note": "A fast, open-source editor. AI is optional, and you can point it at models running on your own machine."
+        }
+      ]
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop OS",
+      "apps": [
+        {
+          "id": "windows",
+          "name": "Windows",
+          "by": "Microsoft",
+          "collects": "Sends diagnostic data to Microsoft that Home editions can't fully turn off, and shows ads in Start.",
+          "source": "closed"
+        },
+        {
+          "id": "macos",
+          "name": "macOS",
+          "by": "Apple",
+          "collects": "Closed source, so you can't check what it sends, and many features run through your Apple Account.",
+          "source": "closed",
+          "logo_mono": true
+        }
+      ],
+      "alts": [
+        {
+          "name": "Fedora",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Everyday"
+          ],
+          "id": "fedora",
+          "url": "https://fedoraproject.org",
+          "note": "Polished, up to date and backed by a big community. A good first Linux."
+        },
+        {
+          "name": "Debian",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Everyday"
+          ],
+          "id": "debian",
+          "url": "https://www.debian.org",
+          "note": "Rock-solid and run entirely by volunteers. Changes slowly, by design."
+        },
+        {
+          "name": "PureOS",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Everyday",
+            "Free software only"
+          ],
+          "id": "pureos",
+          "url": "https://pureos.net",
+          "note": "Made by Purism with privacy-first defaults and only free software."
+        },
+        {
+          "name": "Arch Linux",
+          "level": "better",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Everyday",
+            "Rolling release"
+          ],
+          "id": "arch",
+          "url": "https://archlinux.org",
+          "note": "Build your system piece by piece. Total control, but you set up everything."
+        },
+        {
+          "name": "Tails",
+          "level": "max",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "Anonymity",
+            "Forgets everything"
+          ],
+          "id": "tails",
+          "url": "https://tails.net",
+          "note": "Boots from a USB stick, sends everything through Tor and leaves no trace when you shut down."
+        },
+        {
+          "name": "Whonix",
+          "level": "max",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Anonymity",
+            "Tor only"
+          ],
+          "id": "whonix",
+          "url": "https://www.whonix.org",
+          "note": "Runs in virtual machines and forces every connection through Tor, so apps can't leak your real IP."
+        },
+        {
+          "name": "Qubes OS",
+          "level": "max",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Isolation"
+          ],
+          "id": "qubes",
+          "url": "https://www.qubes-os.org",
+          "note": "Splits your computer into isolated virtual machines, so one bad app can't reach the rest."
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "name": "Phone OS",
+      "apps": [
+        {
+          "id": "android",
+          "name": "Stock Android",
+          "by": "Google",
+          "collects": "Google Play Services runs with deep system access and checks in often.",
+          "source": "mixed"
+        },
+        {
+          "id": "ios",
+          "name": "iOS",
+          "by": "Apple",
+          "collects": "Closed source, and Apple runs its own ad network in the App Store and News.",
+          "source": "closed",
+          "logo_mono": true
+        }
+      ],
+      "alts": [
+        {
+          "name": "LineageOS",
+          "level": "better",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Wide device support"
+          ],
+          "id": "lineageos",
+          "url": "https://lineageos.org",
+          "note": "Keeps older and non-Pixel phones updated without Google built in."
+        },
+        {
+          "name": "GrapheneOS",
+          "level": "max",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "tags": [
+            "Hardened",
+            "Pixel phones only"
+          ],
+          "id": "grapheneos",
+          "url": "https://grapheneos.org",
+          "note": "Security-hardened Android for Pixel phones. Run Google apps in a sandbox, or none at all."
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "Smart home",
+      "apps": [
+        {
+          "id": "alexa",
+          "name": "Alexa",
+          "by": "Amazon",
+          "collects": "Voice requests go to Amazon's cloud; the local option was removed in 2025.",
+          "source": "closed"
+        },
+        {
+          "id": "ring",
+          "name": "Ring",
+          "by": "Amazon",
+          "collects": "Settled with the FTC in 2023 over staff access to customer videos.",
+          "logo_mono": true,
+          "source": "closed"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Camera pick 1",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Paid",
+          "tags": [
+            "Local storage"
+          ]
+        },
+        {
+          "name": "Smart home pick 1",
+          "level": "max",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Works without internet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cars",
+      "name": "Cars",
+      "apps": [
+        {
+          "id": "carmodem",
+          "name": "Built-in car modem",
+          "by": "Most new cars",
+          "collects": "Driving and location data has been sold to data brokers and insurers.",
+          "abbr": "Car"
+        }
+      ],
+      "alts": [
+        {
+          "name": "Quiet Cars",
+          "link": true,
+          "url": "#",
+          "level": "basic",
+          "note": "Look up which models and years have a built-in modem before you buy.",
+          "id": "quietcars"
+        }
+      ]
+    },
+    {
+      "id": "leaks",
+      "name": "Whistleblowing",
+      "apps": [
+        {
+          "id": "leakmail",
+          "name": "Email or a regular messenger",
+          "by": "Any provider",
+          "collects": "Leaves metadata, like when and from where you wrote, that can identify a source.",
+          "abbr": "@"
+        }
+      ],
+      "alts": [
+        {
+          "name": "SecureDrop",
+          "level": "basic",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Used by major newsrooms",
+            "Through Tor Browser"
+          ],
+          "id": "securedrop",
+          "url": "https://securedrop.org",
+          "note": "Send documents to journalists anonymously. Find an outlet's SecureDrop address and open it in Tor Browser."
+        },
+        {
+          "name": "GlobaLeaks",
+          "level": "basic",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "For organisations",
+            "Anonymous reporting"
+          ],
+          "id": "globaleaks",
+          "url": "https://www.globaleaks.org",
+          "note": "Anonymous reporting platform used by NGOs, companies and public bodies to take tips safely."
+        },
+        {
+          "name": "Briar",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "Peer-to-peer",
+            "Works without internet",
+            "Tor"
+          ],
+          "id": "briar",
+          "platforms": [
+            "Android"
+          ],
+          "url": "https://briarproject.org",
+          "note": "Messages go straight between devices over Tor, Wi-Fi or Bluetooth, even when the internet is down."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "name": "File sharing",
+      "apps": [
+        {
+          "id": "wetransfer",
+          "name": "WeTransfer",
+          "by": "WeTransfer",
+          "collects": "Files sit on its servers, and a 2025 terms change briefly claimed rights to use them for AI.",
+          "source": "closed",
+          "abbr": "WT"
+        }
+      ],
+      "alts": [
+        {
+          "name": "OnionShare",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Through Tor",
+            "No middleman server"
+          ],
+          "id": "onionshare",
+          "url": "https://onionshare.org",
+          "note": "Share files straight from your computer over Tor. Nothing is uploaded to anyone's cloud."
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "platform": "iPhone",
+      "items": [
+        "Privacy & Security, Tracking: turn off Allow Apps to Request to Track.",
+        "Apple Account, iCloud: turn on Advanced Data Protection.",
+        "Location Services, System Services: turn off Significant Locations."
+      ]
+    },
+    {
+      "platform": "Android",
+      "items": [
+        "Settings, Privacy, Ads: delete your advertising ID.",
+        "Network, Private DNS: set an encrypted DNS provider.",
+        "Google account, Data & privacy: pause Web & App Activity."
+      ]
+    },
+    {
+      "platform": "Windows",
+      "items": [
+        "Privacy & security, General: turn off the advertising ID.",
+        "Diagnostics & feedback: send required diagnostic data only.",
+        "On Copilot+ PCs: leave Recall turned off."
+      ]
+    },
+    {
+      "platform": "Mac",
+      "items": [
+        "Privacy & Security, Apple Advertising: turn off Personalised Ads.",
+        "Privacy & Security: turn on FileVault.",
+        "Apple Account, iCloud: turn on Advanced Data Protection."
+      ]
+    }
+  ],
+  "brokers": [
+    {
+      "name": "DAA WebChoices",
+      "how": "Opt out of interest-based ads from participating ad companies, all at once",
+      "time": "2 min",
+      "url": "https://optout.aboutads.info/"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "Block ads and trackers",
+      "blurb": "The one extension everyone should have.",
+      "items": [
+        {
+          "name": "uBlock Origin Lite",
+          "by": "Raymond Hill",
+          "source": "open",
+          "browsers": [
+            "Chrome",
+            "Edge",
+            "Firefox",
+            "Safari"
+          ],
+          "does": "Blocks ads, trackers and malware sites the moment it's installed. Built for Manifest V3, so it still works in Chrome and in Safari on iPhone.",
+          "url": "https://github.com/uBlockOrigin/uBOL-home",
+          "note": "On Firefox, full uBlock Origin does even more.",
+          "id": "ublock"
+        }
+      ]
+    },
+    {
+      "name": "Stop CDN tracking",
+      "blurb": "Sites load shared code from big CDNs, which can log where you've been.",
+      "items": [
+        {
+          "name": "Decentraleyes",
+          "by": "Thomas Rientjes",
+          "source": "open",
+          "browsers": [
+            "Firefox",
+            "Chromium"
+          ],
+          "does": "Serves common JavaScript libraries from a local copy, so CDNs never see the request.",
+          "url": "https://decentraleyes.org",
+          "id": "decentraleyes"
+        }
+      ]
+    },
+    {
+      "name": "Clean your links",
+      "blurb": "Shared links are stuffed with IDs that follow you around.",
+      "items": [
+        {
+          "name": "ClearURLs",
+          "by": "Kevin Röbert",
+          "source": "open",
+          "browsers": [
+            "Firefox",
+            "Chromium"
+          ],
+          "does": "Strips tracking parameters like utm_source and fbclid from links before they load.",
+          "url": "https://github.com/ClearURLs/Addon",
+          "id": "clearurls"
+        }
+      ]
+    }
+  ],
+  "swaps": [
+    {
+      "from": "Adblock Plus",
+      "from_logo": "adblockplus",
+      "to": "uBlock Origin Lite",
+      "why": "Adblock Plus lets some ads through by default under its Acceptable Ads program. uBlock Origin Lite blocks them and uses less memory."
+    }
+  ],
+  "tools": [
+    {
+      "name": "Win11Debloat",
+      "by": "Raphire",
+      "platform": "Windows 11",
+      "source": "open",
+      "url": "https://github.com/raphire/win11debloat",
+      "does": "A PowerShell script that removes preinstalled bloat and can turn off telemetry, Bing in Start search, Copilot and ads.",
+      "note": "Read what each option does before you run it.",
+      "id": "win11debloat"
+    }
+  ],
+  "maxsetup": [
+    {
+      "device": "PC",
+      "job": "Operating system",
+      "groups": [
+        {
+          "items": [
+            {
+              "id": "debian",
+              "name": "Debian",
+              "source": "open",
+              "url": "https://www.debian.org",
+              "note": "Stable, community-run Linux with no company behind it."
+            },
+            {
+              "id": "kde",
+              "name": "KDE Plasma",
+              "source": "open",
+              "url": "https://kde.org/plasma-desktop/",
+              "note": "A full, familiar desktop that runs well on Debian."
+            },
+            {
+              "id": "wayland",
+              "name": "Wayland",
+              "source": "open",
+              "url": "https://wayland.freedesktop.org",
+              "note": "Pick the Plasma (Wayland) session at login. Unlike X11, it stops apps from reading each other's windows and keystrokes."
+            },
+            {
+              "id": "opensnitch",
+              "name": "OpenSnitch",
+              "source": "open",
+              "url": "https://github.com/evilsocket/opensnitch",
+              "note": "Application firewall. Asks before any program connects to the internet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "device": "PC",
+      "job": "Web browser",
+      "groups": [
+        {
+          "items": [
+            {
+              "id": "torbrowser",
+              "name": "Tor Browser",
+              "source": "open",
+              "url": "https://www.torproject.org",
+              "note": "Routes everything through Tor, so sites can't see who or where you are."
+            },
+            {
+              "id": "vm",
+              "name": "Virtual machine",
+              "source": "open",
+              "url": "https://virt-manager.org",
+              "note": "Run Tor Browser inside one, so a browser exploit can't reach your real system. virt-manager works well on Debian."
+            }
+          ]
+        },
+        {
+          "label": "If you need the surface web",
+          "items": [
+            {
+              "id": "librewolf",
+              "name": "LibreWolf",
+              "source": "open",
+              "url": "https://librewolf.net",
+              "note": "Firefox with the telemetry stripped out and private defaults on."
+            },
+            {
+              "kind": "setting",
+              "name": "Strict tracking protection",
+              "note": "Settings, Privacy & Security, Enhanced Tracking Protection, Strict."
+            },
+            {
+              "id": "ublock",
+              "name": "uBlock Origin",
+              "source": "open",
+              "url": "https://github.com/gorhill/uBlock",
+              "note": "The full version, not Lite. Firefox-based browsers still support it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "device": "Phone",
+      "job": "Operating system",
+      "groups": [
+        {
+          "items": [
+            {
+              "id": "android",
+              "name": "Android",
+              "source": "mixed",
+              "note": "Keep it updated and uninstall what you don't use."
+            },
+            {
+              "id": "netguard",
+              "name": "NetGuard",
+              "source": "open",
+              "url": "https://netguard.me",
+              "note": "Firewall that needs no root. Block internet access app by app."
+            },
+            {
+              "id": "fdroid",
+              "name": "F-Droid",
+              "source": "open",
+              "url": "https://f-droid.org",
+              "note": "App store for open-source apps, with anti-features flagged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "device": "Phone",
+      "job": "Web browser",
+      "groups": [
+        {
+          "items": [
+            {
+              "id": "ironfox",
+              "name": "IronFox",
+              "source": "open",
+              "url": "https://gitlab.com/ironfox-oss/IronFox",
+              "note": "Hardened Firefox for Android. It carries on from Mull, which was discontinued."
+            },
+            {
+              "kind": "setting",
+              "name": "Strict tracking protection",
+              "note": "Settings, Enhanced Tracking Protection, Strict."
+            },
+            {
+              "id": "ublock",
+              "name": "uBlock Origin",
+              "source": "open",
+              "url": "https://github.com/gorhill/uBlock",
+              "note": "The full version, not Lite. Firefox-based browsers still support it."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "broker_service": {
+    "name": "Incogni",
+    "logo": "incogni-wide",
+    "url": "https://incogni.com",
+    "ref": "",
+    "cost": "Paid",
+    "note": "Don't want to file opt-outs one by one? Incogni sends removal requests to data brokers for you and keeps re-sending them, since brokers often list people again."
+  },
+  "not_recommended": [
+    {
+      "name": "Mullvad VPN",
+      "category": "vpn",
+      "url": "https://mullvad.net",
+      "reason": "In July 2026, co-founder and co-owner Daniel Berntsson personally gave SEK 5 million to Örebropartiet, a Swedish populist party campaigning on “remigration”. Mullvad says it was a private donation and its other co-CEO said he disliked it. Part of what you pay ends up with the owners, so we don't recommend it. The VPN itself remains technically well regarded.",
+      "sources": [
+        [
+          "The Register",
+          "https://www.theregister.com/a/5275012"
+        ],
+        [
+          "Mullvad's statement",
+          "https://mullvad.net/en/blog/donation-controversy"
+        ],
+        [
+          "TechRadar",
+          "https://www.techradar.com/vpn/vpn-privacy-security/i-dont-like-that-he-made-this-donation-mullvad-ceo-reacts-to-co-founders-donation-to-controversial-swedish-populist-party"
+        ]
+      ]
+    }
+  ],
+  "monitor": {
+    "watch": [
+      [
+        "Policy changes",
+        "Privacy policies and terms of service, compared line by line whenever they change."
+      ],
+      [
+        "Audits",
+        "New, failed or expired independent audits of no-logs and security claims."
+      ],
+      [
+        "Ownership",
+        "Acquisitions, mergers and new owners, and who the money goes to."
+      ],
+      [
+        "Breaches and demands",
+        "Data breaches, court orders and government requests the company discloses or that become public."
+      ],
+      [
+        "Product changes",
+        "New telemetry, ads, AI features or permissions added to the app."
+      ]
+    ],
+    "log": []
+  }
+}

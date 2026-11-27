@@ -1,0 +1,389 @@
+"""Build unseen: data.json + style.css + app.js + sketch.svg + fonts/ + logos/ -> dist/index.html (+ dist/_headers).
+
+    python3 build.py            production page with the CSP meta tag
+    python3 build.py --preview  same page without the CSP meta tag (for preview hosts that inject their own scripts)
+
+Everything ends up in one self-contained HTML file. No request ever leaves the page:
+logos and fonts are inlined as data: URIs, and the CSP only allows this file's own hashed script and style.
+
+Works without JavaScript: pages switch with :target, picks and filters are checkboxes/radios read by :has().
+JavaScript adds the live count, picks saved in the URL hash (#use-...), copy plan, receipts checks and motion.
+"""
+import base64, hashlib, html, json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+PREVIEW = "--preview" in sys.argv
+d = json.loads((ROOT / "data.json").read_text())
+site = d["site"]
+e = lambda s: html.escape(str(s), quote=True)
+b64 = lambda p: base64.b64encode(Path(p).read_bytes()).decode()
+MIME = {".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+SRC = {"open": "Open source", "closed": "Closed source", "mixed": "Partly open", "available": "Source available"}
+HOST = {"offline": "Offline", "selfhost": "Self-host", "canselfhost": "Can self-host"}
+REV = site["reviewed"].upper()
+SAFE = re.compile(r"^[a-z0-9]+$")
+RESERVED = {"max", "use"}
+
+# ---------- logos: each file is embedded once as a CSS class, then reused ----------
+logo_css, logo_seen = [], {}
+
+
+def logo(lid):
+    if not lid:
+        return ""
+    if lid not in logo_seen:
+        cls = ""
+        for stem in (lid, lid + "-tile"):
+            for x in MIME:
+                p = ROOT / "logos" / f"{stem}{x}"
+                if p.is_file():
+                    cls = re.sub(r"[^a-z0-9]", "", lid)
+                    logo_css.append(f".L-{cls}{{background-image:url(data:{MIME[x]};base64,{b64(p)})}}")
+                    if stem.endswith("-tile"):
+                        logo_css.append(f".L-{cls}{{background-size:cover}}")
+                    break
+            if cls:
+                break
+        logo_seen[lid] = cls
+    cls = logo_seen[lid]
+    return f'<span class="lg L-{cls}" aria-hidden="true"></span>' if cls else ""
+
+
+def status(src):
+    return f'<p class="st"><span class="{"ok" if src == "open" else ""}">{e(SRC.get(src, "").upper())}</span><span>{REV}</span></p>'
+
+
+def tags(items, extra=""):
+    return f'<p class="tg">{"".join(f"<span>{e(t).upper()}</span>" for t in items if t)}{extra}</p>'
+
+
+def link(name, url, ref=None):
+    if ref:
+        return f'<a href="{e(ref)}" rel="sponsored noreferrer noopener">{e(name)}</a>'
+    if url and url != "#":
+        return f'<a href="{e(url)}" rel="noreferrer noopener">{e(name)}</a>'
+    return f'<span>{e(name)}</span>'
+
+
+REFTAG = '<span class="ref" title="Referral link. It never changes what is listed, and nothing here tracks the click.">REFERRAL</span>'
+
+# ---------- switch: alternatives grouped by category ----------
+groups, side_cats, side_apps, pick_css = [], [], [], []
+total = 0
+fno = 0
+for c in d["categories"]:
+    alts = [a for a in c["alts"] if not a.get("link")]
+    if not alts:
+        continue
+    cid = c["id"]
+    assert SAFE.match(cid), cid
+    side_cats.append(f'<li><label><input type="radio" name="cat" id="c-{cid}" class="vh"><span>{e(c["name"])}</span><i>{len(alts)}</i></label></li>')
+    pick_css.append(f"body:has(#c-{cid}:checked) #list .grp:not([data-cat={cid}]){{display:none!important}}")
+    cols = []
+    for ap in c["apps"]:
+        aid = ap["id"]
+        assert SAFE.match(aid) and aid not in RESERVED, aid
+        side_apps.append(f'<label><input type="checkbox" class="pick vh" id="p-{aid}" data-a="{aid}" data-cat="{cid}" data-n="{e(ap["name"])}" data-by="{e(ap["by"])}"><span>{e(ap["name"])}</span></label>')
+        pick_css.append(f"body:has(#p-{aid}:checked) #list .grp[data-cat={cid}]{{display:block}}")
+        pick_css.append(f"body:has(#p-{aid}:checked) .col li[data-a={aid}]{{display:flex}}")
+        cols.append(f'<li data-a="{aid}"><b>{e(ap["name"])}</b> <span class="by">{e(ap["by"].lower())} sees:</span> <span class="rd" tabindex="0">{e(ap.get("collects", ""))}</span></li>')
+    replaces = ", ".join(a["name"] for a in c["apps"][:3]) + ("…" if len(c["apps"]) > 3 else "")
+    items = []
+    for a in alts:
+        total += 1
+        gets = ", ".join(t.lower() for t in a.get("tags", [])[:4]) or str(a.get("cost", "Free")).lower()
+        call = ""
+        if a.get("hosting") == "selfhost":
+            call = '<blockquote>You run the server, so nobody else holds the data. Budget an evening for setup.</blockquote>'
+        cost = "free" if str(a.get("cost", "Free")).lower().startswith("free") else "paid"
+        items.append(
+            f'<article class="it" data-src="{e(a.get("source", ""))}" data-host="{e(a.get("hosting", ""))}" data-cost="{cost}">'
+            f'<div class="hd"><h3>{logo(a.get("id"))}{link(a["name"], a.get("url"), a.get("ref"))}</h3>{status(a.get("source", ""))}</div>'
+            f'<p class="io"><span>{e(replaces.upper())}</span><span class="ar">→</span>{e(gets)}</p>'
+            f'<p class="ds">{e(a.get("note", ""))}</p>{call}'
+            + tags([a.get("effort", "easy"), a.get("cost", "Free"), HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3], REFTAG if a.get("ref") else "")
+            + '</article>')
+    fno += 1
+    nope = "".join(
+        f'<article class="it nope"><div class="hd"><h3>{logo(n.get("id"))}{link(n["name"], n.get("url"))}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div>'
+        f'<p class="ds">{e(n["reason"])}</p><p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in n.get("sources", []))}</p></article>'
+        for n in d.get("not_recommended", []) if n.get("category") == cid)
+    groups.append(
+        f'<section class="grp" data-cat="{cid}"><h2><span><b>file_{fno:02d}</b> {e(c["name"].lower())}</span><span>{len(alts)}</span></h2>'
+        f'<ul class="col">{"".join(cols)}</ul>{"".join(items)}{nope}</section>')
+
+# ---------- maximum isolation ----------
+mx = ['<section class="grp"><h2><span><b>file_00</b> disappear</span><span>maximum isolation · expect a learning curve</span></h2>']
+for sec in d["maxsetup"]:
+    for g in sec["groups"]:
+        where = f'{sec["device"]} {sec["job"].lower()}' + (f' · {g["label"].lower()}' if g.get("label") else "")
+        rows = "".join(
+            f'<li>{logo(it.get("id")) if it.get("kind") != "setting" else "<span class=lg-set aria-hidden=true></span>"}'
+            f'{link(it["name"], it.get("url"))}<span>{e(it.get("note", ""))}</span></li>' for it in g["items"])
+        mx.append(
+            f'<article class="it mxs"><div class="hd"><h3>{" <i>+</i> ".join(e(it["name"]) for it in g["items"])}</h3><p class="st"><span>{len(g["items"])} PIECES</span></p></div>'
+            f'<p class="io"><span>{e(where.upper())}</span></p><ul class="stack">{rows}</ul></article>')
+sketch = (ROOT / "sketch.svg").read_text()
+mx.append(
+    f'<article class="it joke"><div class="hd"><h3>Cabin <i>+</i> woods <i>+</i> F150</h3><p class="st"><span>BEST SOLUTION</span></p></div>'
+    f'<p class="io"><span>EVERYTHING</span><span class="ar">→</span>nothing, for 50 miles</p>'
+    f'<p class="ds">A self sustaining cabin in the woods no one around for 50 miles in any direction. No phone or internet. Custom old school F150 with no electronics.</p>{sketch}</article></section>')
+
+# ---------- extensions ----------
+ext, ext_n, ext_side = [], 0, []
+for i, cat in enumerate(d["extensions"]):
+    ext_side.append(f'<li><a href="#x{i}"><span>{e(cat["name"])}</span><i>{len(cat["items"])}</i></a></li>')
+    items = []
+    for it in cat["items"]:
+        ext_n += 1
+        items.append(
+            f'<article class="it"><div class="hd"><h3>{logo(it.get("id"))}{link(it["name"], it.get("url"), it.get("ref"))}</h3>{status(it.get("source", ""))}</div>'
+            f'<p class="io"><span>{e(it.get("by", "").upper())}</span><span class="ar">→</span>{e(", ".join(it.get("browsers", [])).lower())}</p>'
+            f'<p class="ds">{e(it.get("does", ""))}</p>' + (f'<blockquote>{e(it["note"])}</blockquote>' if it.get("note") else "") + '</article>')
+    ext.append(f'<section class="grp" id="x{i}"><h2><span><b>ext_{i + 1:02d}</b> {e(cat["name"].lower())}</span><span>{len(cat["items"])}</span></h2><p class="gb">{e(cat.get("blurb", ""))}</p>{"".join(items)}</section>')
+
+# ---------- harden ----------
+hd = ['<section class="grp" id="h-swaps"><h2><span>Quick swaps</span><span>keep the browser, change the add-on</span></h2>']
+for s in d["swaps"]:
+    hd.append(f'<article class="it"><div class="hd"><h3>{logo(s.get("from_logo"))}{e(s["from"])} <i>→</i> {logo(s.get("to_logo", "ublock"))}{e(s["to"])}</h3></div><p class="ds">{e(s["why"])}</p></article>')
+hd.append('</section><section class="grp" id="h-tools"><h2><span>Tools</span><span>strip the junk out</span></h2>')
+for t in d["tools"]:
+    hd.append(f'<article class="it"><div class="hd"><h3>{logo(t.get("id"))}{link(t["name"], t.get("url"))}</h3>{status(t.get("source", ""))}</div>'
+              f'<p class="io"><span>{e(t.get("platform", "").upper())}</span><span class="ar">→</span>{e(t.get("by", "").lower())}</p><p class="ds">{e(t["does"])}</p>'
+              + (f'<blockquote>{e(t["note"])}</blockquote>' if t.get("note") else "") + '</article>')
+hd.append('</section><section class="grp" id="h-settings"><h2><span>Settings worth changing</span><span>about five minutes per device</span></h2><div class="sets">')
+for p in d["settings"]:
+    hd.append(f'<div><h3>{e(p["platform"])}</h3><ol>{"".join(f"<li>{e(i)}</li>" for i in p["items"])}</ol></div>')
+hd.append('</div></section><section class="grp" id="h-brokers"><h2><span>Data brokers</span><span>get your details taken down</span></h2>')
+bs = d.get("broker_service")
+if bs:
+    wide = ROOT / "logos" / f'{bs.get("logo", "")}.png'
+    img = f'<img class="wide" src="data:image/png;base64,{b64(wide)}" alt="{e(bs["name"])}" height="24">' if wide.is_file() else f'<b>{e(bs["name"])}</b>'
+    href, rel = (bs["ref"], "sponsored noreferrer noopener") if bs.get("ref") else (bs.get("url", "#"), "noreferrer noopener")
+    hd.append(f'<article class="it feat">{img}<p class="ds">{e(bs["note"])}</p>'
+              + tags([bs.get("cost", "Paid")], (REFTAG if bs.get("ref") else "") + f'<a class="go" href="{e(href)}" rel="{rel}">VISIT {e(bs["name"]).upper()} →</a>') + '</article>')
+hd.append('<ul class="brk">' + "".join(
+    f'<li><b>{e(b["name"])}</b><span>{e(b["how"])}</span><span>~{e(b["time"])}</span><a href="{e(b.get("url") or "#")}" rel="noreferrer noopener">OPT OUT →</a></li>'
+    for b in d["brokers"]) + '</ul></section>')
+
+# ---------- monitor ----------
+mon = d.get("monitor", {})
+nl = site.get("newsletter", {})
+watch_opts = "".join(
+    f'<label><input type="checkbox" name="watch" value="{e(a.get("id") or re.sub(r"[^a-z0-9]+", "", a["name"].lower()))}" class="vh"><span>{e(a["name"])}</span></label>'
+    for c in d["categories"] for a in c["alts"] if not a.get("link"))
+log = mon.get("log", [])
+log_html = ("".join(
+    f'<li><span>{e(x["date"])}</span><b>{e(x["product"])}</b><span class="k">{e(x["kind"]).upper()}</span><p>{e(x["summary"])}'
+    + (f' <a href="{e(x["source"])}" rel="noreferrer noopener">source ↗</a>' if x.get("source") else "") + '</p></li>' for x in log)
+    if log else f'<li class="none"><span>{e(site["reviewed"].lower())}</span><p>Nothing flagged yet. Alerts will show up here, newest first.</p></li>')
+form_on = bool(nl.get("action"))
+mon_html = (
+    '<section class="grp"><h2><span><b>watch_01</b> what we track</span><span>every company listed on this site</span></h2>'
+    '<dl class="kv">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in mon.get("watch", [])) + '</dl></section>'
+    '<section class="grp"><h2><span><b>watch_02</b> alert log</span><span>newest first</span></h2>'
+    f'<ul class="log">{log_html}</ul></section>'
+    '<section class="grp" id="signup"><h2><span><b>watch_03</b> get the alert</span><span>one email, only when it matters</span></h2>'
+    '<p class="ds">Leave an email and we\'ll write only when something you use changes for the worse: a new privacy policy, a failed audit, a sale to a new owner, a breach. No digest, no marketing, nothing else.</p>'
+    + (f'<form class="nl" method="{e(nl.get("method", "post"))}" action="{e(nl["action"])}">' if form_on else '<form class="nl off">')
+    + f'<label class="em"><span>email</span><input type="email" name="{e(nl.get("email_field", "email"))}" required autocomplete="email" placeholder="you@example.com"{"" if form_on else " disabled"}></label>'
+    '<fieldset><legend>watch</legend><div class="chips"><label><input type="radio" name="scope" value="all" class="vh" checked><span>everything listed</span></label>'
+    '<label><input type="radio" name="scope" value="some" class="vh"><span>only what I pick</span></label></div>'
+    f'<div class="chips pickw">{watch_opts}</div></fieldset>'
+    f'<button type="submit"{"" if form_on else " disabled"}>{"notify me →" if form_on else "signups open soon"}</button></form>'
+    '<ul class="promise"><li>Your email is used for alerts and nothing else. Never sold, never shared.</li><li>Plain-text emails. No tracking pixels, no tracked links.</li>'
+    '<li>Every email has a one-click unsubscribe, and unsubscribing deletes your address.</li></ul></section>')
+
+# ---------- about ----------
+ab = site.get("about", {})
+nr = d.get("not_recommended", [])
+about_html = (
+    '<section class="grp"><h2><span><b>about_01</b> what this is</span><span></span></h2>'
+    f'<p class="ds">{e(site["name"])} is two things. A switching guide: tell it which big-company apps you use and it shows private alternatives, with their source code, hosting and cost laid out plainly. '
+    'And a watchdog: we keep checking every company we recommend, because a good app can be sold, change its policy or fail an audit overnight. When that happens we flag it here and email anyone who asked.</p></section>'
+    '<section class="grp"><h2><span><b>about_02</b> how picks are chosen</span><span></span></h2><dl class="kv">'
+    '<div><dt>Open source first</dt><dd>Code anyone can read beats a promise. Closed apps are listed only when nothing open comes close, and they are labelled.</dd></div>'
+    '<div><dt>Proof over claims</dt><dd>Independent audits, warrant canaries and real court cases count. Marketing pages do not.</dd></div>'
+    '<div><dt>Business model</dt><dd>If the product is free and the company sells ads, you are the product. We look at how each one makes money.</dd></div>'
+    '<div><dt>Who owns it</dt><dd>Owners decide what happens next. Ownership changes go straight onto the watchlist.</dd></div>'
+    '<div><dt>No paid placement</dt><dd>Nobody can pay to be listed or to rank higher. Referral links exist on some entries; they are marked and never decide what gets in.</dd></div></dl></section>'
+    + ('<section class="grp"><h2><span><b>about_03</b> not recommended</span><span>and why</span></h2>'
+       + "".join(f'<article class="it nope"><div class="hd"><h3>{e(n["name"])}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div><p class="ds">{e(n["reason"])}</p>'
+                 f'<p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in n.get("sources", []))}</p></article>' for n in nr)
+       + '</section>' if nr else "")
+    + '<section class="grp"><h2><span><b>about_04</b> who runs it</span><span></span></h2>'
+    f'<p class="ds">{e(ab.get("who", ""))}</p>'
+    + (f'<p class="ds">Contact: {e(ab["contact"])}</p>' if ab.get("contact") else "") + '</section>')
+
+# ---------- receipts ----------
+from urllib.parse import urlsplit
+_nl = site.get("newsletter", {}).get("action", "")
+FORM_SRC = f"{urlsplit(_nl).scheme}://{urlsplit(_nl).netloc}" if _nl.startswith("https://") else "'none'"
+SHOWN = f"default-src 'none'; script-src (hashes of this page's own scripts); style-src (hash of its own styles); img-src data:; font-src data:; base-uri 'none'; form-action {FORM_SRC}; frame-ancestors 'none'"
+facts = [
+    ("Analytics", "None. No counters, pixels, heatmaps or “privacy-friendly” analytics either."),
+    ("Cookies and storage", "None set. Your picks live only in the address bar after the #, which browsers never send to the server."),
+    ("Fonts and logos", "Built into this one file, so nothing is fetched from anywhere. The typeface, Anonymous Pro, is used under the SIL Open Font License."),
+    ("Headers", "Referrer-Policy: no-referrer. A Permissions-Policy denies camera, mic, location and interest cohorts. X-Content-Type-Options: nosniff."),
+    ("Server logs", site["host_logs"]),
+    ("Without JavaScript", "Everything works. Script only adds the live count, saving picks in the link, motion and the plan copier."),
+    ("Newsletter", "The only thing that ever leaves this page is an email address you choose to type into the alert signup. It goes to the mailing list and nowhere else."),
+    ("Money", site["referral_note"]),
+]
+src_links = " · ".join(x for x in [
+    f'<a href="{e(site["repo"])}" rel="noreferrer noopener">source code</a>' if site.get("repo") else "",
+    f'<a href="{e(site["onion"])}">onion mirror</a>' if site.get("onion") else ""] if x) or "add links"
+rc = ('<section class="grp"><h2><span>Checked live, this visit</span><span>in your browser</span></h2>'
+      '<ul class="kv"><li><span>Files loaded</span><b id="c-f" class="jsonly">…</b></li><li><span>Requests to other servers</span><b id="c-req" class="jsonly">…</b></li>'
+      '<li><span>Cookies</span><b id="c-ck" class="jsonly">…</b></li><li><span>Items in storage</span><b id="c-st" class="jsonly">…</b></li><li><span>Scripts from elsewhere</span><b id="c-sc" class="jsonly">…</b></li></ul>'
+      '<p class="gb nojs">Script is off, so nothing ran, which is also a fine result. Open the Network tab and reload: you will see one request.</p></section>'
+      '<section class="grp"><h2><span>Content Security Policy</span><span class="ok">ENFORCED</span></h2>'
+      f'<pre class="code" id="csp">{e(SHOWN)}</pre><p class="gb">The browser is told to refuse anything not inside this file, even if someone slipped something in.</p></section>'
+      '<section class="grp"><h2><span>Everything else</span><span></span></h2><dl class="kv">'
+      + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts)
+      + f'<div><dt>Source</dt><dd>{src_links}</dd></div></dl></section>')
+
+sup = site.get("support", {})
+sp_rows = []
+for label, key, host in [("Buy me a coffee", "buymeacoffee", "buymeacoffee.com"), ("Liberapay", "liberapay", "liberapay.com")]:
+    if sup.get(key):
+        sp_rows.append(f'<li><span>{label}</span><a href="{e(sup[key])}" rel="noreferrer noopener">{host} →</a></li>')
+sp_rows.append(f'<li><span>Monero</span><b class="xmr">{e(sup.get("monero") or "add address")}</b></li>')
+sp = ('<section class="grp"><h2><span>Support</span><span>optional, always</span></h2>'
+      '<p class="ds">No ads, no sponsors, no tracking. If this saved you time, you can chip in. None of these links carry a tracking code.</p>'
+      f'<ul class="kv">{"".join(sp_rows)}</ul></section>')
+
+# ---------- page-level CSS generated from data ----------
+PAGES = ["switch", "monitor", "extensions", "harden", "receipts", "about", "support"]
+route_css = [
+    ".page{display:none}",
+    "body:not(:has(.page:target,.page :target)) #switch{display:block}",
+    ".page:is(:target,:has(:target)){display:block}",
+    ".side{display:none}",
+    "body:not(:has(.page:target,.page :target)) .side[data-for=switch]{display:block}",
+    "body:not(:has(.page:target,.page :target)) nav.pages a[href='#switch']{color:var(--g)}",
+]
+for p in PAGES:
+    route_css.append(f"body:has(#{p}:target,#{p} :target) .side[data-for={p}]{{display:block}}")
+    route_css.append(f"body:has(#{p}:target,#{p} :target) nav.pages a[href='#{p}']{{color:var(--g)}}")
+pick_css += [
+    "body:has(.pick:checked) #list .grp{display:none}",
+    "body:has(#f-open:checked) #list .it:not([data-src=open]){display:none!important}",
+    "body:has(#f-self:checked) #list .it:not([data-host=offline]):not([data-host=selfhost]):not([data-host=canselfhost]){display:none!important}",
+    "body:has(#f-free:checked) #list .it:not([data-cost=free]){display:none!important}",
+    "body:has(#f-open:checked) #list .grp:not(:has(.it[data-src=open])){display:none!important}",
+    "body:has(#f-self:checked) #list .grp:not(:has(.it:is([data-host=offline],[data-host=selfhost],[data-host=canselfhost]))){display:none!important}",
+    "body:has(#f-free:checked) #list .grp:not(:has(.it[data-cost=free])){display:none!important}",
+]
+
+FONTS = "".join(
+    f'@font-face{{font-family:"{fam}";src:url(data:font/woff;base64,{b64(ROOT / "fonts" / (f + ".woff"))}) format("woff");font-weight:{w};font-display:swap}}'
+    for fam, f, w in [("Anon", "AnonymousPro-Regular", 400), ("Anon", "AnonymousPro-Bold", 700)])
+
+CSS = FONTS + (ROOT / "style.css").read_text() + "\n".join(route_css + pick_css + logo_css)
+JS = (ROOT / "app.js").read_text().replace("{{NAME}}", site["name"])
+
+nav = "".join(f'<a href="#{p}">{p}</a>' for p in PAGES[:6])
+page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+{{{{CSP_META}}}}
+<title>{e(site["name"])}</title>
+<meta name="description" content="{e(site["tagline"])}">
+<script>document.documentElement.classList.add('js')</script>
+<style>{CSS}</style></head>
+<body><div class="shell">
+<aside>
+  <a class="brand" href="#switch"><b>{e(site["name"].split(".")[0])}<span class="g">.{e(site["name"].split(".", 1)[1])}</span></b></a>
+  <nav class="pages">{nav}</nav>
+  <div class="side" data-for="switch">
+    <p class="count"><b id="n">{total}</b> of {total} alternatives</p>
+    <h4><span>WHO HAS YOU</span><label class="more"><input type="checkbox" id="appsall" class="vh"><span class="o">all {len(side_apps)}</span><span class="c">less</span></label></h4>
+    <div class="chips apps">{"".join(side_apps)}</div>
+    <h4>FILES</h4>
+    <ul class="cats"><li><label><input type="radio" name="cat" id="c-all" class="vh" checked><span>All</span><i>{total}</i></label></li>{"".join(side_cats)}</ul>
+    <h4>ONLY SHOW</h4>
+    <div class="chips"><label><input type="checkbox" id="f-open" class="vh"><span>open source</span></label><label><input type="checkbox" id="f-self" class="vh"><span>offline / self-host</span></label><label><input type="checkbox" id="f-free" class="vh"><span>free</span></label></div>
+    <h4>OPTIONS</h4>
+    <div class="chips"><label><input type="checkbox" id="mx" class="vh"><span>disappear</span></label><button type="button" id="copy" class="jsonly">copy plan</button><button type="button" id="reset" class="jsonly">reset</button></div>
+  </div>
+  <div class="side" data-for="extensions"><p class="count"><b>{ext_n}</b> extensions</p><h4>JOB</h4><ul class="cats">{"".join(ext_side)}</ul></div>
+  <div class="side" data-for="harden"><p class="count">keep your apps, leak less</p><h4>ON THIS PAGE</h4><ul class="cats">
+    <li><a href="#h-swaps"><span>Quick swaps</span><i>{len(d["swaps"])}</i></a></li><li><a href="#h-tools"><span>Tools</span><i>{len(d["tools"])}</i></a></li>
+    <li><a href="#h-settings"><span>Settings</span><i>{len(d["settings"])}</i></a></li><li><a href="#h-brokers"><span>Data brokers</span><i>{len(d["brokers"]) + (1 if bs else 0)}</i></a></li></ul></div>
+  <div class="side" data-for="monitor"><p class="count">watching every company here</p><h4>ON THIS PAGE</h4><ul class="cats"><li><a href="#signup"><span>Get the alert</span><i>→</i></a></li></ul></div>
+  <div class="side" data-for="about"><p class="count">what this is, and who</p></div>
+  <div class="side" data-for="receipts"><p class="count">proof, not promises</p></div>
+  <div class="side" data-for="support"><p class="count">thank you</p></div>
+  <a class="coffee" href="#support">buy me a coffee</a>
+</aside>
+<main>
+<section class="page" id="switch">
+  <div class="mono" id="mono" aria-live="polite">
+    <p class="m1">hello, friend.</p>
+    <p class="m2" id="m2">you didn't sign up to be watched. you just signed in.</p>
+    <p class="m3" id="m3">tell me which apps you use. i'll show you who's on the other side, and how to shut the door.</p>
+    <p class="wd">// also a watchdog: we keep checking every company listed here. if one changes its policy, gets sold or fails an audit, <a href="#monitor">we'll tell you</a>.</p>
+  </div>
+  <div id="list">
+{chr(10).join(groups)}
+  <p class="empty jsonly" id="empty" hidden>Nothing matches. Turn a filter off.</p>
+  </div>
+  <div id="max">
+{chr(10).join(mx)}
+  </div>
+  <p class="foot">Entries named “pick” are placeholders still to fill in. {e(site["referral_note"])}</p>
+</section>
+<section class="page" id="monitor">
+  <div class="intro"><h1>Trust, but keep checking.</h1><p>A private app today can be sold, rewrite its policy or fail an audit tomorrow. {e(site["name"])} watches every company it recommends and tells you when one slips.</p></div>
+{mon_html}
+</section>
+<section class="page" id="extensions">
+  <div class="intro"><h1>Every extension is a stranger in your browser.</h1><p>These are the few we'd let in. Each one can read what you read, so each one earned it.</p></div>
+{chr(10).join(ext)}
+</section>
+<section class="page" id="harden">
+  <div class="intro"><h1>Not ready to leave? Then don't make it easy for them.</h1><p>You don't have to switch everything. These make the apps you keep leak less.</p></div>
+{chr(10).join(hd)}
+</section>
+<section class="page" id="receipts">
+  <div class="intro"><h1>You shouldn't trust us either.</h1><p>So don't. Here's everything this page does, measured by your own browser.</p></div>
+{rc}
+</section>
+<section class="page" id="about">
+  <div class="intro"><h1>About {e(site["name"])}</h1><p>A switching guide and a watchdog, with no logs of its own.</p></div>
+{about_html}
+</section>
+<section class="page" id="support">
+{sp}
+</section>
+<footer><span>{e(site["name"])} · no trackers, no cookies, no logs · last reviewed {e(site["reviewed"])}</span><span>we were <b>never</b> here.</span></footer>
+</main>
+</div>
+<script>{JS}</script>
+</body></html>"""
+
+
+def sha(s):
+    return "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
+
+
+scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+styles = re.findall(r"<style>(.*?)</style>", page, re.S)
+csp = ("default-src 'none'; script-src " + " ".join(sha(x) for x in scripts) + "; style-src " + " ".join(sha(x) for x in styles)
+       + f"; img-src data:; font-src data:; base-uri 'none'; form-action {FORM_SRC}")
+page = page.replace("{{CSP_META}}", "" if PREVIEW else f'<meta http-equiv="Content-Security-Policy" content="{e(csp)}">')
+assert "{{" not in page, re.findall(r"\{\{\w+\}\}", page)
+
+dist = ROOT / "dist"
+dist.mkdir(exist_ok=True)
+(dist / "index.html").write_text(page)
+(dist / "_headers").write_text(
+    "/*\n"
+    f"  Content-Security-Policy: {csp}; frame-ancestors 'none'\n"
+    "  Referrer-Policy: no-referrer\n"
+    "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()\n"
+    "  X-Content-Type-Options: nosniff\n"
+    "  Cross-Origin-Opener-Policy: same-origin\n")
+print(f"built dist/index.html ({len(page) // 1024} KB){' [preview]' if PREVIEW else ''}")

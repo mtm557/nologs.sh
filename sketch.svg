@@ -1,0 +1,39 @@
+<svg class="sketch" viewBox="0 0 620 230" role="img" aria-label="Hand-drawn sketch of a log cabin in the woods and an old pickup truck">
+          <defs><filter id="wob" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
+          <g filter="url(#wob)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <g class="d0 faint">
+              <path pathLength="1" d="M10 140 L52 100 L80 122 L110 94 L140 123"/>
+              <path pathLength="1" d="M90 58 q6 -6 12 0 q6 -6 12 0"/>
+              <path pathLength="1" d="M128 44 q4 -4 8 0 q4 -4 8 0"/>
+              <path pathLength="1" d="M532 34 a17 17 0 1 0 15 25 a13 13 0 1 1 -15 -25"/>
+            </g>
+            <g class="d1">
+              <path pathLength="1" d="M10 201 C 110 197, 210 205, 310 200 S 520 204, 610 199"/>
+              <path pathLength="1" d="M48 132 L35 158 L43 158 L30 184 L66 184 L53 158 L61 158 Z M48 184 L48 201"/>
+              <path pathLength="1" d="M88 146 L77 167 L84 167 L73 188 L103 188 L92 167 L99 167 Z M88 188 L88 201"/>
+              <path pathLength="1" d="M596 138 L584 162 L591 162 L579 186 L613 186 L601 162 L608 162 Z M596 186 L596 201"/>
+            </g>
+            <g class="d2">
+              <path pathLength="1" d="M118 136 L210 80 L302 136"/>
+              <path pathLength="1" d="M135 129 L135 200 M285 129 L285 200"/>
+              <path pathLength="1" d="M250 104 L250 70 L266 70 L266 113"/>
+              <path pathLength="1" d="M195 200 L195 150 L225 150 L225 200"/>
+              <path pathLength="1" d="M240 142 L270 142 L270 168 L240 168 Z M255 142 L255 168 M240 155 L270 155"/>
+              <path pathLength="1" d="M128 145 L240 145 M270 145 L292 145 M128 158 L195 158 M225 158 L240 158 M270 158 L292 158 M128 171 L195 171 M225 171 L292 171 M128 184 L195 184 M225 184 L292 184 M128 197 L195 197 M225 197 L292 197"/>
+              <circle pathLength="1" cx="219" cy="176" r="1.6"/>
+            </g>
+            <g class="d3 faint">
+              <path pathLength="1" d="M258 62 C 249 53, 268 47, 258 37 S 266 19, 278 13"/>
+            </g>
+            <g class="d3">
+              <path pathLength="1" d="M345 175 L345 140 L445 140 L445 108 L488 108 L500 140 L554 143 L560 150 L560 175 L540 175 A20 20 0 0 0 500 175 L405 175 A20 20 0 0 0 365 175 Z"/>
+              <path pathLength="1" d="M452 114 L484 114 L493 136 L452 136 Z"/>
+              <path pathLength="1" d="M345 157 L558 159 M445 140 L445 175 M455 147 L464 147 M556 151 L556 172 M338 171 L338 178 L350 178 M552 179 L567 179 L567 171"/>
+              <circle pathLength="1" cx="551" cy="152" r="3.5"/>
+              <circle pathLength="1" cx="385" cy="184" r="14"/>
+              <circle pathLength="1" cx="520" cy="184" r="14"/>
+              <circle pathLength="1" cx="385" cy="184" r="4.5"/>
+              <circle pathLength="1" cx="520" cy="184" r="4.5"/>
+            </g>
+          </g>
+        </svg>
