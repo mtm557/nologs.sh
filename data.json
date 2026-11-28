@@ -19,7 +19,7 @@
       "note": "Set action to your list's signup URL (for example a self-hosted listmonk form) to switch signups on."
     },
     "about": {
-      "who": "Run independently by one person. Add a line about yourself here.",
+      "who": "Run independently by one person.",
       "contact": ""
     }
   },
