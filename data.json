@@ -598,21 +598,64 @@
       ],
       "alts": [
         {
-          "name": "Photos pick 1",
+          "id": "ente",
+          "name": "Ente Photos",
           "level": "basic",
-          "effort": "medium",
+          "effort": "easy",
           "cost": "Freemium",
+          "source": "open",
+          "hosting": "canselfhost",
           "tags": [
-            "End-to-end encrypted"
-          ]
+            "End-to-end encrypted",
+            "Face and object search on device",
+            "Google Photos import"
+          ],
+          "platforms": [
+            "Android",
+            "iOS",
+            "Desktop",
+            "Web"
+          ],
+          "url": "https://ente.io",
+          "note": "The closest thing to Google Photos without the scanning: automatic backup, albums, sharing and search, all encrypted before it leaves your phone. You can run the server yourself."
         },
         {
-          "name": "Photos pick 2",
-          "level": "max",
-          "effort": "hard",
-          "cost": "Free",
+          "id": "internxt",
+          "name": "Internxt",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Freemium",
           "source": "open",
-          "hosting": "selfhost"
+          "tags": [
+            "End-to-end encrypted",
+            "Photos and files in one"
+          ],
+          "platforms": [
+            "Android",
+            "iOS",
+            "Desktop",
+            "Web"
+          ],
+          "url": "https://internxt.com",
+          "note": "Encrypted cloud storage with a photo gallery and automatic phone backup, good if you also want to replace Google Drive with the same account."
+        },
+        {
+          "id": "cryptee",
+          "name": "Cryptee",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Freemium",
+          "source": "open",
+          "tags": [
+            "End-to-end encrypted",
+            "Photos and documents",
+            "No app install needed"
+          ],
+          "platforms": [
+            "Web"
+          ],
+          "url": "https://crypt.ee",
+          "note": "A small, encrypted home for photos and private documents that runs in the browser. Less automatic than Ente, but simple and quiet."
         }
       ]
     },
