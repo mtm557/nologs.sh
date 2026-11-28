@@ -215,7 +215,7 @@ about_html = (
     '<div><dt>Proof over claims</dt><dd>Independent audits, warrant canaries and real court cases count. Marketing pages do not.</dd></div>'
     '<div><dt>Business model</dt><dd>If the product is free and the company sells ads, you are the product. We look at how each one makes money.</dd></div>'
     '<div><dt>Who owns it</dt><dd>Owners decide what happens next. Ownership changes go straight onto the watchlist.</dd></div>'
-    '<div><dt>No paid placement</dt><dd>Nobody can pay to be listed or to rank higher. Referral links exist on some entries; they are marked and never decide what gets in.</dd></div></dl></section>'
+    '<div><dt>No paid placement</dt><dd>Nobody can pay to be listed or to rank higher.</dd></div></dl></section>'
     + ('<section class="grp"><h2><span><b>about_03</b> not recommended</span><span>and why</span></h2>'
        + "".join(f'<article class="it nope"><div class="hd"><h3>{e(n["name"])}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div><p class="ds">{e(n["reason"])}</p>'
                  f'<p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in n.get("sources", []))}</p></article>' for n in nr)
@@ -237,7 +237,7 @@ facts = [
     ("Server logs", site["host_logs"]),
     ("Without JavaScript", "Everything works. Script only adds the live count, saving picks in the link, motion and the plan copier."),
     ("Newsletter", "The only thing that ever leaves this page is an email address you choose to type into the alert signup. It goes to the mailing list and nowhere else."),
-    ("Money", site["referral_note"]),
+    ("Money", "No ads, no sponsors, no paid placements. Optional donations only."),
 ]
 src_links = " · ".join(x for x in [
     f'<a href="{e(site["repo"])}" rel="noreferrer noopener">source code</a>' if site.get("repo") else "",
@@ -341,7 +341,7 @@ page = f"""<!doctype html>
   <div id="max">
 {chr(10).join(mx)}
   </div>
-  <p class="foot">Entries named “pick” are placeholders still to fill in. {e(site["referral_note"])}</p>
+  <p class="foot">Entries named “pick” are placeholders still to fill in.</p>
 </section>
 <section class="page" id="monitor">
   <div class="intro"><h1>Trust, but keep checking.</h1><p>A private app today can be sold, rewrite its policy or fail an audit tomorrow. {e(site["name"])} watches every company it recommends and tells you when one slips.</p></div>
