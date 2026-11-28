@@ -1063,15 +1063,23 @@
       ],
       "alts": [
         {
-          "name": "Keyboard pick 1",
+          "id": "futokeyboard",
+          "name": "FUTO Keyboard",
           "level": "better",
           "effort": "easy",
           "cost": "Free",
-          "source": "open",
+          "source": "available",
           "hosting": "offline",
           "tags": [
-            "No network access"
-          ]
+            "Works fully offline",
+            "Offline voice typing",
+            "Swipe typing"
+          ],
+          "platforms": [
+            "Android"
+          ],
+          "url": "https://keyboard.futo.org/",
+          "note": "A full-featured keyboard that runs entirely on your phone, including voice typing, so nothing you type is sent anywhere. The code is public to read but under FUTO's own license rather than an open-source one."
         }
       ]
     },
