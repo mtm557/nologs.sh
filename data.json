@@ -1475,24 +1475,42 @@
       ],
       "alts": [
         {
-          "name": "Camera pick 1",
-          "level": "better",
-          "effort": "medium",
-          "cost": "Paid",
-          "tags": [
-            "Local storage"
-          ]
-        },
-        {
-          "name": "Smart home pick 1",
+          "id": "homeassistant",
+          "name": "Home Assistant",
           "level": "max",
           "effort": "hard",
           "cost": "Free",
           "source": "open",
           "hosting": "selfhost",
           "tags": [
-            "Works without internet"
-          ]
+            "Local control",
+            "Works without internet",
+            "Zigbee, Z-Wave, Matter"
+          ],
+          "platforms": [
+            "Raspberry Pi",
+            "Linux server"
+          ],
+          "url": "https://www.home-assistant.io",
+          "note": "Runs your whole smart home from a box on your own network, so lights and locks keep working when a company's cloud goes down. Expect a learning curve and to manage your own updates."
+        },
+        {
+          "id": "reolink",
+          "name": "Reolink",
+          "level": "better",
+          "effort": "medium",
+          "cost": "Paid",
+          "source": "closed",
+          "tags": [
+            "Local storage",
+            "No subscription needed",
+            "Works with Home Assistant"
+          ],
+          "platforms": [
+            "Cameras"
+          ],
+          "url": "https://reolink.com",
+          "note": "Cameras that record to a card or a recorder in your home instead of someone's cloud. For the most privacy, block them from the internet and view them through Home Assistant."
         }
       ]
     },
