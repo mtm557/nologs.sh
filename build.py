@@ -15,6 +15,32 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 PREVIEW = "--preview" in sys.argv
 d = json.loads((ROOT / "data.json").read_text())
+
+
+# ---------- keep lists alphabetical, so new entries land in the right place on their own ----------
+def abc(x):
+    """Sort key: case-insensitive, numbers before letters, placeholders ("pick") last."""
+    n = str(x).casefold().strip()
+    return (" pick" in n or n.startswith("pick"), n)
+
+
+def by_name(items, key="name"):
+    return sorted(items, key=lambda i: abc(i.get(key) or i.get("label", "")))
+
+
+d["categories"] = by_name(d["categories"])
+for _c in d["categories"]:
+    _c["apps"] = by_name(_c["apps"])
+    _c["alts"] = by_name(_c["alts"])
+d["extensions"] = by_name(d["extensions"])
+for _x in d["extensions"]:
+    _x["items"] = by_name(_x["items"])
+d["swaps"] = by_name(d.get("swaps", []), "from")
+d["tools"] = by_name(d.get("tools", []))
+d["settings"] = by_name(d.get("settings", []), "platform")
+d["brokers"] = by_name(d.get("brokers", []))
+d["not_recommended"] = by_name(d.get("not_recommended", []))
+# left in the order written on purpose: maxsetup (a step-by-step stack), monitor.watch, monitor.log (newest first)
 site = d["site"]
 e = lambda s: html.escape(str(s), quote=True)
 b64 = lambda p: base64.b64encode(Path(p).read_bytes()).decode()
@@ -92,7 +118,7 @@ for c in d["categories"]:
     for ap in c["apps"]:
         aid = ap["id"]
         assert SAFE.match(aid) and aid not in RESERVED, aid
-        side_apps.append(f'<label><input type="checkbox" class="pick vh" id="p-{aid}" data-a="{aid}" data-cat="{cid}" data-n="{e(ap["name"])}" data-by="{e(ap["by"])}"><span>{e(ap["name"])}</span></label>')
+        side_apps.append((abc(ap["name"]), f'<label><input type="checkbox" class="pick vh" id="p-{aid}" data-a="{aid}" data-cat="{cid}" data-n="{e(ap["name"])}" data-by="{e(ap["by"])}"><span>{e(ap["name"])}</span></label>'))
         pick_css.append(f"body:has(#p-{aid}:checked) #list .grp[data-cat={cid}]{{display:block}}")
         pick_css.append(f"body:has(#p-{aid}:checked) .col li[data-a={aid}]{{display:flex}}")
         cols.append(f'<li data-a="{aid}"><b>{e(ap["name"])}</b> <span class="by">{e(ap["by"].lower())} sees:</span> <span class="rd" tabindex="0">{e(ap.get("collects", ""))}</span></li>')
@@ -308,7 +334,7 @@ page = f"""<!doctype html>
   <div class="side" data-for="switch">
     <p class="count"><b id="n">{total}</b> of {total} alternatives</p>
     <h4><span>WHO HAS YOU</span><label class="more"><input type="checkbox" id="appsall" class="vh"><span class="o">all {len(side_apps)}</span><span class="c">less</span></label></h4>
-    <div class="chips apps">{"".join(side_apps)}</div>
+    <div class="chips apps">{"".join(h for _, h in sorted(side_apps))}</div>
     <h4>FILES</h4>
     <ul class="cats"><li><label><input type="radio" name="cat" id="c-all" class="vh" checked><span>All</span><i>{total}</i></label></li>{"".join(side_cats)}</ul>
     <h4>ONLY SHOW</h4>
