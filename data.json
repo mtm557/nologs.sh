@@ -13,7 +13,7 @@
     },
     "referral_note": "Some links are referral links. They're marked, they never change what's recommended, and this site doesn't track who clicks.",
     "newsletter": {
-      "action": "",
+      "action": "https://buttondown.com/api/emails/embed-subscribe/nologs.sh",
       "method": "post",
       "email_field": "email",
       "note": "Set action to your list's signup URL (for example a self-hosted listmonk form) to switch signups on."

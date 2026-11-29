@@ -227,7 +227,7 @@ mon_html = (
     '<label><input type="radio" name="scope" value="some" class="vh"><span>only what I pick</span></label></div>'
     f'<div class="chips pickw">{watch_opts}</div></fieldset>'
     f'<button type="submit"{"" if form_on else " disabled"}>{"join the waitlist →" if form_on else "waitlist opens soon"}</button></form>'
-    '<ul class="promise"><li>Your email is used for alerts and nothing else. Never sold, never shared.</li><li>Plain-text emails. No tracking pixels, no tracked links.</li>'
+    '<ul class="promise"><li>Your email is used for alerts and nothing else. Never sold, never shared.</li><li>Signups are handled by Buttondown. You\'ll get one email to confirm it\'s really you.</li><li>Plain-text emails. No tracking pixels, no tracked links.</li>'
     '<li>Every email has a one-click unsubscribe, and unsubscribing deletes your address.</li></ul></section>')
 
 # ---------- about ----------
@@ -255,6 +255,8 @@ about_html = (
 from urllib.parse import urlsplit
 _nl = site.get("newsletter", {}).get("action", "")
 FORM_SRC = f"{urlsplit(_nl).scheme}://{urlsplit(_nl).netloc}" if _nl.startswith("https://") else "'none'"
+if "buttondown.com" in FORM_SRC:
+    FORM_SRC += " https://buttondown.email"  # Buttondown sometimes answers from its older domain
 SHOWN = f"default-src 'none'; script-src (hashes of this page's own scripts); style-src (hash of its own styles); img-src data:; font-src data:; base-uri 'none'; form-action {FORM_SRC}; frame-ancestors 'none'"
 facts = [
     ("Analytics", "None. No counters, pixels, heatmaps or “privacy-friendly” analytics either."),
@@ -263,7 +265,7 @@ facts = [
     ("Headers", "Referrer-Policy: no-referrer. A Permissions-Policy denies camera, mic, location and interest cohorts. X-Content-Type-Options: nosniff."),
     ("Server logs", site["host_logs"]),
     ("Without JavaScript", "Everything works. Script only adds the live count, saving picks in the link, motion and the plan copier."),
-    ("Newsletter", "The only thing that ever leaves this page is an email address you choose to type into the alert signup. It goes to the mailing list and nowhere else."),
+    ("Newsletter", "The only thing that ever leaves this page is an email address you choose to type into the waitlist. It goes to our list on Buttondown and nowhere else. Open and click tracking are off."),
     ("Money", "No ads, no sponsors, no paid placements. Optional donations only."),
 ]
 src_links = " · ".join(x for x in [
