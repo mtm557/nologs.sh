@@ -205,7 +205,7 @@ hd.append('<ul class="brk">' + "".join(
 mon = d.get("monitor", {})
 nl = site.get("newsletter", {})
 watch_opts = "".join(
-    f'<label><input type="checkbox" name="watch" value="{e(a.get("id") or re.sub(r"[^a-z0-9]+", "", a["name"].lower()))}" class="vh"><span>{e(a["name"])}</span></label>'
+    f'<label><input type="checkbox" name="tag" value="{e(a.get("id") or re.sub(r"[^a-z0-9]+", "", a["name"].lower()))}" class="vh"><span>{e(a["name"])}</span></label>'
     for c in d["categories"] for a in c["alts"] if not a.get("link"))
 log = mon.get("log", [])
 log_html = ("".join(
@@ -218,14 +218,15 @@ mon_html = (
     '<dl class="kv">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in mon.get("watch", [])) + '</dl></section>'
     '<section class="grp"><h2><span><b>watch_02</b> alert log</span><span>newest first</span></h2>'
     f'<ul class="log">{log_html}</ul></section>'
-    '<section class="grp" id="signup"><h2><span><b>watch_03</b> get the alert</span><span>one email, only when it matters</span></h2>'
-    '<p class="ds">Leave an email and we\'ll write only when something you use changes for the worse: a new privacy policy, a failed audit, a sale to a new owner, a breach. No digest, no marketing, nothing else.</p>'
+    '<section class="grp" id="signup"><h2><span><b>watch_03</b> join the waitlist</span><span>one email, only when it matters</span></h2>'
+    '<p class="ds">Alerts aren\'t live yet. Join the waitlist and you\'ll be first to get them. After that we\'ll write only when something you use changes for the worse: a new privacy policy, a failed audit, a sale to a new owner, a breach. No digest, no marketing, nothing else.</p>'
     + (f'<form class="nl" method="{e(nl.get("method", "post"))}" action="{e(nl["action"])}">' if form_on else '<form class="nl off">')
     + f'<label class="em"><span>email</span><input type="email" name="{e(nl.get("email_field", "email"))}" required autocomplete="email" placeholder="you@example.com"{"" if form_on else " disabled"}></label>'
+    '<input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="waitlist">'
     '<fieldset><legend>watch</legend><div class="chips"><label><input type="radio" name="scope" value="all" class="vh" checked><span>everything listed</span></label>'
     '<label><input type="radio" name="scope" value="some" class="vh"><span>only what I pick</span></label></div>'
     f'<div class="chips pickw">{watch_opts}</div></fieldset>'
-    f'<button type="submit"{"" if form_on else " disabled"}>{"notify me →" if form_on else "signups open soon"}</button></form>'
+    f'<button type="submit"{"" if form_on else " disabled"}>{"join the waitlist →" if form_on else "waitlist opens soon"}</button></form>'
     '<ul class="promise"><li>Your email is used for alerts and nothing else. Never sold, never shared.</li><li>Plain-text emails. No tracking pixels, no tracked links.</li>'
     '<li>Every email has a one-click unsubscribe, and unsubscribing deletes your address.</li></ul></section>')
 
