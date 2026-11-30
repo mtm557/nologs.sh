@@ -278,3 +278,13 @@ aside li :is(label,a){color:#d0d0d0;padding:6px 0}
 #list .it.pick:not(.nope){border-color:rgba(95,242,160,.38);background:linear-gradient(rgba(95,242,160,.045),rgba(95,242,160,.012));box-shadow:0 0 0 1px rgba(95,242,160,.08),0 0 28px -8px rgba(95,242,160,.28)}
 #list .it.pick:not(.nope):hover{border-color:rgba(95,242,160,.7)}
 .tg .sp{border:1px solid rgba(95,242,160,.55)!important;background:rgba(95,242,160,.12);color:var(--g)!important;font-weight:700}
+/* bottom of the main page: watchdog signup and the data broker shortcut */
+.home-x{margin-top:8px}
+.home-x h2{align-items:baseline}
+.home-x h2 a{color:var(--g);letter-spacing:.06em;text-transform:none}
+.home-x h2 a:hover{text-decoration:underline}
+.home-x>.ds{margin-top:14px}
+.nl.inline{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 16px;max-width:620px;margin-top:16px}
+.nl.inline .em{gap:0}
+.home-x .feat{border:1px solid #242424;border-radius:14px;padding:20px;background:rgba(255,255,255,.02);margin-top:16px}
+@media (max-width:600px){.nl.inline{grid-template-columns:minmax(0,1fr)}}

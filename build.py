@@ -198,12 +198,14 @@ for p in d["settings"]:
     hd.append(f'<div><h3>{e(p["platform"])}</h3><ol>{"".join(f"<li>{e(i)}</li>" for i in p["items"])}</ol></div>')
 hd.append('</div></section><section class="grp" id="h-brokers"><h2><span>Data brokers</span><span>get your details taken down</span></h2>')
 bs = d.get("broker_service")
+incogni_card = ""
 if bs:
     wide = find("logos", f'{bs.get("logo", "")}.png')
     img = f'<img class="wide" src="data:image/png;base64,{b64(wide)}" alt="{e(bs["name"])}" height="24">' if wide else f'<b>{e(bs["name"])}</b>'
     href, rel = (bs["ref"], "sponsored noreferrer noopener") if bs.get("ref") else (bs.get("url", "#"), "noreferrer noopener")
-    hd.append(f'<article class="it feat">{img}<p class="ds">{e(bs["note"])}</p>'
+    incogni_card = (f'<article class="it feat">{img}<p class="ds">{e(bs["note"])}</p>'
               + tags([bs.get("cost", "Paid")], (REFTAG if bs.get("ref") else "") + f'<a class="go" href="{e(href)}" rel="{rel}">VISIT {e(bs["name"]).upper()} →</a>') + '</article>')
+    hd.append(incogni_card)
 hd.append('<ul class="brk">' + "".join(
     f'<li><b>{e(b["name"])}</b><span>{e(b["how"])}</span><span>~{e(b["time"])}</span><a href="{e(b.get("url") or "#")}" rel="noreferrer noopener">OPT OUT →</a></li>'
     for b in d["brokers"]) + '</ul></section>')
@@ -236,6 +238,17 @@ mon_html = (
     f'<button type="submit"{"" if form_on else " disabled"}>{"join the waitlist →" if form_on else "waitlist opens soon"}</button></form>'
     '<ul class="promise"><li>Your email is used for alerts and nothing else. Never sold, never shared.</li><li>Signups are handled by Buttondown. You\'ll get one email to confirm it\'s really you.</li><li>Plain-text emails. No tracking pixels, no tracked links.</li>'
     '<li>Every email has a one-click unsubscribe, and unsubscribing deletes your address.</li></ul></section>')
+
+# ---------- bottom of the main page: the watchdog and the data broker shortcut ----------
+home_extra = (
+    '<section class="grp home-x" id="home-watch"><h2><span><b>watch</b> know when one goes bad</span><a href="#monitor">how it works →</a></h2>'
+    '<p class="ds">We keep checking every company on this page. If one rewrites its privacy policy, gets sold or fails an audit, people on the waitlist hear first. One email, only when it matters.</p>'
+    + (f'<form class="nl inline" method="{e(nl.get("method", "post"))}" action="{e(nl["action"])}">' if form_on else '<form class="nl inline off">')
+    + f'<label class="em"><span class="vh">email</span><input type="email" name="{e(nl.get("email_field", "email"))}" required autocomplete="email" placeholder="you@example.com"{"" if form_on else " disabled"}></label>'
+    '<input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="waitlist">'
+    f'<button type="submit"{"" if form_on else " disabled"}>{"join the waitlist →" if form_on else "waitlist opens soon"}</button></form>'
+    '<p class="gb">No tracking pixels, no tracked links. One-click unsubscribe deletes your address.</p></section>'
+    + (f'<section class="grp home-x"><h2><span><b>brokers</b> get your details taken down</span><a href="#h-brokers">free opt-outs →</a></h2>{incogni_card}</section>' if incogni_card else ""))
 
 # ---------- about ----------
 ab = site.get("about", {})
@@ -389,7 +402,8 @@ page = f"""<!doctype html>
   <div id="max">
 {chr(10).join(mx)}
   </div>
-  <p class="foot">Entries named “pick” are placeholders still to fill in.</p>
+{home_extra}
+
 </section>
 <section class="page" id="monitor">
   <div class="intro"><h1>Trust, but keep checking.</h1><p>A private app today can be sold, rewrite its policy or fail an audit tomorrow. {e(site["name"])} watches every company it recommends and tells you when one slips.</p></div>
