@@ -528,7 +528,10 @@
           ],
           "id": "standardnotes",
           "url": "https://standardnotes.com",
-          "note": "Simple encrypted notes that sync everywhere. Built to last, with a plain, focused editor."
+          "note": "Simple encrypted notes that sync everywhere. Built to last, with a plain, focused editor.",
+          "flag": "proton",
+          "strike": true,
+          "flag_note": "Owned by Proton since April 2024, when it bought Standard Notes. It still runs as its own app, but the same leadership concerns apply."
         },
         {
           "name": "Privacy Notes",
@@ -1956,11 +1959,12 @@
   "concerns": {
     "proton": {
       "name": "Proton",
-      "applies": "Proton Mail, VPN, Pass, Drive, Calendar and Docs",
+      "applies": "Proton Mail, VPN, Pass, Drive, Calendar and Docs, plus Standard Notes (owned by Proton since 2024)",
       "short": "Leadership concerns. Proton's CEO publicly praised the Republican Party in 2025, and in 2026 reportedly pushed staff to adopt AI faster while brushing off a request for more security testing.",
       "long": [
         "In January 2025, CEO Andy Yen posted on X that Republicans, once the party of big business, had become the party of “the little guys.” Proton's official account first replied in support, then deleted that reply, called it an internal miscommunication and said the company is politically neutral.",
         "Proton has also been folding AI into its products: a writing assistant in Proton Mail in 2024, then its Lumo chatbot in 2025. In October 2026 a leaked internal email said staff across the company would be re-interviewed about how they use AI, with results that could affect their jobs. 404 Media reported that Yen pushed engineers to adopt AI faster and called a request for more security testing “loser thinking.”",
+        "Standard Notes is part of this too. Proton bought it in April 2024 and said it would stay an independent, open-source product, with plans to link Proton and Standard Notes accounts. It is still a good app, but the money and the decisions now run through Proton, so it is crossed out as well.",
         "Proton apologised on October 30, 2026 and cancelled the re-interviews, but defended its wider shift toward AI-driven development. Some customers cancelled. Proton's encryption is still well regarded. Our concern is where its leadership is taking a company that holds people's most private data, so we don't recommend it."
       ],
       "sources": [
@@ -1979,6 +1983,10 @@
         [
           "PrivacySavvy",
           "https://privacysavvy.com/news/cybersecurity/proton-subscription-cancellations-ai-plans"
+        ],
+        [
+          "TechCrunch: Proton buys Standard Notes",
+          "https://techcrunch.com/2024/04/10/proton-standard-notes/"
         ]
       ]
     },

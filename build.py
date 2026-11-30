@@ -129,9 +129,9 @@ for c in d["categories"]:
         if a.get("flag"):
             cn = CONCERNS[a["flag"]]
             items.append(
-                f'<article class="it nope" data-flag="{e(a["flag"])}"><div class="hd"><h3>{logo(a.get("id"))}<span>{e(a["name"])}</span></h3>'
+                f'<article class="it nope{" x" if a.get("strike") else ""}" data-flag="{e(a["flag"])}"><div class="hd"><h3>{logo(a.get("id"))}<span>{e(a["name"])}</span></h3>'
                 f'<p class="st"><span class="no">NOT RECOMMENDED</span><span class="why" tabindex="0" aria-describedby="tip-{e(a.get("id"))}">why?'
-                f'<span class="tip" role="tooltip" id="tip-{e(a.get("id"))}">{e(cn["short"])} <a href="#nr-{e(a["flag"])}">Full story →</a></span></span></p></div></article>')
+                f'<span class="tip" role="tooltip" id="tip-{e(a.get("id"))}">{e(a.get("flag_note") or cn["short"])} <a href="#nr-{e(a["flag"])}">Full story →</a></span></span></p></div></article>')
             continue
         total += 1
         gets = ", ".join(t.lower() for t in a.get("tags", [])[:4]) or str(a.get("cost", "Free")).lower()
