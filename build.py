@@ -147,7 +147,8 @@ for c in d["categories"]:
             f'<p class="io"><span>{e(replaces.upper())}</span><span class="ar">→</span>{e(gets)}</p>'
             f'<p class="ds">{e(a.get("note", ""))}</p>{call}'
             + tags([a.get("effort", "easy"), a.get("cost", "Free")], ('<span class="sp">STAFF PICK</span>' if a.get("pick") else "")
-                   + "".join(f"<span>{e(t).upper()}</span>" for t in [HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3] if t) + (REFTAG if a.get("ref") else ""))
+                   + "".join(f"<span>{e(t).upper()}</span>" for t in [HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3] if t) + (REFTAG if a.get("ref") else "")
+                   + (f'<a class="refl" href="{e(a["ref_link"])}" rel="sponsored noreferrer noopener">referral</a>' if a.get("ref_link") else ""))
             + '</article>')
     fno += 1
     groups.append(
@@ -288,7 +289,7 @@ facts = [
     ("Server logs", site["host_logs"]),
     ("Without JavaScript", "Everything works. Script only adds the live count, saving picks in the link, motion and the plan copier."),
     ("Newsletter", "The only thing that ever leaves this page is an email address you choose to type into the waitlist. It goes to our list on Buttondown and nowhere else. Open and click tracking are off."),
-    ("Money", "No ads, no sponsors, no paid placements. Optional donations only."),
+    ("Money", "No ads, no paid sponsors and no paid placements. Optional donations, plus a few affiliate links that are labelled \u201creferral\u201d and sit next to a normal link."),
 ]
 src_links = " · ".join(x for x in [
     f'<a href="{e(site["repo"])}" rel="noreferrer noopener">source code</a>' if site.get("repo") else "",
@@ -428,7 +429,8 @@ page = f"""<!doctype html>
 <section class="page" id="support">
 {sp}
 </section>
-<footer><span>{e(site["name"])} · no trackers, no cookies, no logs · last reviewed {e(site["reviewed"])}</span><span>we were <b>never</b> here.</span></footer>
+<footer><span>{e(site["name"])} · no trackers, no cookies, no logs · last reviewed {e(site["reviewed"])}</span><span>we were <b>never</b> here.</span>
+<p class="aff">Links marked “referral” are affiliate links. They help support the creator and don't track you. {e(site["name"])} has zero paid sponsors, and every recommendation here is an app I actually use.</p></footer>
 </main>
 </div>
 <script>{JS}</script>

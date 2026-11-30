@@ -288,3 +288,6 @@ aside li :is(label,a){color:#d0d0d0;padding:6px 0}
 .nl.inline .em{gap:0}
 .home-x .feat{border:1px solid #242424;border-radius:14px;padding:20px;background:rgba(255,255,255,.02);margin-top:16px}
 @media (max-width:600px){.nl.inline{grid-template-columns:minmax(0,1fr)}}
+.tg .refl{color:var(--faint);text-transform:lowercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+.tg .refl:hover{color:var(--ink)}
+footer .aff{flex-basis:100%;margin-top:6px;color:#5d5d5d;font-size:11px;line-height:1.6}
