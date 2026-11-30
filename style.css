@@ -233,3 +233,6 @@ body:has(#f-open:checked,#f-self:checked,#f-free:checked) #list .it.nope{display
 #not-recommended .it.nope{padding:20px 0 21px}
 @media (max-width:900px){.tip{left:0;right:auto;width:100%}}
 .it.nope.x h3>span{text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.addr{display:grid;gap:4px}
+.addr code{font:13px/1.5 var(--mono);color:var(--ink);word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.addr small{font:11px var(--mono);color:var(--faint)}

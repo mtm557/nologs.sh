@@ -290,11 +290,14 @@ rc = ('<section class="grp"><h2><span>Checked live, this visit</span><span>in yo
 sup = site.get("support", {})
 sp_rows = []
 for label, key, host in [("Buy me a coffee", "buymeacoffee", "buymeacoffee.com"), ("Liberapay", "liberapay", "liberapay.com")]:
-    if sup.get(key):
+    if sup.get(key) and sup[key] != "#":
         sp_rows.append(f'<li><span>{label}</span><a href="{e(sup[key])}" rel="noreferrer noopener">{host} →</a></li>')
-sp_rows.append(f'<li><span>Monero</span><b class="xmr">{e(sup.get("monero") or "add address")}</b></li>')
+for label, key, note in [("Monero (XMR)", "monero", "private: amounts and addresses stay hidden"),
+                         ("Ethereum (ETH)", "ethereum", "public: every donation is visible on the blockchain")]:
+    if sup.get(key):
+        sp_rows.append(f'<li><span>{label}</span><div class="addr"><code class="xmr" tabindex="0">{e(sup[key])}</code><small>{note}</small></div></li>')
 sp = ('<section class="grp"><h2><span>Support</span><span>optional, always</span></h2>'
-      '<p class="ds">No ads, no sponsors, no tracking. If this saved you time, you can chip in. None of these links carry a tracking code.</p>'
+      '<p class="ds">No ads, no sponsors, no tracking. If this saved you time, you can chip in. Nothing here carries a tracking code.</p>'
       f'<ul class="kv">{"".join(sp_rows)}</ul></section>')
 
 # ---------- page-level CSS generated from data ----------
