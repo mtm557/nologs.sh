@@ -61,21 +61,50 @@
           "name": "Chrome",
           "by": "Google",
           "collects": "Signing in syncs your history to Google, the largest ad company in the world.",
-          "source": "closed"
+          "source": [
+            "Chrome privacy notice",
+            "https://www.google.com/chrome/privacy/"
+          ],
+          "sees": [
+            "the sites you visit (with sync on)",
+            "what you type in the address bar",
+            "your location",
+            "device and usage data"
+          ],
+          "detail": "Signed in with sync on, your browsing history is stored in your Google Account. Google's own App Store label lists location, browsing and search history among the data linked to you."
         },
         {
           "id": "firefox",
           "name": "Firefox",
           "by": "Mozilla",
           "collects": "Sends telemetry to Mozilla by default, and keeps adding AI features.",
-          "source": "open"
+          "source": [
+            "Firefox privacy notice",
+            "https://www.mozilla.org/privacy/firefox/"
+          ],
+          "sees": [
+            "technical and interaction data",
+            "which features you use",
+            "sponsored-content clicks"
+          ],
+          "detail": "Firefox sends telemetry to Mozilla by default, and Mozilla now runs an ad business. It doesn't keep your browsing history on its servers unless you turn on sync, which is end-to-end encrypted."
         },
         {
           "id": "edge",
           "name": "Edge",
           "by": "Microsoft",
           "collects": "Sends diagnostic and usage data to Microsoft by default.",
-          "source": "closed"
+          "source": [
+            "Microsoft Edge privacy",
+            "https://learn.microsoft.com/legal/microsoft-edge/privacy"
+          ],
+          "sees": [
+            "diagnostic data about how you browse",
+            "browsing history, if personalisation is on",
+            "what you type in the address bar",
+            "a browser identifier sent with Bing searches"
+          ],
+          "detail": "With the personalisation setting on, Microsoft collects your history, favourites and the pages you view to target ads across Bing and Microsoft News."
         }
       ],
       "alts": [
@@ -137,14 +166,34 @@
           "name": "Google Search",
           "by": "Google",
           "collects": "Searches are tied to your account and used to target ads.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "every search you make",
+            "what you click",
+            "your location",
+            "your device"
+          ],
+          "detail": "Searches are saved to your Google Account's activity and combined with your other Google activity to personalise results and ads."
         },
         {
           "id": "bing",
           "name": "Bing",
           "by": "Microsoft",
           "collects": "Searches feed Microsoft's ad network.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "every search you make",
+            "what you click",
+            "your location",
+            "your device"
+          ],
+          "detail": "Searches are logged and, with personalised ads on, used to target ads across Microsoft's network."
         }
       ],
       "alts": [
@@ -231,30 +280,67 @@
           "name": "Gmail",
           "by": "Google",
           "collects": "Your mail sits on Google's servers without end-to-end encryption.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "every email you send and receive",
+            "who you write to",
+            "attachments",
+            "sign-in location"
+          ],
+          "detail": "Mail is encrypted in transit but not end-to-end, so Google can read it on its servers. Google says it no longer uses email content to personalise ads, but it does scan it for spam, smart features and safety."
         },
         {
           "id": "outlook",
           "name": "Outlook",
           "by": "Microsoft",
           "collects": "Free accounts show ads and store mail without end-to-end encryption.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "every email you send and receive",
+            "contacts and calendar",
+            "sign-in location",
+            "usage data"
+          ],
+          "detail": "Mail isn't end-to-end encrypted, and free accounts are ad-supported."
         },
         {
           "id": "yahoomail",
           "name": "Yahoo Mail",
           "by": "Yahoo",
           "collects": "Free accounts show ads, and mail isn't end-to-end encrypted.",
-          "source": "closed",
-          "abbr": "Y!"
+          "source": [
+            "Yahoo privacy policy",
+            "https://legal.yahoo.com/us/en/yahoo/privacy/index.html"
+          ],
+          "abbr": "Y!",
+          "sees": [
+            "every email you send and receive",
+            "who you write to",
+            "device and location data"
+          ],
+          "detail": "Yahoo's privacy policy allows it to analyse account content to target ads, and mail isn't end-to-end encrypted."
         },
         {
           "id": "icloudmail",
           "name": "iCloud Mail",
           "by": "Apple",
           "collects": "Not end-to-end encrypted, even with Advanced Data Protection on.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "iCloud data security overview",
+            "https://support.apple.com/102651"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "every email you send and receive",
+            "who you write to"
+          ],
+          "detail": "iCloud Mail is one of the services Apple doesn't end-to-end encrypt, even with Advanced Data Protection on, because it has to work with ordinary email."
         }
       ],
       "alts": [
@@ -318,29 +404,63 @@
           "by": "Meta",
           "collects": "Messages are encrypted, but who you talk to, and when, goes to Meta.",
           "logo_mono": true,
-          "source": "closed"
+          "source": [
+            "WhatsApp privacy policy",
+            "https://www.whatsapp.com/legal/privacy-policy"
+          ],
+          "sees": [
+            "who you message and call, and when",
+            "your phone number and contacts",
+            "your IP address and device",
+            "group memberships"
+          ],
+          "detail": "Message contents are end-to-end encrypted, but the metadata around them (who, when, how often) is collected and can be shared with other Meta companies."
         },
         {
           "id": "messenger",
           "name": "Messenger",
           "by": "Meta",
           "collects": "Tied to your Facebook identity and its ad profile.",
-          "source": "closed"
+          "source": [
+            "Meta Privacy Policy",
+            "https://www.facebook.com/privacy/policy/"
+          ],
+          "sees": [
+            "who you talk to, and when",
+            "your Facebook profile and contacts",
+            "links and media you share",
+            "device and location data"
+          ],
+          "detail": "Messenger is tied to your Facebook identity, so what Meta learns feeds the same profile that targets ads across Facebook and Instagram."
         },
         {
           "id": "imessage",
           "name": "iMessage",
           "by": "Apple",
           "collects": "Encrypted between Apple devices, but iCloud backups aren't unless you turn on Advanced Data Protection.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "iCloud data security overview",
+            "https://support.apple.com/102651"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "who you message, in Apple's delivery logs",
+            "your messages, if iCloud backup is on without Advanced Data Protection"
+          ],
+          "detail": "Messages are end-to-end encrypted in transit, but standard iCloud backups hold a key Apple can use, unless you turn on Advanced Data Protection."
         },
         {
           "id": "sms",
           "name": "Text messages",
           "by": "Your carrier",
           "collects": "SMS isn't encrypted, so your carrier can read and store every text.",
-          "abbr": "SMS"
+          "abbr": "SMS",
+          "sees": [
+            "the content of every text",
+            "who you text, and when",
+            "your rough location from cell towers"
+          ],
+          "detail": "Ordinary texts aren't encrypted end to end, so your carrier can read, store and hand them over when asked."
         }
       ],
       "alts": [
@@ -388,7 +508,16 @@
           "name": "Google Drive",
           "by": "Google",
           "collects": "Files aren't end-to-end encrypted, so Google can scan them.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "every file you store",
+            "file names and sharing",
+            "who you share with"
+          ],
+          "detail": "Files aren't end-to-end encrypted. Google scans them for policy violations and, if you allow it, lets Gemini read them."
         },
         {
           "id": "dropbox",
@@ -396,14 +525,32 @@
           "by": "Dropbox",
           "collects": "Files aren't end-to-end encrypted by default.",
           "logo_mono": true,
-          "source": "closed"
+          "source": [
+            "Dropbox privacy policy",
+            "https://www.dropbox.com/privacy"
+          ],
+          "sees": [
+            "every file you store",
+            "file names and sharing",
+            "device and usage data"
+          ],
+          "detail": "Files are encrypted on Dropbox's servers, but Dropbox holds the keys, so it can access them."
         },
         {
           "id": "onedrive",
           "name": "OneDrive",
           "by": "Microsoft",
           "collects": "Files aren't end-to-end encrypted.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "every file you store",
+            "photos, which can be scanned for faces",
+            "sharing and usage data"
+          ],
+          "detail": "Files aren't end-to-end encrypted, and Microsoft scans content for policy violations."
         }
       ],
       "alts": [
@@ -479,14 +626,32 @@
           "name": "Google Docs",
           "by": "Google",
           "collects": "Documents are stored where Google can read them.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "everything you write",
+            "edit history",
+            "who you share with"
+          ],
+          "detail": "Documents live readable on Google's servers, and Gemini features can read them when switched on."
         },
         {
           "id": "m365",
           "name": "Microsoft 365",
           "by": "Microsoft",
           "collects": "Documents are stored where Microsoft can read them.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "everything you write",
+            "edit history",
+            "diagnostic data"
+          ],
+          "detail": "Documents saved to OneDrive or SharePoint aren't end-to-end encrypted, and the Office apps send diagnostic data to Microsoft."
         }
       ],
       "alts": [
@@ -532,7 +697,16 @@
           "name": "Google Keep",
           "by": "Google",
           "collects": "Notes aren't end-to-end encrypted.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "every note and list",
+            "reminders, including location ones",
+            "images and voice memos"
+          ],
+          "detail": "Notes are stored readable in your Google Account."
         },
         {
           "id": "evernote",
@@ -540,14 +714,28 @@
           "by": "Bending Spoons",
           "collects": "Notes aren't end-to-end encrypted.",
           "logo_mono": true,
-          "source": "closed"
+          "source": [
+            "Evernote privacy policy",
+            "https://evernote.com/privacy/policy"
+          ],
+          "sees": [
+            "every note",
+            "attachments and web clips",
+            "usage data"
+          ],
+          "detail": "Notes aren't end-to-end encrypted, so Evernote can access them on its servers."
         },
         {
           "id": "notion",
           "name": "Notion",
           "by": "Notion Labs",
           "collects": "Your pages live on Notion's servers without end-to-end encryption.",
-          "source": "closed"
+          "sees": [
+            "every page and database",
+            "files you upload",
+            "usage data"
+          ],
+          "detail": "Pages aren't end-to-end encrypted, and AI features send your content to outside model providers."
         }
       ],
       "alts": [
@@ -628,14 +816,31 @@
           "name": "Google Photos",
           "by": "Google",
           "collects": "Photos are analysed for faces, places and objects.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "every photo and video",
+            "faces, places and objects in them",
+            "where and when each was taken"
+          ],
+          "detail": "Google analyses your library to group faces and power search, and photo location data adds to your timeline."
         },
         {
           "id": "icloudphotos",
           "name": "iCloud Photos",
           "by": "Apple",
           "collects": "End-to-end encrypted only if you turn on Advanced Data Protection.",
-          "source": "closed"
+          "source": [
+            "iCloud data security overview",
+            "https://support.apple.com/102651"
+          ],
+          "sees": [
+            "every photo and video",
+            "where and when each was taken"
+          ],
+          "detail": "iCloud Photos is end-to-end encrypted only if you turn on Advanced Data Protection. Otherwise Apple holds the keys."
         }
       ],
       "alts": [
@@ -711,22 +916,47 @@
           "name": "Google Calendar",
           "by": "Google",
           "collects": "Where you'll be, and with whom, stored readable by Google.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "where you'll be, and when",
+            "who you meet",
+            "notes and attachments on events"
+          ],
+          "detail": "Your calendar is stored readable in your Google Account."
         },
         {
           "id": "outlookcal",
           "name": "Outlook Calendar",
           "by": "Microsoft",
           "collects": "Events stored without end-to-end encryption.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "where you'll be, and when",
+            "who you meet"
+          ],
+          "detail": "Events aren't end-to-end encrypted."
         },
         {
           "id": "applecal",
           "name": "Apple Calendar",
           "by": "Apple",
           "collects": "iCloud calendars are end-to-end encrypted only with Advanced Data Protection on.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "iCloud data security overview",
+            "https://support.apple.com/102651"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "where you'll be, and when",
+            "who you meet"
+          ],
+          "detail": "iCloud calendars are end-to-end encrypted only with Advanced Data Protection on."
         }
       ],
       "alts": [
@@ -771,22 +1001,48 @@
           "name": "Google Maps",
           "by": "Google",
           "collects": "Trips and searches build a location profile tied to your account.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "everywhere you go",
+            "what you search for",
+            "where you live and work",
+            "your commute"
+          ],
+          "detail": "With Location History on, Google keeps a timeline of your movements. Searches and directions are tied to your account either way."
         },
         {
           "id": "waze",
           "name": "Waze",
           "by": "Google",
           "collects": "Shares your live location while you drive.",
-          "source": "closed"
+          "source": [
+            "Waze privacy policy",
+            "https://support.google.com/waze/answer/12075406"
+          ],
+          "sees": [
+            "your precise location while driving",
+            "your routes and saved places",
+            "how often you use it"
+          ],
+          "detail": "Waze is built on a constant stream of your GPS data, and its ads target you by where you are."
         },
         {
           "id": "applemaps",
           "name": "Apple Maps",
           "by": "Apple",
           "collects": "Better than most, but your trips still run through Apple's servers.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "Apple Privacy Policy",
+            "https://www.apple.com/legal/privacy/"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "where you search and navigate"
+          ],
+          "detail": "Apple says trips aren't tied to your Apple Account and uses rotating identifiers, but requests still go through its servers."
         }
       ],
       "alts": [
@@ -829,7 +1085,16 @@
           "name": "Plex",
           "by": "Plex",
           "collects": "Needs a Plex account to stream your own files, and was breached in 2022 and again in 2025.",
-          "source": "closed"
+          "source": [
+            "Plex privacy policy",
+            "https://www.plex.tv/about/privacy-legal/"
+          ],
+          "sees": [
+            "your account, email and IP address",
+            "what you watch, and when",
+            "your server's library names"
+          ],
+          "detail": "You need a Plex account even to stream your own files, and Plex reported breaches in 2022 and 2025."
         }
       ],
       "alts": [
@@ -859,38 +1124,64 @@
           "name": "LastPass",
           "by": "LastPass",
           "collects": "Encrypted customer vaults were stolen in a 2022 breach.",
-          "source": "closed"
+          "sees": [
+            "your encrypted vault",
+            "website addresses you save, which weren't always encrypted",
+            "billing and contact details"
+          ],
+          "detail": "Attackers stole encrypted vault backups in 2022, and some site addresses in them were stored unencrypted."
         },
         {
           "id": "chromepw",
           "name": "Chrome passwords",
           "by": "Google",
           "collects": "Ties every password to your Google account.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "every saved password",
+            "the sites they're for",
+            "your Google Account"
+          ],
+          "detail": "Passwords sync through your Google Account. On-device encryption that only you can unlock is available but off by default."
         },
         {
           "id": "nordpass",
           "name": "NordPass",
           "by": "Nord Security",
           "collects": "Closed source, from the same company as NordVPN.",
-          "source": "closed",
-          "abbr": "NP"
+          "abbr": "NP",
+          "sees": [
+            "your encrypted vault",
+            "account, device and usage data"
+          ],
+          "detail": "Vaults are encrypted, but the apps are closed source, so you can't check how."
         },
         {
           "id": "keeper",
           "name": "Keeper",
           "by": "Keeper Security",
           "collects": "Closed source, so you can't check how your vault is handled.",
-          "source": "closed",
-          "abbr": "Ke"
+          "abbr": "Ke",
+          "sees": [
+            "your encrypted vault",
+            "account, device and usage data"
+          ],
+          "detail": "Vaults are encrypted, but the apps are closed source."
         },
         {
           "id": "dashlane",
           "name": "Dashlane",
           "by": "Dashlane",
           "collects": "Closed-source apps, so you have to take its security on trust.",
-          "source": "closed",
-          "abbr": "Da"
+          "abbr": "Da",
+          "sees": [
+            "your encrypted vault",
+            "account, device and usage data"
+          ],
+          "detail": "Vaults are encrypted, but you have to trust closed-source apps to keep them that way."
         }
       ],
       "alts": [
@@ -953,14 +1244,27 @@
           "name": "Google Authenticator",
           "by": "Google",
           "collects": "Cloud sync backs your codes up to your Google account.",
-          "source": "closed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "your 2FA secrets, if cloud sync is on",
+            "your Google Account"
+          ],
+          "detail": "Cloud backup isn't end-to-end encrypted, so anyone who gets into your Google Account gets your codes too."
         },
         {
           "id": "authy",
           "name": "Authy",
           "by": "Twilio",
           "collects": "Needs your phone number; Twilio leaked 33 million numbers in 2024.",
-          "source": "closed"
+          "sees": [
+            "your phone number",
+            "your 2FA secrets, in an encrypted backup",
+            "device data"
+          ],
+          "detail": "Twilio confirmed in 2024 that attackers obtained 33 million Authy phone numbers."
         }
       ],
       "alts": [
@@ -1011,38 +1315,78 @@
           "name": "NordVPN",
           "by": "Nord Security",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": "closed"
+          "source": [
+            "NordVPN privacy policy",
+            "https://nordvpn.com/privacy-policy/"
+          ],
+          "sees": [
+            "every connection you make, in principle",
+            "your payment details and email"
+          ],
+          "detail": "A VPN sees what your ISP used to see. You're trusting its no-logs promise and its audits."
         },
         {
           "id": "surfshark",
           "name": "Surfshark",
           "by": "Surfshark",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "Surfshark privacy policy",
+            "https://surfshark.com/privacy"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "every connection you make, in principle",
+            "your payment details and email"
+          ],
+          "detail": "A VPN sees what your ISP used to see. You're trusting its no-logs promise."
         },
         {
           "id": "expressvpn",
           "name": "ExpressVPN",
           "by": "Kape",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": "closed"
+          "source": [
+            "ExpressVPN privacy policy",
+            "https://www.expressvpn.com/privacy-policy"
+          ],
+          "sees": [
+            "every connection you make, in principle",
+            "your payment details and email"
+          ],
+          "detail": "Owned by Kape, a company that earlier ran adware businesses."
         },
         {
           "id": "pia",
           "name": "Private Internet Access",
           "by": "Kape",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": "closed",
-          "abbr": "PIA"
+          "source": [
+            "PIA privacy policy",
+            "https://www.privateinternetaccess.com/privacy-policy"
+          ],
+          "abbr": "PIA",
+          "sees": [
+            "every connection you make, in principle",
+            "your payment details and email"
+          ],
+          "detail": "Also owned by Kape. Its no-logs claim has held up in US court cases."
         },
         {
           "id": "tunnelbear",
           "name": "TunnelBear",
           "by": "McAfee",
           "collects": "Owned by McAfee, so your trust shifts to a big security company.",
-          "source": "closed",
-          "abbr": "TB"
+          "source": [
+            "TunnelBear privacy policy",
+            "https://www.tunnelbear.com/privacy-policy"
+          ],
+          "abbr": "TB",
+          "sees": [
+            "every connection you make, in principle",
+            "your account and usage data"
+          ],
+          "detail": "Owned by McAfee, so your traffic's trust sits with a large security company."
         }
       ],
       "alts": [
@@ -1133,7 +1477,13 @@
           "name": "Your internet provider",
           "by": "Your ISP",
           "collects": "Can see every site you visit, and in some countries is allowed to sell what it learns.",
-          "abbr": "ISP"
+          "abbr": "ISP",
+          "sees": [
+            "every site you visit, by its domain",
+            "when you're online",
+            "how much data you use"
+          ],
+          "detail": "Without encrypted DNS or a VPN, your provider sees every domain you look up. US providers have been allowed to sell this kind of data."
         }
       ],
       "alts": [
@@ -1155,14 +1505,31 @@
           "name": "Gboard",
           "by": "Google",
           "collects": "Typing data can be used to improve Google's predictions.",
-          "source": "closed"
+          "source": [
+            "How Gboard learns",
+            "https://support.google.com/gboard/answer/12373137"
+          ],
+          "sees": [
+            "what you type and dictate, on your phone",
+            "what it learns from it, sent as model updates",
+            "your searches from the keyboard"
+          ],
+          "detail": "Google says raw typing stays on the device, but federated learning is on by default and sends what it learns back to Google."
         },
         {
           "id": "swiftkey",
           "name": "SwiftKey",
           "by": "Microsoft",
           "collects": "Typing data can be sent to Microsoft to improve predictions.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "your typing, if you sign in or turn on data sharing",
+            "your Microsoft account"
+          ],
+          "detail": "Signing in backs up your typing patterns to Microsoft's cloud."
         }
       ],
       "alts": [
@@ -1197,29 +1564,62 @@
           "by": "OpenAI",
           "collects": "Chats can be used to train models unless you opt out.",
           "logo_mono": true,
-          "source": "closed"
+          "source": [
+            "OpenAI privacy policy",
+            "https://openai.com/policies/privacy-policy/"
+          ],
+          "sees": [
+            "everything you type or upload",
+            "your account and device"
+          ],
+          "detail": "Chats can be used to train models unless you opt out, and are kept for a period even after you delete them."
         },
         {
           "id": "gemini",
           "name": "Gemini",
           "by": "Google",
           "collects": "Chats can be reviewed and used for training unless you opt out.",
-          "source": "closed"
+          "source": [
+            "Gemini Apps privacy hub",
+            "https://support.google.com/gemini/answer/13594961"
+          ],
+          "sees": [
+            "everything you type or upload",
+            "your location",
+            "other Google data, if you connect it"
+          ],
+          "detail": "Chats can be read by human reviewers and used for training unless you turn off app activity. Reviewed chats are kept for years."
         },
         {
           "id": "claude",
           "name": "Claude",
           "by": "Anthropic",
           "collects": "Chats can be used to train models unless you opt out.",
-          "source": "closed"
+          "source": [
+            "Anthropic privacy policy",
+            "https://www.anthropic.com/legal/privacy"
+          ],
+          "sees": [
+            "everything you type or upload",
+            "your account and device"
+          ],
+          "detail": "Chats can be used to train models unless you opt out, and are kept longer if you allow training."
         },
         {
           "id": "metaai",
           "name": "Meta AI",
           "by": "Meta",
           "collects": "Since December 2025 your chats shape the ads you see, with no opt-out in most countries.",
-          "source": "closed",
-          "abbr": "MA"
+          "source": [
+            "Meta Privacy Policy",
+            "https://www.facebook.com/privacy/policy/"
+          ],
+          "abbr": "MA",
+          "sees": [
+            "everything you type or say",
+            "your Facebook and Instagram profile"
+          ],
+          "detail": "Since December 2025, Meta uses your AI chats to target ads, with no opt-out in most countries."
         }
       ],
       "alts": [
@@ -1279,14 +1679,22 @@
           "name": "uTorrent",
           "by": "Rainberry",
           "collects": "Ad-supported, and once bundled a cryptocurrency miner with its installer.",
-          "source": "closed"
+          "sees": [
+            "what you download, visible to everyone in the swarm",
+            "ad and usage data"
+          ],
+          "detail": "Torrent traffic exposes your IP address to every peer, and the free client is ad-supported."
         },
         {
           "id": "bittorrent",
           "name": "BitTorrent",
           "by": "Rainberry",
           "collects": "Ad-supported client from the same company as uTorrent.",
-          "source": "closed"
+          "sees": [
+            "what you download, visible to everyone in the swarm",
+            "ad and usage data"
+          ],
+          "detail": "Same company and same model as uTorrent."
         }
       ],
       "alts": [
@@ -1316,15 +1724,33 @@
           "name": "VS Code",
           "by": "Microsoft",
           "collects": "Microsoft's build sends telemetry by default, on top of the open-source core.",
-          "source": "mixed",
-          "abbr": "VS"
+          "source": [
+            "VS Code telemetry",
+            "https://code.visualstudio.com/docs/getstarted/telemetry"
+          ],
+          "abbr": "VS",
+          "sees": [
+            "how you use the editor",
+            "crash and performance data",
+            "which extensions you run"
+          ],
+          "detail": "Microsoft's build sends telemetry by default. You can turn most of it off in settings."
         },
         {
           "id": "cursor",
           "name": "Cursor",
           "by": "Anysphere",
           "collects": "Sends your code to its servers to power the AI features.",
-          "source": "closed"
+          "source": [
+            "Cursor privacy policy",
+            "https://cursor.com/privacy"
+          ],
+          "sees": [
+            "your code, for AI features",
+            "what you ask the AI",
+            "usage data"
+          ],
+          "detail": "Your code goes to Cursor's servers and model providers. Privacy Mode limits retention but has to be switched on."
         }
       ],
       "alts": [
@@ -1354,15 +1780,34 @@
           "name": "Windows",
           "by": "Microsoft",
           "collects": "Sends diagnostic data to Microsoft that Home editions can't fully turn off, and shows ads in Start.",
-          "source": "closed"
+          "source": [
+            "Microsoft Privacy Statement",
+            "https://privacy.microsoft.com/privacystatement"
+          ],
+          "sees": [
+            "diagnostic data, always",
+            "app and feature usage",
+            "your Microsoft account",
+            "an advertising ID"
+          ],
+          "detail": "Home editions can't turn diagnostic data off entirely, and the Start menu and lock screen show ads."
         },
         {
           "id": "macos",
           "name": "macOS",
           "by": "Apple",
           "collects": "Closed source, so you can't check what it sends, and many features run through your Apple Account.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "Apple Privacy Policy",
+            "https://www.apple.com/legal/privacy/"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "your Apple Account activity",
+            "analytics, if you allow it",
+            "app launches checked online"
+          ],
+          "detail": "Many features run through Apple's servers, and the closed source means you can't verify what's sent."
         }
       ],
       "alts": [
@@ -1473,15 +1918,34 @@
           "name": "Stock Android",
           "by": "Google",
           "collects": "Google Play Services runs with deep system access and checks in often.",
-          "source": "mixed"
+          "source": [
+            "Google Privacy Policy",
+            "https://policies.google.com/privacy"
+          ],
+          "sees": [
+            "your location",
+            "which apps you use",
+            "your contacts and calendar, synced",
+            "device identifiers"
+          ],
+          "detail": "Google Play Services runs with deep system access and reports back to Google regularly, even when your phone is idle."
         },
         {
           "id": "ios",
           "name": "iOS",
           "by": "Apple",
           "collects": "Closed source, and Apple runs its own ad network in the App Store and News.",
-          "source": "closed",
-          "logo_mono": true
+          "source": [
+            "Apple Privacy Policy",
+            "https://www.apple.com/legal/privacy/"
+          ],
+          "logo_mono": true,
+          "sees": [
+            "your Apple Account activity",
+            "App Store and News activity, for Apple's ads",
+            "analytics, if you allow it"
+          ],
+          "detail": "Better than most, but Apple runs its own ad network and you can't inspect the code."
         }
       ],
       "alts": [
@@ -1524,7 +1988,16 @@
           "name": "Alexa",
           "by": "Amazon",
           "collects": "Voice requests go to Amazon's cloud; the local option was removed in 2025.",
-          "source": "closed"
+          "source": [
+            "Alexa privacy hub",
+            "https://www.amazon.com/alexaprivacy"
+          ],
+          "sees": [
+            "every request after the wake word",
+            "voice recordings",
+            "your smart home devices and routines"
+          ],
+          "detail": "All voice requests go to Amazon's cloud since the local-processing option was removed in 2025."
         },
         {
           "id": "ring",
@@ -1532,7 +2005,12 @@
           "by": "Amazon",
           "collects": "Settled with the FTC in 2023 over staff access to customer videos.",
           "logo_mono": true,
-          "source": "closed"
+          "sees": [
+            "video and audio around your home",
+            "when you come and go",
+            "your neighbours' activity"
+          ],
+          "detail": "The FTC found in 2023 that Ring staff and contractors had access to customers' private videos."
         }
       ],
       "alts": [
@@ -1585,7 +2063,13 @@
           "name": "Built-in car modem",
           "by": "Most new cars",
           "collects": "Driving and location data has been sold to data brokers and insurers.",
-          "abbr": "Car"
+          "abbr": "Car",
+          "sees": [
+            "where you drive, and when",
+            "how you brake and accelerate",
+            "phone contacts and messages, when paired"
+          ],
+          "detail": "Carmakers have sold driving data to data brokers who passed it to insurers."
         }
       ],
       "alts": [
@@ -1608,7 +2092,13 @@
           "name": "Email or a regular messenger",
           "by": "Any provider",
           "collects": "Leaves metadata, like when and from where you wrote, that can identify a source.",
-          "abbr": "@"
+          "abbr": "@",
+          "sees": [
+            "when and where you wrote",
+            "who you contacted",
+            "your IP address and device"
+          ],
+          "detail": "Even with encrypted content, the metadata alone can identify a source."
         }
       ],
       "alts": [
@@ -1673,8 +2163,13 @@
           "name": "WeTransfer",
           "by": "WeTransfer",
           "collects": "Files sit on its servers, and a 2025 terms change briefly claimed rights to use them for AI.",
-          "source": "closed",
-          "abbr": "WT"
+          "abbr": "WT",
+          "sees": [
+            "every file you send",
+            "who you send it to",
+            "your email address"
+          ],
+          "detail": "Files sit on WeTransfer's servers, and a 2025 terms update briefly claimed the right to use them to train AI."
         }
       ],
       "alts": [

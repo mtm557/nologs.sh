@@ -86,6 +86,18 @@ def logo(lid):
     return f'<span class="lg L-{cls}" aria-hidden="true"></span>' if cls else ""
 
 
+def seetip(ap):
+    """App name chip with a hover/tap card listing what that service can see."""
+    aid = ap["id"]
+    sees = ap.get("sees") or [ap.get("collects", "")]
+    src = ap.get("source")
+    body = (f'<b>what {e(ap["name"])} sees</b><span class="ls">' + "".join(f'<span class="li">{e(x)}</span>' for x in sees) + '</span>'
+            + (f'<span class="dt">{e(ap["detail"])}</span>' if ap.get("detail") else "")
+            + (f' <a href="{e(src[1])}">{e(src[0])} →</a>' if src else ""))
+    return (f'<span class="why sw" tabindex="0" aria-describedby="st-{aid}">{e(ap["name"])}'
+            f'<span class="tip" role="tooltip" id="st-{aid}">{body}</span></span>')
+
+
 def status(src):
     return f'<p class="st"><span class="{"ok" if src == "open" else ""}">{e(SRC.get(src, "").upper())}</span><span>{REV}</span></p>'
 
@@ -118,13 +130,15 @@ for c in d["categories"]:
     side_cats.append(f'<li><label><input type="radio" name="cat" id="c-{cid}" class="vh"><span>{e(c["name"])}</span><i>{n_ok}</i></label></li>')
     pick_css.append(f"body:has(#c-{cid}:checked) #list .grp:not([data-cat={cid}]){{display:none!important}}")
     cols = []
+    who = []
     for ap in c["apps"]:
         aid = ap["id"]
         assert SAFE.match(aid) and aid not in RESERVED, aid
-        side_apps.append((abc(ap["name"]), f'<label><input type="checkbox" class="pick vh" id="p-{aid}" data-a="{aid}" data-cat="{cid}" data-n="{e(ap["name"])}" data-by="{e(ap["by"])}"><span>{e(ap["name"])}</span></label>'))
+        side_apps.append((abc(ap["name"]), f'<label><input type="checkbox" class="pick vh" id="p-{aid}" data-a="{aid}" data-cat="{cid}" data-n="{e(ap["name"])}" data-by="{e(ap["by"])}" data-s="{e((ap.get("sees") or [ap.get("collects","")])[0])}"><span>{e(ap["name"])}</span></label>'))
         pick_css.append(f"body:has(#p-{aid}:checked) #list .grp[data-cat={cid}]{{display:block}}")
         pick_css.append(f"body:has(#p-{aid}:checked) .col li[data-a={aid}]{{display:flex}}")
-        cols.append(f'<li data-a="{aid}"><b>{e(ap["name"])}</b> <span class="by">{e(ap["by"].lower())} sees:</span> <span class="rd" tabindex="0">{e(ap.get("collects", ""))}</span></li>')
+        cols.append(f'<li data-a="{aid}"><b>{e(ap["name"])}</b> <span class="by">{e(ap["by"].lower())} sees:</span> <span class="rd" tabindex="0">{e(", ".join(ap.get("sees") or [ap.get("collects", "")]))}</span></li>')
+        who.append(seetip(ap))
     replaces = ", ".join(a["name"] for a in c["apps"][:3]) + ("…" if len(c["apps"]) > 3 else "")
     items = []
     for a in alts:
@@ -148,12 +162,12 @@ for c in d["categories"]:
             f'<p class="ds">{e(a.get("note", ""))}</p>{call}'
             + tags([a.get("effort", "easy"), a.get("cost", "Free")], ('<span class="sp">STAFF PICK</span>' if a.get("pick") else "")
                    + "".join(f"<span>{e(t).upper()}</span>" for t in [HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3] if t) + (REFTAG if a.get("ref") else "")
-                   + (f'<a class="refl" href="{e(a["ref_link"])}" rel="sponsored noreferrer noopener">referral</a>' if a.get("ref_link") else ""))
+                   + (f'<a class="refl" href="{e(a["ref_link"])}" rel="sponsored noreferrer noopener" title="Optional. The plain link above works the same and costs the same.">referral link (optional)</a>' if a.get("ref_link") else ""))
             + '</article>')
     fno += 1
     groups.append(
         f'<section class="grp" data-cat="{cid}"><h2><span><b>file_{fno:02d}</b> {e(c["name"].lower())}</span><span>{n_ok}</span></h2>'
-        f'<ul class="col">{"".join(cols)}</ul>{"".join(items)}</section>')
+        f'<div class="who"><span class="wl">what they see</span>{"".join(who)}</div><ul class="col">{"".join(cols)}</ul>{"".join(items)}</section>')
 
 # ---------- maximum isolation ----------
 mx = ['<section class="grp"><h2><span><b>file_00</b> disappear</span><span>maximum isolation · expect a learning curve</span></h2>']

@@ -291,3 +291,16 @@ aside li :is(label,a){color:#d0d0d0;padding:6px 0}
 .tg .refl{color:var(--faint);text-transform:lowercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
 .tg .refl:hover{color:var(--ink)}
 footer .aff{flex-basis:100%;margin-top:6px;color:#5d5d5d;font-size:11px;line-height:1.6}
+
+/* what-they-see chips: one line per category, details on hover/tap */
+.grp>.who{position:relative;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font:12px/1.6 var(--mono);color:var(--faint);margin:0 0 10px}
+.who .wl{color:var(--faint)}
+.who .wl::after{content:":"}
+.who .sw{color:var(--dim)}
+.who .tip b{display:block;color:var(--ink);font-weight:400;margin-bottom:6px}
+.who .tip .ls{display:block;margin:0 0 8px}
+.who .tip .li{display:block;padding-left:14px;text-indent:-14px;margin:2px 0}
+.who .tip .li::before{content:"- ";color:var(--g)}
+.who .tip .dt{display:block;margin-bottom:6px}
+.who .tip .dt{color:var(--dim)}
+.who .tip{left:0;right:auto;width:min(420px,100%)}

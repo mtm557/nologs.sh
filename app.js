@@ -26,7 +26,10 @@ function narrate() {
   const names = on.map(p => p.dataset.n.toLowerCase());
   const cos = [...new Set(on.map(p => p.dataset.by.toLowerCase()))];
   $('#m2').textContent = 'so. ' + list(names) + '.';
-  $('#m3').textContent = list(cos) + (cos.length > 1 ? ' have' : ' has') + ' been reading over your shoulder. here\u2019s how we lock ' + (cos.length > 1 ? 'them' : 'it') + ' out.';
+  const by = {};
+  on.forEach(p => { const c = p.dataset.by.toLowerCase(); (by[c] = by[c] || []).push(p.dataset.s) });
+  const bits = cos.slice(0, 3).map(c => c + ' sees ' + [...new Set(by[c])].slice(0, 2).join(' and '));
+  $('#m3').textContent = bits.join('; ') + (cos.length > 3 ? '; and more' : '') + '. hover any app name below for the full list. here\u2019s how we lock ' + (cos.length > 1 ? 'them' : 'it') + ' out.';
 }
 
 /* CSS does the filtering; script only counts what is visible and hides empty groups */
