@@ -2028,7 +2028,8 @@
           "TechCrunch: Proton buys Standard Notes",
           "https://techcrunch.com/2024/04/10/proton-standard-notes/"
         ]
-      ]
+      ],
+      "logo": "protonmail"
     },
     "mullvad": {
       "name": "Mullvad VPN",
@@ -2050,7 +2051,8 @@
           "TechRadar",
           "https://www.techradar.com/vpn/vpn-privacy-security/i-dont-like-that-he-made-this-donation-mullvad-ceo-reacts-to-co-founders-donation-to-controversial-swedish-populist-party"
         ]
-      ]
+      ],
+      "logo": "mullvad"
     }
   }
 }

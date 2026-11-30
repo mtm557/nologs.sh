@@ -264,7 +264,7 @@ about_html = (
     '<div><dt>No paid placement</dt><dd>Nobody can pay to be listed or to rank higher.</dd></div></dl></section>'
     + ('<section class="grp" id="not-recommended"><h2><span><b>about_03</b> not recommended</span><span>and why</span></h2>'
        '<p class="ds">Some well-known names are missing on purpose. They still appear, grayed out, where you would expect them, so nobody wonders whether we forgot. Here is the full story.</p>'
-       + "".join(f'<article class="it nope" id="nr-{e(k)}"><div class="hd"><h3>{e(cn["name"])}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div>'
+       + "".join(f'<article class="it nope" id="nr-{e(k)}"><div class="hd"><h3>{logo(cn.get("logo"))}{e(cn["name"])}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div>'
                  f'<p class="io"><span>APPLIES TO</span><span class="ar">→</span>{e(cn.get("applies", cn["name"])).lower()}</p>'
                  + "".join(f'<p class="ds">{e(par)}</p>' for par in cn["long"])
                  + f'<p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in cn.get("sources", []))}</p></article>' for k, cn in CONCERNS.items())
