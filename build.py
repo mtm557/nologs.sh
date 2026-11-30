@@ -327,12 +327,19 @@ FONTS = "".join(
 CSS = FONTS + (ROOT / "style.css").read_text() + "\n".join(route_css + pick_css + logo_css)
 JS = (ROOT / "app.js").read_text().replace("{{NAME}}", site["name"])
 
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0b0b"/>'
+           '<g stroke="#ececec" stroke-width="5" stroke-linecap="round"><path d="M17 22h30M17 32h22M17 42h26"/></g>'
+           '<path d="M14 50L50 14" stroke="#5ff2a0" stroke-width="5" stroke-linecap="round"/></svg>')
+FAVICON_URI = "data:image/svg+xml;base64," + base64.b64encode(FAVICON.encode()).decode()
+_touch = find("logos", "nologs-icon-180.png") or (ROOT / "nologs-icon-180.png")
+TOUCH_URI = "data:image/png;base64," + b64(_touch) if _touch.is_file() else ""
 nav = "".join(f'<a href="#{p}">{p}</a>' for p in PAGES[:6])
 page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 {{{{CSP_META}}}}
 <title>{e(site["name"])}</title>
+<link rel="icon" type="image/svg+xml" href="{FAVICON_URI}">{f'<link rel="apple-touch-icon" href="{TOUCH_URI}">' if TOUCH_URI else ""}
 <meta name="description" content="{e(site["tagline"])}">
 <script>document.documentElement.classList.add('js')</script>
 <style>{CSS}</style></head>
