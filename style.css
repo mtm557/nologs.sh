@@ -236,3 +236,41 @@ body:has(#f-open:checked,#f-self:checked,#f-free:checked) #list .it.nope{display
 .addr{display:grid;gap:4px}
 .addr code{font:13px/1.5 var(--mono);color:var(--ink);word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
 .addr small{font:11px var(--mono);color:var(--faint)}
+
+/* ===== tiles (Nov 30 2026): app names in Inter Display, everything else stays monospace ===== */
+:root{--ink:#f5f5f5;--dim:#cdcdcd;--faint:#8f8f8f;--line:#232323;--line2:#323232}
+body{background:
+ radial-gradient(900px 500px at 20% -10%,rgba(95,242,160,.10),transparent 60%),
+ radial-gradient(800px 600px at 100% 0,rgba(95,242,160,.05),transparent 60%),
+ radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/4px 4px,
+ #08090a}
+html{font-size:16px}
+@media (min-width:901px){.shell{grid-template-columns:260px minmax(0,1fr);max-width:1400px;gap:0 56px}}
+main{max-width:1060px}
+aside{font-size:13px}
+aside li :is(label,a){color:#d0d0d0;padding:6px 0}
+.chips :is(label,button){font-size:13px;color:#d0d0d0}
+.mono p{font-size:42px}
+.mono .m2,.mono .m3{font-size:18px;color:#d6d6d6}
+.mono .wd{font-size:13px;color:#a5a5a5}
+/* switch page: two-column tiles */
+#list .grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#list .grp>:not(.it),#list .grp>.it.nope{grid-column:1/-1}
+.grp h2{font-size:12px;color:#b9b9b9;margin-top:44px}
+#list .it:not(.nope){border:1px solid #242424;border-radius:14px;padding:20px;background:rgba(255,255,255,.02);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+#list .it:not(.nope):hover{border-color:rgba(95,242,160,.5);transform:translateY(-2px)}
+#list .it:not(.nope) .hd{flex-direction:column-reverse;align-items:flex-start;gap:12px}
+#list .it:not(.nope) h3{font:600 22px/1.2 var(--name);letter-spacing:-.02em;gap:12px}
+#list .it:not(.nope) .lg{width:34px;height:34px;border-radius:9px;filter:none;opacity:1}
+#list .it:not(.nope) .ds{order:1;margin-top:10px;font-size:15px;line-height:1.6;color:#d4d4d4}
+#list .it:not(.nope) .io{order:2;margin-top:12px;font-size:12.5px}
+#list .it:not(.nope) blockquote{order:2}
+#list .it:not(.nope) .tg{order:3;margin-top:auto;padding-top:14px}
+#list .it.nope{border:1px dashed #2c2c2c;border-radius:14px;padding:14px 20px;margin-top:0}
+.tg span{border:1px solid #333;border-radius:999px;padding:5px 10px;color:#c4c4c4}
+:root{--name:"InterD","Anon",system-ui,sans-serif}
+/* other pages: brighter, a size up */
+.it h3{font-size:21px}
+.ds{color:#d4d4d4}
+.lg{filter:none;opacity:1}
+@media (max-width:900px){#list .grp{grid-template-columns:minmax(0,1fr)}.mono p{font-size:30px}}

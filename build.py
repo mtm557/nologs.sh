@@ -267,7 +267,7 @@ SHOWN = f"default-src 'none'; script-src (hashes of this page's own scripts); st
 facts = [
     ("Analytics", "None. No counters, pixels, heatmaps or “privacy-friendly” analytics either."),
     ("Cookies and storage", "None set. Your picks live only in the address bar after the #, which browsers never send to the server."),
-    ("Fonts and logos", "Built into this one file, so nothing is fetched from anywhere. The typeface, Anonymous Pro, is used under the SIL Open Font License."),
+    ("Fonts and logos", "Built into this one file, so nothing is fetched from anywhere. The typefaces, Anonymous Pro and Inter, are used under the SIL Open Font License."),
     ("Headers", "Referrer-Policy: no-referrer. A Permissions-Policy denies camera, mic, location and interest cohorts. X-Content-Type-Options: nosniff."),
     ("Server logs", site["host_logs"]),
     ("Without JavaScript", "Everything works. Script only adds the live count, saving picks in the link, motion and the plan copier."),
@@ -325,7 +325,7 @@ pick_css += [
 
 FONTS = "".join(
     f'@font-face{{font-family:"{fam}";src:url(data:font/woff;base64,{b64(find("fonts", f + ".woff"))}) format("woff");font-weight:{w};font-display:swap}}'
-    for fam, f, w in [("Anon", "AnonymousPro-Regular", 400), ("Anon", "AnonymousPro-Bold", 700)])
+    for fam, f, w in [("Anon", "AnonymousPro-Regular", 400), ("Anon", "AnonymousPro-Bold", 700), ("InterD", "InterDisplay-SemiBold", 600)])
 
 CSS = FONTS + (ROOT / "style.css").read_text() + "\n".join(route_css + pick_css + logo_css)
 JS = (ROOT / "app.js").read_text().replace("{{NAME}}", site["name"])
