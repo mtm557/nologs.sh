@@ -28,7 +28,9 @@ def by_name(items, key="name"):
     return sorted(items, key=lambda i: abc(i.get(key) or i.get("label", "")))
 
 
-d["categories"] = by_name(d["categories"])
+# categories: most useful first, in the order listed in data.json "category_order"; anything not listed goes after, A-Z
+_rank = {cid: i for i, cid in enumerate(d.get("category_order", []))}
+d["categories"] = sorted(by_name(d["categories"]), key=lambda c: _rank.get(c["id"], len(_rank)))
 for _c in d["categories"]:
     _c["apps"] = by_name(_c["apps"])
     _c["alts"] = sorted(by_name(_c["alts"]), key=lambda a: bool(a.get("flag")))  # not-recommended go last

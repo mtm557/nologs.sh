@@ -24,6 +24,33 @@
       "contact": ""
     }
   },
+  "category_order": [
+    "browser",
+    "vpn",
+    "search",
+    "email",
+    "messaging",
+    "passwords",
+    "storage",
+    "photos",
+    "phone",
+    "desktop",
+    "twofa",
+    "docs",
+    "notes",
+    "calendar",
+    "maps",
+    "keyboard",
+    "ai",
+    "home",
+    "media",
+    "torrents",
+    "sharing",
+    "code",
+    "leaks",
+    "dns",
+    "cars"
+  ],
   "categories": [
     {
       "id": "browser",
