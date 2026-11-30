@@ -1076,7 +1076,8 @@
           "based": "Canada",
           "url": "https://windscribe.com",
           "note": "Every app is open source, with a free plan and a built-in tracker blocker.",
-          "pick": true
+          "pick": true,
+          "ref": "https://windscribe.com/yo/5vx4ufz2"
         },
         {
           "name": "IVPN",
