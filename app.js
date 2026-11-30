@@ -25,7 +25,7 @@ function narrate() {
   const list = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const names = on.map(p => p.dataset.n.toLowerCase());
   const cos = [...new Set(on.map(p => p.dataset.by.toLowerCase()))];
-  $('#m2').textContent = 'so. ' + list(names) + '.';
+  $('#m2').textContent = list(names) + '.';
   const by = {};
   on.forEach(p => { const c = p.dataset.by.toLowerCase(); (by[c] = by[c] || []).push(p.dataset.s) });
   const bits = cos.slice(0, 3).map(c => c + ' sees ' + [...new Set(by[c])].slice(0, 2).join(' and '));
