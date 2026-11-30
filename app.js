@@ -105,3 +105,12 @@ function checks() {
 addEventListener('hashchange', () => { if (location.hash.startsWith('#use')) { readHash(); refresh() } if (location.hash === '#receipts') checks() });
 readHash(); refresh(); checks();
 }
+
+/* suggest-a-tool: fold the optional fields into the GitHub issue body */
+const sgf = document.querySelector('.sgf');
+if (sgf) sgf.addEventListener('submit', () => {
+  const v = k => sgf.querySelector('[data-sg="' + k + '"]').value.trim();
+  const body = sgf.querySelector('[name=body]');
+  const head = [v('link') && 'Link: ' + v('link'), v('replaces') && 'Replaces: ' + v('replaces')].filter(Boolean).join('\n');
+  if (head && !body.value.startsWith(head)) body.value = head + '\n\nWhy: ' + body.value;
+});

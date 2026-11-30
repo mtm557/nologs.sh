@@ -306,6 +306,8 @@ _nl = site.get("newsletter", {}).get("action", "")
 FORM_SRC = f"{urlsplit(_nl).scheme}://{urlsplit(_nl).netloc}" if _nl.startswith("https://") else "'none'"
 if "buttondown.com" in FORM_SRC:
     FORM_SRC += " https://buttondown.email"  # Buttondown sometimes answers from its older domain
+SUGGEST = "https://github.com/mtm557/nologs.sh/issues/new"
+FORM_SRC = (FORM_SRC + " https://github.com").replace("'none' ", "")
 SHOWN = f"default-src 'none'; script-src (hashes of this page's own scripts); style-src (hash of its own styles); img-src data:; font-src data:; base-uri 'none'; form-action {FORM_SRC}; frame-ancestors 'none'"
 facts = [
     ("Analytics", "None. No counters, pixels, heatmaps or “privacy-friendly” analytics either."),
@@ -455,6 +457,16 @@ page = f"""<!doctype html>
 <section class="page" id="support">
 {sp}
 </section>
+<details class="sg" id="suggest"><summary>+ suggest a tool</summary>
+<form action="{SUGGEST}" method="get" class="sgf">
+<input type="hidden" name="labels" value="suggestion">
+<label><span>tool name</span><input name="title" required maxlength="80" placeholder="e.g. Organic Maps"></label>
+<label><span>link <i>optional</i></span><input type="url" data-sg="link" maxlength="200" placeholder="https://"></label>
+<label><span>what it replaces <i>optional</i></span><input data-sg="replaces" maxlength="80" placeholder="e.g. Google Maps"></label>
+<label><span>why you'd recommend it</span><textarea name="body" required maxlength="1500" rows="4" placeholder="what makes it private, how long you've used it, anything to watch out for"></textarea></label>
+<p class="sgn">This opens a public suggestion on GitHub (you'll need a free account). Nothing is sent until you press submit there.</p>
+<button type="submit">open suggestion →</button>
+</form></details>
 <footer><span>{e(site["name"])} · no trackers, no cookies, no logs · last reviewed {e(site["reviewed"])}</span><span>we were <b>never</b> here.</span>
 <p class="aff">Links marked “referral” are affiliate links. They help support the creator and don't track you. {e(site["name"])} has zero paid sponsors, and every recommendation here is an app I actually use.</p></footer>
 </main>
