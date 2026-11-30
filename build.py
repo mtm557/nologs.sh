@@ -425,6 +425,9 @@ def sha(s):
     return "'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'"
 
 
+# every link to another site opens in a new tab (links within the page stay put)
+page = re.sub(r'<a (?![^>]*target=)([^>]*href="https?://)', r'<a target="_blank" \1', page)
+
 scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
 styles = re.findall(r"<style>(.*?)</style>", page, re.S)
 csp = ("default-src 'none'; script-src " + " ".join(sha(x) for x in scripts) + "; style-src " + " ".join(sha(x) for x in styles)
