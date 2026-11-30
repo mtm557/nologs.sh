@@ -86,17 +86,29 @@ def logo(lid):
     return f'<span class="lg L-{cls}" aria-hidden="true"></span>' if cls else ""
 
 
+GOV = d.get("gov", {})
+
 def seetip(ap):
-    """App name chip with a hover/tap card listing what that service can see."""
+    """App name chip with a hover/tap card: what it sees, what governments get, its track record, sources."""
     aid = ap["id"]
     sees = ap.get("sees") or [ap.get("collects", "")]
-    src = ap.get("source")
-    body = (f'<b>what {e(ap["name"])} sees</b><span class="ls">' + "".join(f'<span class="li">{e(x)}</span>' for x in sees) + '</span>'
-            + (f'<span class="dt">{e(ap["detail"])}</span>' if ap.get("detail") else "")
-            + (f' <a href="{e(src[1])}">{e(src[0])} →</a>' if src else ""))
+    cg = GOV.get(ap["by"]) or {}
+    gov = [x for x in (ap.get("gov"), cg.get("text")) if x]
+    srcs = list(ap.get("sources", []))
+    if cg.get("source") and cg["source"] not in srcs:
+        srcs.append(cg["source"])
+    body = f'<b>what {e(ap["name"])} sees</b><span class="ls">' + "".join(f'<span class="li">{e(x)}</span>' for x in sees) + '</span>'
+    if ap.get("detail"):
+        body += f'<span class="dt">{e(ap["detail"])}</span>'
+    if gov:
+        body += '<b class="h2">handed to governments</b>' + "".join(f'<span class="dt">{e(x)}</span>' for x in gov)
+    if ap.get("history"):
+        body += '<b class="h2">track record</b><span class="ls">' + "".join(
+            f'<span class="hy"><i>{e(y)}</i>{e(t)}</span>' for y, t in ap["history"]) + '</span>'
+    if srcs:
+        body += '<span class="sr">' + "".join(f'<a href="{e(u)}">{e(t)} →</a>' for t, u in srcs) + '</span>'
     return (f'<span class="why sw" tabindex="0" aria-describedby="st-{aid}">{e(ap["name"])}'
             f'<span class="tip" role="tooltip" id="st-{aid}">{body}</span></span>')
-
 
 def status(src):
     return f'<p class="st"><span class="{"ok" if src == "open" else ""}">{e(SRC.get(src, "").upper())}</span><span>{REV}</span></p>'

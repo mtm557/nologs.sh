@@ -304,3 +304,9 @@ footer .aff{flex-basis:100%;margin-top:6px;color:#5d5d5d;font-size:11px;line-hei
 .who .tip .dt{display:block;margin-bottom:6px}
 .who .tip .dt{color:var(--dim)}
 .who .tip{left:0;right:auto;width:min(420px,100%)}
+.who .tip{max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain}
+.who .tip .h2{display:block;color:var(--ink);font-weight:400;margin:10px 0 6px;padding-top:8px;border-top:1px solid var(--line2)}
+.who .tip .hy{display:block;margin:3px 0;padding-left:52px;text-indent:-52px}
+.who .tip .hy i{font-style:normal;color:var(--g);display:inline-block;width:52px;text-indent:0}
+.who .tip .sr{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line2)}
+.who .tip .sr a{white-space:normal}

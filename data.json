@@ -61,50 +61,98 @@
           "name": "Chrome",
           "by": "Google",
           "collects": "Signing in syncs your history to Google, the largest ad company in the world.",
-          "source": [
-            "Chrome privacy notice",
-            "https://www.google.com/chrome/privacy/"
-          ],
           "sees": [
             "the sites you visit (with sync on)",
             "what you type in the address bar",
             "your location",
             "device and usage data"
           ],
-          "detail": "Signed in with sync on, your browsing history is stored in your Google Account. Google's own App Store label lists location, browsing and search history among the data linked to you."
+          "detail": "Signed in with sync on, your browsing history is stored in your Google Account. Google's own App Store label lists location, browsing and search history among the data linked to you.",
+          "history": [
+            [
+              "2024",
+              "Google agreed to delete billions of browsing records to settle a lawsuit claiming Incognito mode still tracked people."
+            ],
+            [
+              "2025",
+              "Google dropped its long-promised plan to phase out third-party cookies in Chrome."
+            ],
+            [
+              "2025",
+              "Manifest V3 rollout disabled uBlock Origin and other full-strength ad blockers."
+            ]
+          ],
+          "sources": [
+            [
+              "Chrome privacy notice",
+              "https://www.google.com/chrome/privacy/"
+            ]
+          ]
         },
         {
           "id": "firefox",
           "name": "Firefox",
           "by": "Mozilla",
           "collects": "Sends telemetry to Mozilla by default, and keeps adding AI features.",
-          "source": [
-            "Firefox privacy notice",
-            "https://www.mozilla.org/privacy/firefox/"
-          ],
           "sees": [
             "technical and interaction data",
             "which features you use",
             "sponsored-content clicks"
           ],
-          "detail": "Firefox sends telemetry to Mozilla by default, and Mozilla now runs an ad business. It doesn't keep your browsing history on its servers unless you turn on sync, which is end-to-end encrypted."
+          "detail": "Firefox sends telemetry to Mozilla by default, and Mozilla now runs an ad business. It doesn't keep your browsing history on its servers unless you turn on sync, which is end-to-end encrypted.",
+          "history": [
+            [
+              "2024",
+              "Turned on 'privacy-preserving attribution' ad measurement by default; privacy group noyb filed a complaint."
+            ],
+            [
+              "2024",
+              "Mozilla bought Anonym, an ad-measurement company."
+            ],
+            [
+              "2025",
+              "Removed its promise to 'never sell your personal data' and introduced new terms of use."
+            ]
+          ],
+          "sources": [
+            [
+              "Firefox privacy notice",
+              "https://www.mozilla.org/privacy/firefox/"
+            ]
+          ]
         },
         {
           "id": "edge",
           "name": "Edge",
           "by": "Microsoft",
           "collects": "Sends diagnostic and usage data to Microsoft by default.",
-          "source": [
-            "Microsoft Edge privacy",
-            "https://learn.microsoft.com/legal/microsoft-edge/privacy"
-          ],
           "sees": [
             "diagnostic data about how you browse",
             "browsing history, if personalisation is on",
             "what you type in the address bar",
             "a browser identifier sent with Bing searches"
           ],
-          "detail": "With the personalisation setting on, Microsoft collects your history, favourites and the pages you view to target ads across Bing and Microsoft News."
+          "detail": "With the personalisation setting on, Microsoft collects your history, favourites and the pages you view to target ads across Bing and Microsoft News.",
+          "history": [
+            [
+              "2023",
+              "A 'follow creators' feature sent nearly every URL you visited to bingapis.com until Microsoft patched it."
+            ],
+            [
+              "2024",
+              "Reports that Edge pulled tabs and data from Chrome on startup without clear consent."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Edge privacy",
+              "https://learn.microsoft.com/legal/microsoft-edge/privacy"
+            ],
+            [
+              "The Verge: Edge leaking sites to Bing",
+              "https://www.theverge.com/2023/4/25/23697532/microsoft-edge-browser-url-leak-bing-privacy"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -166,34 +214,66 @@
           "name": "Google Search",
           "by": "Google",
           "collects": "Searches are tied to your account and used to target ads.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "every search you make",
             "what you click",
             "your location",
             "your device"
           ],
-          "detail": "Searches are saved to your Google Account's activity and combined with your other Google activity to personalise results and ads."
+          "detail": "Searches are saved to your Google Account's activity and combined with your other Google activity to personalise results and ads.",
+          "history": [
+            [
+              "2013",
+              "Snowden documents named Google in the NSA's PRISM program."
+            ],
+            [
+              "2024",
+              "A US court ruled Google illegally monopolised search."
+            ],
+            [
+              "2025",
+              "Paid Texas $1.375 billion to settle claims it tracked location, searches and voice and face data without consent."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ],
+            [
+              "PRISM",
+              "https://en.wikipedia.org/wiki/PRISM"
+            ]
+          ]
         },
         {
           "id": "bing",
           "name": "Bing",
           "by": "Microsoft",
           "collects": "Searches feed Microsoft's ad network.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "every search you make",
             "what you click",
             "your location",
             "your device"
           ],
-          "detail": "Searches are logged and, with personalised ads on, used to target ads across Microsoft's network."
+          "detail": "Searches are logged and, with personalised ads on, used to target ads across Microsoft's network.",
+          "history": [
+            [
+              "2013",
+              "Snowden documents named Microsoft as the first company in the NSA's PRISM program, from 2007."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ],
+            [
+              "PRISM",
+              "https://en.wikipedia.org/wiki/PRISM"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -280,67 +360,135 @@
           "name": "Gmail",
           "by": "Google",
           "collects": "Your mail sits on Google's servers without end-to-end encryption.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "every email you send and receive",
             "who you write to",
             "attachments",
             "sign-in location"
           ],
-          "detail": "Mail is encrypted in transit but not end-to-end, so Google can read it on its servers. Google says it no longer uses email content to personalise ads, but it does scan it for spam, smart features and safety."
+          "detail": "Mail is encrypted in transit but not end-to-end, so Google can read it on its servers. Google says it no longer uses email content to personalise ads, but it does scan it for spam, smart features and safety.",
+          "history": [
+            [
+              "2013",
+              "Named in the NSA's PRISM program."
+            ],
+            [
+              "2017",
+              "Google stopped scanning Gmail to target ads, after years of doing so."
+            ],
+            [
+              "2018",
+              "WSJ found outside app developers' staff reading the Gmail of people who connected those apps."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ],
+            [
+              "PRISM",
+              "https://en.wikipedia.org/wiki/PRISM"
+            ]
+          ]
         },
         {
           "id": "outlook",
           "name": "Outlook",
           "by": "Microsoft",
           "collects": "Free accounts show ads and store mail without end-to-end encryption.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "every email you send and receive",
             "contacts and calendar",
             "sign-in location",
             "usage data"
           ],
-          "detail": "Mail isn't end-to-end encrypted, and free accounts are ad-supported."
+          "detail": "Mail isn't end-to-end encrypted, and free accounts are ad-supported.",
+          "history": [
+            [
+              "2013",
+              "The Guardian reported Microsoft helped the NSA get around Outlook.com encryption."
+            ],
+            [
+              "2023",
+              "China-linked hackers forged a Microsoft key and read Outlook mail of US officials."
+            ],
+            [
+              "2024",
+              "Russian hackers read emails of Microsoft's own executives."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ],
+            [
+              "PRISM",
+              "https://en.wikipedia.org/wiki/PRISM"
+            ]
+          ]
         },
         {
           "id": "yahoomail",
           "name": "Yahoo Mail",
           "by": "Yahoo",
           "collects": "Free accounts show ads, and mail isn't end-to-end encrypted.",
-          "source": [
-            "Yahoo privacy policy",
-            "https://legal.yahoo.com/us/en/yahoo/privacy/index.html"
-          ],
           "abbr": "Y!",
           "sees": [
             "every email you send and receive",
             "who you write to",
             "device and location data"
           ],
-          "detail": "Yahoo's privacy policy allows it to analyse account content to target ads, and mail isn't end-to-end encrypted."
+          "detail": "Yahoo's privacy policy allows it to analyse account content to target ads, and mail isn't end-to-end encrypted.",
+          "history": [
+            [
+              "2013",
+              "Breach later confirmed to cover all 3 billion Yahoo accounts."
+            ],
+            [
+              "2016",
+              "Reuters revealed Yahoo secretly scanned every incoming email for US intelligence."
+            ]
+          ],
+          "sources": [
+            [
+              "Yahoo privacy policy",
+              "https://legal.yahoo.com/us/en/yahoo/privacy/index.html"
+            ],
+            [
+              "Yahoo data breaches",
+              "https://en.wikipedia.org/wiki/Yahoo_data_breaches"
+            ]
+          ]
         },
         {
           "id": "icloudmail",
           "name": "iCloud Mail",
           "by": "Apple",
           "collects": "Not end-to-end encrypted, even with Advanced Data Protection on.",
-          "source": [
-            "iCloud data security overview",
-            "https://support.apple.com/102651"
-          ],
           "logo_mono": true,
           "sees": [
             "every email you send and receive",
             "who you write to"
           ],
-          "detail": "iCloud Mail is one of the services Apple doesn't end-to-end encrypt, even with Advanced Data Protection on, because it has to work with ordinary email."
+          "detail": "iCloud Mail is one of the services Apple doesn't end-to-end encrypt, even with Advanced Data Protection on, because it has to work with ordinary email.",
+          "history": [
+            [
+              "2023",
+              "A US senator revealed governments were getting push-notification data from Apple and Google."
+            ],
+            [
+              "2025",
+              "Apple withdrew Advanced Data Protection in the UK after a government order."
+            ]
+          ],
+          "sources": [
+            [
+              "iCloud data security overview",
+              "https://support.apple.com/102651"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -404,50 +552,89 @@
           "by": "Meta",
           "collects": "Messages are encrypted, but who you talk to, and when, goes to Meta.",
           "logo_mono": true,
-          "source": [
-            "WhatsApp privacy policy",
-            "https://www.whatsapp.com/legal/privacy-policy"
-          ],
           "sees": [
             "who you message and call, and when",
             "your phone number and contacts",
             "your IP address and device",
             "group memberships"
           ],
-          "detail": "Message contents are end-to-end encrypted, but the metadata around them (who, when, how often) is collected and can be shared with other Meta companies."
+          "detail": "Message contents are end-to-end encrypted, but the metadata around them (who, when, how often) is collected and can be shared with other Meta companies.",
+          "history": [
+            [
+              "2021",
+              "Forced a policy update to share more data with Facebook."
+            ],
+            [
+              "2021",
+              "Fined €225 million in Ireland for not explaining how it shares data with Meta."
+            ],
+            [
+              "2025",
+              "Began showing ads in the Updates tab."
+            ]
+          ],
+          "sources": [
+            [
+              "WhatsApp privacy policy",
+              "https://www.whatsapp.com/legal/privacy-policy"
+            ]
+          ],
+          "gov": "An FBI guide from 2021 says WhatsApp sends police who you message and when, every 15 minutes, under a pen-register order, and hands over your contacts with a warrant."
         },
         {
           "id": "messenger",
           "name": "Messenger",
           "by": "Meta",
           "collects": "Tied to your Facebook identity and its ad profile.",
-          "source": [
-            "Meta Privacy Policy",
-            "https://www.facebook.com/privacy/policy/"
-          ],
           "sees": [
             "who you talk to, and when",
             "your Facebook profile and contacts",
             "links and media you share",
             "device and location data"
           ],
-          "detail": "Messenger is tied to your Facebook identity, so what Meta learns feeds the same profile that targets ads across Facebook and Instagram."
+          "detail": "Chats became end-to-end encrypted by default in late 2023, but Messenger is still tied to your Facebook identity, and the metadata feeds the profile that targets you across Facebook and Instagram.",
+          "history": [
+            [
+              "2023",
+              "Personal chats became end-to-end encrypted by default."
+            ]
+          ],
+          "sources": [
+            [
+              "Meta Privacy Policy",
+              "https://www.facebook.com/privacy/policy/"
+            ]
+          ],
+          "gov": "In 2022 Meta handed a Nebraska teen's Messenger chats to police, which were used to prosecute her and her mother over an abortion."
         },
         {
           "id": "imessage",
           "name": "iMessage",
           "by": "Apple",
           "collects": "Encrypted between Apple devices, but iCloud backups aren't unless you turn on Advanced Data Protection.",
-          "source": [
-            "iCloud data security overview",
-            "https://support.apple.com/102651"
-          ],
           "logo_mono": true,
           "sees": [
             "who you message, in Apple's delivery logs",
             "your messages, if iCloud backup is on without Advanced Data Protection"
           ],
-          "detail": "Messages are end-to-end encrypted in transit, but standard iCloud backups hold a key Apple can use, unless you turn on Advanced Data Protection."
+          "detail": "Messages are end-to-end encrypted in transit, but standard iCloud backups hold a key Apple can use, unless you turn on Advanced Data Protection.",
+          "history": [
+            [
+              "2023",
+              "Governments were found obtaining push-notification records from Apple."
+            ],
+            [
+              "2025",
+              "Apple withdrew Advanced Data Protection in the UK, leaving iCloud backups of messages readable to Apple there."
+            ]
+          ],
+          "sources": [
+            [
+              "iCloud data security overview",
+              "https://support.apple.com/102651"
+            ]
+          ],
+          "gov": "The same FBI guide says Apple can provide 25 days of iMessage lookup logs, and the messages themselves from iCloud backups when Advanced Data Protection is off."
         },
         {
           "id": "sms",
@@ -460,7 +647,23 @@
             "who you text, and when",
             "your rough location from cell towers"
           ],
-          "detail": "Ordinary texts aren't encrypted end to end, so your carrier can read, store and hand them over when asked."
+          "detail": "Ordinary texts aren't end-to-end encrypted, so your carrier can read, store and hand them over, and so can anyone inside its network.",
+          "history": [
+            [
+              "2024",
+              "Chinese state hackers ('Salt Typhoon') got inside AT&T, Verizon and other carriers; the FBI told Americans to use encrypted messaging."
+            ],
+            [
+              "2024",
+              "The FCC fined major US carriers nearly $200 million for selling customers' location data."
+            ]
+          ],
+          "sources": [
+            [
+              "Salt Typhoon",
+              "https://en.wikipedia.org/wiki/Salt_Typhoon"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -508,16 +711,28 @@
           "name": "Google Drive",
           "by": "Google",
           "collects": "Files aren't end-to-end encrypted, so Google can scan them.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "every file you store",
             "file names and sharing",
             "who you share with"
           ],
-          "detail": "Files aren't end-to-end encrypted. Google scans them for policy violations and, if you allow it, lets Gemini read them."
+          "detail": "Files aren't end-to-end encrypted. Google scans them for policy violations and, if you allow it, lets Gemini read them.",
+          "history": [
+            [
+              "2013",
+              "Named in the NSA's PRISM program."
+            ],
+            [
+              "2024",
+              "Gemini summarised a user's private Drive PDFs without being asked."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "dropbox",
@@ -525,32 +740,60 @@
           "by": "Dropbox",
           "collects": "Files aren't end-to-end encrypted by default.",
           "logo_mono": true,
-          "source": [
-            "Dropbox privacy policy",
-            "https://www.dropbox.com/privacy"
-          ],
           "sees": [
             "every file you store",
             "file names and sharing",
             "device and usage data"
           ],
-          "detail": "Files are encrypted on Dropbox's servers, but Dropbox holds the keys, so it can access them."
+          "detail": "Files are encrypted on Dropbox's servers, but Dropbox holds the keys, so it can access them.",
+          "history": [
+            [
+              "2012",
+              "Breach of 68 million account credentials, disclosed in 2016."
+            ],
+            [
+              "2023",
+              "Backlash over a default setting sharing data with OpenAI for AI features."
+            ],
+            [
+              "2024",
+              "Dropbox Sign breach exposed customer emails, phone numbers and API keys."
+            ]
+          ],
+          "sources": [
+            [
+              "Dropbox privacy policy",
+              "https://www.dropbox.com/privacy"
+            ]
+          ]
         },
         {
           "id": "onedrive",
           "name": "OneDrive",
           "by": "Microsoft",
           "collects": "Files aren't end-to-end encrypted.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "every file you store",
             "photos, which can be scanned for faces",
             "sharing and usage data"
           ],
-          "detail": "Files aren't end-to-end encrypted, and Microsoft scans content for policy violations."
+          "detail": "Files aren't end-to-end encrypted, and Microsoft scans content for policy violations.",
+          "history": [
+            [
+              "2013",
+              "Reported to have given the NSA access to SkyDrive, OneDrive's former name."
+            ],
+            [
+              "2025",
+              "A face-grouping preview limited users to turning it off three times a year."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -626,32 +869,52 @@
           "name": "Google Docs",
           "by": "Google",
           "collects": "Documents are stored where Google can read them.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "everything you write",
             "edit history",
             "who you share with"
           ],
-          "detail": "Documents live readable on Google's servers, and Gemini features can read them when switched on."
+          "detail": "Documents live readable on Google's servers, and Gemini features can read them when switched on.",
+          "history": [
+            [
+              "2013",
+              "Named in the NSA's PRISM program."
+            ],
+            [
+              "2024",
+              "Gemini read private files in Drive without being asked."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "m365",
           "name": "Microsoft 365",
           "by": "Microsoft",
           "collects": "Documents are stored where Microsoft can read them.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "everything you write",
             "edit history",
             "diagnostic data"
           ],
-          "detail": "Documents saved to OneDrive or SharePoint aren't end-to-end encrypted, and the Office apps send diagnostic data to Microsoft."
+          "detail": "Documents saved to OneDrive or SharePoint aren't end-to-end encrypted, and the Office apps send diagnostic data to Microsoft.",
+          "history": [
+            [
+              "2018",
+              "A Dutch government review found Office telemetry collected document content, including sentences from files."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -697,16 +960,19 @@
           "name": "Google Keep",
           "by": "Google",
           "collects": "Notes aren't end-to-end encrypted.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "every note and list",
             "reminders, including location ones",
             "images and voice memos"
           ],
-          "detail": "Notes are stored readable in your Google Account."
+          "detail": "Notes are stored readable in your Google Account.",
+          "history": [],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "evernote",
@@ -714,16 +980,32 @@
           "by": "Bending Spoons",
           "collects": "Notes aren't end-to-end encrypted.",
           "logo_mono": true,
-          "source": [
-            "Evernote privacy policy",
-            "https://evernote.com/privacy/policy"
-          ],
           "sees": [
             "every note",
             "attachments and web clips",
             "usage data"
           ],
-          "detail": "Notes aren't end-to-end encrypted, so Evernote can access them on its servers."
+          "detail": "Notes aren't end-to-end encrypted, so Evernote can access them on its servers.",
+          "history": [
+            [
+              "2013",
+              "Breach forced 50 million users to reset passwords."
+            ],
+            [
+              "2016",
+              "A new privacy policy let staff read notes; Evernote backed down after an outcry."
+            ],
+            [
+              "2023",
+              "Bought by Bending Spoons, which cut the free plan to a single notebook."
+            ]
+          ],
+          "sources": [
+            [
+              "Evernote privacy policy",
+              "https://evernote.com/privacy/policy"
+            ]
+          ]
         },
         {
           "id": "notion",
@@ -735,7 +1017,8 @@
             "files you upload",
             "usage data"
           ],
-          "detail": "Pages aren't end-to-end encrypted, and AI features send your content to outside model providers."
+          "detail": "Pages aren't end-to-end encrypted, and AI features send your content to outside model providers.",
+          "history": []
         }
       ],
       "alts": [
@@ -816,31 +1099,55 @@
           "name": "Google Photos",
           "by": "Google",
           "collects": "Photos are analysed for faces, places and objects.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "every photo and video",
             "faces, places and objects in them",
             "where and when each was taken"
           ],
-          "detail": "Google analyses your library to group faces and power search, and photo location data adds to your timeline."
+          "detail": "Google analyses your library to group faces and power search, and photo location data adds to your timeline.",
+          "history": [
+            [
+              "2022",
+              "Paid $100 million to settle an Illinois lawsuit over face grouping without consent."
+            ],
+            [
+              "2022",
+              "NYT reported a father's account was disabled and he was reported to police over medical photos of his son."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "icloudphotos",
           "name": "iCloud Photos",
           "by": "Apple",
           "collects": "End-to-end encrypted only if you turn on Advanced Data Protection.",
-          "source": [
-            "iCloud data security overview",
-            "https://support.apple.com/102651"
-          ],
           "sees": [
             "every photo and video",
             "where and when each was taken"
           ],
-          "detail": "iCloud Photos is end-to-end encrypted only if you turn on Advanced Data Protection. Otherwise Apple holds the keys."
+          "detail": "iCloud Photos is end-to-end encrypted only if you turn on Advanced Data Protection. Otherwise Apple holds the keys.",
+          "history": [
+            [
+              "2021",
+              "Apple announced, then abandoned in 2022, scanning photos on your phone before upload."
+            ],
+            [
+              "2025",
+              "Apple withdrew Advanced Data Protection in the UK."
+            ]
+          ],
+          "sources": [
+            [
+              "iCloud data security overview",
+              "https://support.apple.com/102651"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -916,47 +1223,56 @@
           "name": "Google Calendar",
           "by": "Google",
           "collects": "Where you'll be, and with whom, stored readable by Google.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "where you'll be, and when",
             "who you meet",
             "notes and attachments on events"
           ],
-          "detail": "Your calendar is stored readable in your Google Account."
+          "detail": "Your calendar is stored readable in your Google Account.",
+          "history": [],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "outlookcal",
           "name": "Outlook Calendar",
           "by": "Microsoft",
           "collects": "Events stored without end-to-end encryption.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "where you'll be, and when",
             "who you meet"
           ],
-          "detail": "Events aren't end-to-end encrypted."
+          "detail": "Events aren't end-to-end encrypted.",
+          "history": [],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ]
+          ]
         },
         {
           "id": "applecal",
           "name": "Apple Calendar",
           "by": "Apple",
           "collects": "iCloud calendars are end-to-end encrypted only with Advanced Data Protection on.",
-          "source": [
-            "iCloud data security overview",
-            "https://support.apple.com/102651"
-          ],
           "logo_mono": true,
           "sees": [
             "where you'll be, and when",
             "who you meet"
           ],
-          "detail": "iCloud calendars are end-to-end encrypted only with Advanced Data Protection on."
+          "detail": "iCloud calendars are end-to-end encrypted only with Advanced Data Protection on.",
+          "history": [],
+          "sources": [
+            [
+              "iCloud data security overview",
+              "https://support.apple.com/102651"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1001,48 +1317,76 @@
           "name": "Google Maps",
           "by": "Google",
           "collects": "Trips and searches build a location profile tied to your account.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "everywhere you go",
             "what you search for",
             "where you live and work",
             "your commute"
           ],
-          "detail": "With Location History on, Google keeps a timeline of your movements. Searches and directions are tied to your account either way."
+          "detail": "With Location History on, Google keeps a timeline of your movements. Searches and directions are tied to your account either way.",
+          "history": [
+            [
+              "2018",
+              "AP found Google still tracked location after people paused Location History."
+            ],
+            [
+              "2022",
+              "Paid Arizona $85 million over that tracking."
+            ],
+            [
+              "2024",
+              "Moved Timeline onto phones, so Google can no longer answer geofence warrants from it."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ],
+          "gov": "Google answered 'geofence' warrants that asked for everyone near a crime scene until it moved Timeline onto phones in 2024."
         },
         {
           "id": "waze",
           "name": "Waze",
           "by": "Google",
           "collects": "Shares your live location while you drive.",
-          "source": [
-            "Waze privacy policy",
-            "https://support.google.com/waze/answer/12075406"
-          ],
           "sees": [
             "your precise location while driving",
             "your routes and saved places",
             "how often you use it"
           ],
-          "detail": "Waze is built on a constant stream of your GPS data, and its ads target you by where you are."
+          "detail": "Waze is built on a constant stream of your GPS data, and its ads target you by where you are.",
+          "history": [
+            [
+              "2014",
+              "ACLU flagged that Waze's location data could be used to track drivers."
+            ]
+          ],
+          "sources": [
+            [
+              "Waze privacy policy",
+              "https://support.google.com/waze/answer/12075406"
+            ]
+          ]
         },
         {
           "id": "applemaps",
           "name": "Apple Maps",
           "by": "Apple",
           "collects": "Better than most, but your trips still run through Apple's servers.",
-          "source": [
-            "Apple Privacy Policy",
-            "https://www.apple.com/legal/privacy/"
-          ],
           "logo_mono": true,
           "sees": [
             "where you search and navigate"
           ],
-          "detail": "Apple says trips aren't tied to your Apple Account and uses rotating identifiers, but requests still go through its servers."
+          "detail": "Apple says trips aren't tied to your Apple Account and uses rotating identifiers, but requests still go through its servers.",
+          "history": [],
+          "sources": [
+            [
+              "Apple Privacy Policy",
+              "https://www.apple.com/legal/privacy/"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1085,16 +1429,32 @@
           "name": "Plex",
           "by": "Plex",
           "collects": "Needs a Plex account to stream your own files, and was breached in 2022 and again in 2025.",
-          "source": [
-            "Plex privacy policy",
-            "https://www.plex.tv/about/privacy-legal/"
-          ],
           "sees": [
             "your account, email and IP address",
             "what you watch, and when",
             "your server's library names"
           ],
-          "detail": "You need a Plex account even to stream your own files, and Plex reported breaches in 2022 and 2025."
+          "detail": "You need a Plex account even to stream your own files, and Plex reported breaches in 2022 and 2025.",
+          "history": [
+            [
+              "2022",
+              "Breach exposed emails, usernames and hashed passwords."
+            ],
+            [
+              "2023",
+              "A 'week in review' email showed friends what users had been watching."
+            ],
+            [
+              "2025",
+              "Another breach forced password resets."
+            ]
+          ],
+          "sources": [
+            [
+              "Plex privacy policy",
+              "https://www.plex.tv/about/privacy-legal/"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1129,23 +1489,50 @@
             "website addresses you save, which weren't always encrypted",
             "billing and contact details"
           ],
-          "detail": "Attackers stole encrypted vault backups in 2022, and some site addresses in them were stored unencrypted."
+          "detail": "Attackers stole encrypted vault backups, including website addresses stored unencrypted. Anyone with a weak master password is exposed for good.",
+          "history": [
+            [
+              "2022",
+              "Breach of source code and encrypted vault backups."
+            ],
+            [
+              "2023+",
+              "Researchers linked a string of six-figure crypto thefts to cracked LastPass vaults."
+            ],
+            [
+              "2025",
+              "UK regulator fined LastPass £1.2 million for failing to secure the data of 1.6 million UK users."
+            ]
+          ],
+          "sources": [
+            [
+              "ICO fine",
+              "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/12/password-manager-provider-fined"
+            ],
+            [
+              "2022 LastPass data breach",
+              "https://en.wikipedia.org/wiki/2022_LastPass_data_breach"
+            ]
+          ]
         },
         {
           "id": "chromepw",
           "name": "Chrome passwords",
           "by": "Google",
           "collects": "Ties every password to your Google account.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "every saved password",
             "the sites they're for",
             "your Google Account"
           ],
-          "detail": "Passwords sync through your Google Account. On-device encryption that only you can unlock is available but off by default."
+          "detail": "Passwords sync through your Google Account. On-device encryption that only you can unlock is available but off by default.",
+          "history": [],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "nordpass",
@@ -1157,7 +1544,13 @@
             "your encrypted vault",
             "account, device and usage data"
           ],
-          "detail": "Vaults are encrypted, but the apps are closed source, so you can't check how."
+          "detail": "Vaults are encrypted, but the apps are closed source, so you can't check how. NordPass is made by Nord Security, the same company as NordVPN.",
+          "history": [
+            [
+              "2024+",
+              "Covered by the class actions over Nord Security's auto-renewal billing."
+            ]
+          ]
         },
         {
           "id": "keeper",
@@ -1169,7 +1562,13 @@
             "your encrypted vault",
             "account, device and usage data"
           ],
-          "detail": "Vaults are encrypted, but the apps are closed source."
+          "detail": "Vaults are encrypted, but the apps are closed source.",
+          "history": [
+            [
+              "2017",
+              "Sued Ars Technica and its reporter over an article about a security flaw Google researchers found in Keeper's browser extension."
+            ]
+          ]
         },
         {
           "id": "dashlane",
@@ -1178,10 +1577,17 @@
           "collects": "Closed-source apps, so you have to take its security on trust.",
           "abbr": "Da",
           "sees": [
-            "your encrypted vault",
-            "account, device and usage data"
+            "your email and devices",
+            "usage analytics",
+            "your encrypted vault"
           ],
-          "detail": "Vaults are encrypted, but you have to trust closed-source apps to keep them that way."
+          "detail": "Vaults are end-to-end encrypted and the mobile apps' code has been public since 2022, but the account, device and usage data sit with Dashlane.",
+          "history": [
+            [
+              "2025",
+              "Ended its free plan."
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1244,15 +1650,23 @@
           "name": "Google Authenticator",
           "by": "Google",
           "collects": "Cloud sync backs your codes up to your Google account.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "your 2FA secrets, if cloud sync is on",
             "your Google Account"
           ],
-          "detail": "Cloud backup isn't end-to-end encrypted, so anyone who gets into your Google Account gets your codes too."
+          "detail": "Cloud backup isn't end-to-end encrypted, so anyone who gets into your Google Account gets your codes too.",
+          "history": [
+            [
+              "2023",
+              "Launched cloud sync without end-to-end encryption; researchers showed Google could see the secrets."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "authy",
@@ -1264,7 +1678,21 @@
             "your 2FA secrets, in an encrypted backup",
             "device data"
           ],
-          "detail": "Twilio confirmed in 2024 that attackers obtained 33 million Authy phone numbers."
+          "detail": "Your 2FA backups are tied to your phone number, which makes you a SIM-swap target, and Twilio holds that link.",
+          "history": [
+            [
+              "2022",
+              "Twilio staff were phished and attackers reached some Authy accounts."
+            ],
+            [
+              "2024",
+              "Attackers used an unsecured endpoint to pull 33 million Authy phone numbers."
+            ],
+            [
+              "2024",
+              "Twilio shut down the desktop app."
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1315,78 +1743,195 @@
           "name": "NordVPN",
           "by": "Nord Security",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": [
-            "NordVPN privacy policy",
-            "https://nordvpn.com/privacy-policy/"
-          ],
           "sees": [
-            "every connection you make, in principle",
-            "your payment details and email"
+            "your real IP and every site you visit, in real time (logged or not is on trust)",
+            "your payment details and email",
+            "your billing and renewal history"
           ],
-          "detail": "A VPN sees what your ISP used to see. You're trusting its no-logs promise and its audits."
+          "detail": "You're trusting a company whose trust has taken real hits. NordVPN shares owners with Tesonet, the Lithuanian group behind the Oxylabs web-scraping and residential-proxy business. NordVPN says no user data is shared, and its no-logs policy has passed audits.",
+          "history": [
+            [
+              "2018",
+              "A rented server in Finland was breached through the data centre's management tool; NordVPN didn't disclose it until October 2019, after it surfaced on Twitter."
+            ],
+            [
+              "2019",
+              "UK ad regulator banned a NordVPN TV ad for misleading 'switch off malware' claims."
+            ],
+            [
+              "2024–26",
+              "A string of US class actions accuse Nord of hiding auto-renewal and making cancelling hard."
+            ],
+            [
+              "2026",
+              "Said it could pull out of Canada if Bill C-22 forces it to log users."
+            ]
+          ],
+          "sources": [
+            [
+              "NordVPN privacy policy",
+              "https://nordvpn.com/privacy-policy/"
+            ],
+            [
+              "NordVPN's breach statement",
+              "https://nordvpn.com/blog/official-response-datacenter-breach/"
+            ],
+            [
+              "TechRadar: auto-renewal lawsuits",
+              "https://www.techradar.com/vpn/vpn-services/nordvpn-hit-with-yet-another-lawsuit-over-difficult-to-cancel-auto-renewal-subscriptions"
+            ],
+            [
+              "NordVPN",
+              "https://en.wikipedia.org/wiki/NordVPN"
+            ]
+          ]
         },
         {
           "id": "surfshark",
           "name": "Surfshark",
           "by": "Surfshark",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": [
-            "Surfshark privacy policy",
-            "https://surfshark.com/privacy"
-          ],
           "logo_mono": true,
           "sees": [
-            "every connection you make, in principle",
+            "your real IP and every site you visit, in real time (logged or not is on trust)",
             "your payment details and email"
           ],
-          "detail": "A VPN sees what your ISP used to see. You're trusting its no-logs promise."
+          "detail": "Surfshark merged with Nord Security in 2022, so it now has the same owners as NordVPN. The two brands say they run separate infrastructure. It's based in the Netherlands, an EU and intelligence-sharing country.",
+          "history": [
+            [
+              "2022",
+              "Merged with Nord Security, NordVPN's parent."
+            ],
+            [
+              "2023",
+              "Independent audit of its no-logs policy."
+            ]
+          ],
+          "sources": [
+            [
+              "Surfshark privacy policy",
+              "https://surfshark.com/privacy"
+            ],
+            [
+              "Surfshark",
+              "https://en.wikipedia.org/wiki/Surfshark_B.V."
+            ]
+          ]
         },
         {
           "id": "expressvpn",
           "name": "ExpressVPN",
           "by": "Kape",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": [
-            "ExpressVPN privacy policy",
-            "https://www.expressvpn.com/privacy-policy"
-          ],
           "sees": [
-            "every connection you make, in principle",
+            "your real IP and every site you visit, in real time (logged or not is on trust)",
             "your payment details and email"
           ],
-          "detail": "Owned by Kape, a company that earlier ran adware businesses."
+          "detail": "Owned since 2021 by Kape Technologies, formerly Crossrider, an ad platform Malwarebytes classed as adware. Kape also owns vpnMentor and Wizcase, review sites that rank Kape's own VPNs at the top.",
+          "history": [
+            [
+              "2017",
+              "Turkish police seized a server and found no logs, which supports its claim."
+            ],
+            [
+              "2021",
+              "Its CIO admitted to building hacking tools for the UAE (Project Raven) and paid a US fine. ExpressVPN kept him."
+            ],
+            [
+              "2021",
+              "Sold to Kape for about $936 million."
+            ]
+          ],
+          "sources": [
+            [
+              "ExpressVPN privacy policy",
+              "https://www.expressvpn.com/privacy-policy"
+            ],
+            [
+              "TechRadar: Project Raven",
+              "https://www.techradar.com/features/expressvpn-and-project-raven-every-fact-we-know-so-far"
+            ],
+            [
+              "Kape Technologies",
+              "https://en.wikipedia.org/wiki/Kape_Technologies"
+            ]
+          ]
         },
         {
           "id": "pia",
           "name": "Private Internet Access",
           "by": "Kape",
           "collects": "A VPN moves your trust from your ISP to the VPN company.",
-          "source": [
-            "PIA privacy policy",
-            "https://www.privateinternetaccess.com/privacy-policy"
-          ],
           "abbr": "PIA",
           "sees": [
-            "every connection you make, in principle",
+            "your real IP and every site you visit, in real time (logged or not is on trust)",
             "your payment details and email"
           ],
-          "detail": "Also owned by Kape. Its no-logs claim has held up in US court cases."
+          "detail": "PIA is US-based, so it gets US subpoenas and warrants. Its no-logs claim has twice held up in court, but since 2019 it's been owned by Kape, formerly the adware-linked Crossrider.",
+          "history": [
+            [
+              "2016",
+              "FBI subpoena returned no usable logs."
+            ],
+            [
+              "2018",
+              "A second case confirmed no logs."
+            ],
+            [
+              "2019",
+              "Bought by Kape Technologies; many longtime users left."
+            ]
+          ],
+          "sources": [
+            [
+              "PIA privacy policy",
+              "https://www.privateinternetaccess.com/privacy-policy"
+            ],
+            [
+              "Kape Technologies",
+              "https://en.wikipedia.org/wiki/Kape_Technologies"
+            ]
+          ]
         },
         {
           "id": "tunnelbear",
           "name": "TunnelBear",
           "by": "McAfee",
           "collects": "Owned by McAfee, so your trust shifts to a big security company.",
-          "source": [
-            "TunnelBear privacy policy",
-            "https://www.tunnelbear.com/privacy-policy"
-          ],
           "abbr": "TB",
           "sees": [
-            "every connection you make, in principle",
-            "your account and usage data"
+            "your real IP and every site you visit, in real time (logged or not is on trust)",
+            "your account, email and usage data"
           ],
-          "detail": "Owned by McAfee, so your traffic's trust sits with a large security company."
+          "detail": "Owned since 2018 by McAfee, a US company that sits on the IT Sector Coordinating Council, which works directly with the Department of Homeland Security. TunnelBear itself is in Toronto, so Canada's Bill C-22 would let the government order it to keep metadata for up to a year.",
+          "history": [
+            [
+              "2018",
+              "Bought by McAfee."
+            ],
+            [
+              "2025",
+              "RTINGS rated its policies poor and noted no recent published independent audits."
+            ],
+            [
+              "2026",
+              "Bill C-22 passed Canada's House of Commons and moved to the Senate."
+            ]
+          ],
+          "sources": [
+            [
+              "TunnelBear privacy policy",
+              "https://www.tunnelbear.com/privacy-policy"
+            ],
+            [
+              "McAfee public policy",
+              "https://www.mcafee.com/en-us/consumer-support/policy/legal/public-policy.html"
+            ],
+            [
+              "RTINGS review",
+              "https://rtings.com/vpn/reviews/tunnelbear/tunnelbear"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1483,7 +2028,21 @@
             "when you're online",
             "how much data you use"
           ],
-          "detail": "Without encrypted DNS or a VPN, your provider sees every domain you look up. US providers have been allowed to sell this kind of data."
+          "detail": "Without encrypted DNS or a VPN, your provider sees every domain you look up. US providers have been allowed to sell this kind of data.",
+          "history": [
+            [
+              "2017",
+              "Congress repealed FCC rules that would have required consent before ISPs sold browsing data."
+            ],
+            [
+              "2021",
+              "FTC report found major ISPs collect and share far more than people expect, including browsing data."
+            ],
+            [
+              "2024",
+              "FCC fined the big carriers nearly $200 million for selling location data."
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1505,31 +2064,42 @@
           "name": "Gboard",
           "by": "Google",
           "collects": "Typing data can be used to improve Google's predictions.",
-          "source": [
-            "How Gboard learns",
-            "https://support.google.com/gboard/answer/12373137"
-          ],
           "sees": [
             "what you type and dictate, on your phone",
             "what it learns from it, sent as model updates",
             "your searches from the keyboard"
           ],
-          "detail": "Google says raw typing stays on the device, but federated learning is on by default and sends what it learns back to Google."
+          "detail": "Google says raw typing stays on the device, but federated learning is on by default and sends what it learns back to Google.",
+          "history": [],
+          "sources": [
+            [
+              "How Gboard learns",
+              "https://support.google.com/gboard/answer/12373137"
+            ]
+          ]
         },
         {
           "id": "swiftkey",
           "name": "SwiftKey",
           "by": "Microsoft",
           "collects": "Typing data can be sent to Microsoft to improve predictions.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "your typing, if you sign in or turn on data sharing",
             "your Microsoft account"
           ],
-          "detail": "Signing in backs up your typing patterns to Microsoft's cloud."
+          "detail": "Signing in backs up your typing patterns to Microsoft's cloud.",
+          "history": [
+            [
+              "2015",
+              "A cloud-sync bug showed some users other people's word predictions, including email addresses."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1564,62 +2134,107 @@
           "by": "OpenAI",
           "collects": "Chats can be used to train models unless you opt out.",
           "logo_mono": true,
-          "source": [
-            "OpenAI privacy policy",
-            "https://openai.com/policies/privacy-policy/"
-          ],
           "sees": [
             "everything you type or upload",
             "your account and device"
           ],
-          "detail": "Chats can be used to train models unless you opt out, and are kept for a period even after you delete them."
+          "detail": "Chats can be used to train models unless you opt out, and are kept for a period even after you delete them.",
+          "history": [
+            [
+              "2023",
+              "A bug showed some users other people's chat titles and payment details."
+            ],
+            [
+              "2025",
+              "A court order in the New York Times lawsuit forced OpenAI to keep deleted chats for months."
+            ],
+            [
+              "2025",
+              "Shared chats turned up in Google search results."
+            ]
+          ],
+          "sources": [
+            [
+              "OpenAI privacy policy",
+              "https://openai.com/policies/privacy-policy/"
+            ]
+          ],
+          "gov": "OpenAI says it may refer chats to police when it believes someone is threatening serious harm to others."
         },
         {
           "id": "gemini",
           "name": "Gemini",
           "by": "Google",
           "collects": "Chats can be reviewed and used for training unless you opt out.",
-          "source": [
-            "Gemini Apps privacy hub",
-            "https://support.google.com/gemini/answer/13594961"
-          ],
           "sees": [
             "everything you type or upload",
             "your location",
             "other Google data, if you connect it"
           ],
-          "detail": "Chats can be read by human reviewers and used for training unless you turn off app activity. Reviewed chats are kept for years."
+          "detail": "Chats can be read by human reviewers and used for training unless you turn off app activity. Reviewed chats are kept for years.",
+          "history": [
+            [
+              "2025",
+              "Gave Gemini access to apps like Messages and WhatsApp on Android even with activity saving off."
+            ]
+          ],
+          "sources": [
+            [
+              "Gemini Apps privacy hub",
+              "https://support.google.com/gemini/answer/13594961"
+            ]
+          ]
         },
         {
           "id": "claude",
           "name": "Claude",
           "by": "Anthropic",
           "collects": "Chats can be used to train models unless you opt out.",
-          "source": [
-            "Anthropic privacy policy",
-            "https://www.anthropic.com/legal/privacy"
-          ],
           "sees": [
             "everything you type or upload",
             "your account and device"
           ],
-          "detail": "Chats can be used to train models unless you opt out, and are kept longer if you allow training."
+          "detail": "Chats can be used to train models unless you opt out, and are kept longer if you allow training.",
+          "history": [
+            [
+              "2025",
+              "Started training on consumer chats unless users opt out, with retention of up to five years for those who allow it."
+            ]
+          ],
+          "sources": [
+            [
+              "Anthropic privacy policy",
+              "https://www.anthropic.com/legal/privacy"
+            ]
+          ]
         },
         {
           "id": "metaai",
           "name": "Meta AI",
           "by": "Meta",
           "collects": "Since December 2025 your chats shape the ads you see, with no opt-out in most countries.",
-          "source": [
-            "Meta Privacy Policy",
-            "https://www.facebook.com/privacy/policy/"
-          ],
           "abbr": "MA",
           "sees": [
             "everything you type or say",
             "your Facebook and Instagram profile"
           ],
-          "detail": "Since December 2025, Meta uses your AI chats to target ads, with no opt-out in most countries."
+          "detail": "Since December 2025, Meta uses your AI chats to target ads, with no opt-out in most countries.",
+          "history": [
+            [
+              "2025",
+              "A 'Discover' feed published chats people didn't realise were public."
+            ],
+            [
+              "2025",
+              "Meta began using AI chats to target ads."
+            ]
+          ],
+          "sources": [
+            [
+              "Meta Privacy Policy",
+              "https://www.facebook.com/privacy/policy/"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1683,7 +2298,13 @@
             "what you download, visible to everyone in the swarm",
             "ad and usage data"
           ],
-          "detail": "Torrent traffic exposes your IP address to every peer, and the free client is ad-supported."
+          "detail": "Torrent traffic exposes your IP address to every peer, and the free client is ad-supported.",
+          "history": [
+            [
+              "2015",
+              "Bundled a cryptocurrency miner (Epic Scale) with installs."
+            ]
+          ]
         },
         {
           "id": "bittorrent",
@@ -1694,7 +2315,13 @@
             "what you download, visible to everyone in the swarm",
             "ad and usage data"
           ],
-          "detail": "Same company and same model as uTorrent."
+          "detail": "Same company and same model as uTorrent.",
+          "history": [
+            [
+              "2018",
+              "Bought by Justin Sun's Tron Foundation, which tied it to a crypto token."
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1724,33 +2351,39 @@
           "name": "VS Code",
           "by": "Microsoft",
           "collects": "Microsoft's build sends telemetry by default, on top of the open-source core.",
-          "source": [
-            "VS Code telemetry",
-            "https://code.visualstudio.com/docs/getstarted/telemetry"
-          ],
           "abbr": "VS",
           "sees": [
             "how you use the editor",
             "crash and performance data",
             "which extensions you run"
           ],
-          "detail": "Microsoft's build sends telemetry by default. You can turn most of it off in settings."
+          "detail": "Microsoft's build sends telemetry by default. You can turn most of it off in settings.",
+          "history": [],
+          "sources": [
+            [
+              "VS Code telemetry",
+              "https://code.visualstudio.com/docs/getstarted/telemetry"
+            ]
+          ]
         },
         {
           "id": "cursor",
           "name": "Cursor",
           "by": "Anysphere",
           "collects": "Sends your code to its servers to power the AI features.",
-          "source": [
-            "Cursor privacy policy",
-            "https://cursor.com/privacy"
-          ],
           "sees": [
             "your code, for AI features",
             "what you ask the AI",
             "usage data"
           ],
-          "detail": "Your code goes to Cursor's servers and model providers. Privacy Mode limits retention but has to be switched on."
+          "detail": "Your code goes to Cursor's servers and model providers. Privacy Mode limits retention but has to be switched on.",
+          "history": [],
+          "sources": [
+            [
+              "Cursor privacy policy",
+              "https://cursor.com/privacy"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1780,34 +2413,58 @@
           "name": "Windows",
           "by": "Microsoft",
           "collects": "Sends diagnostic data to Microsoft that Home editions can't fully turn off, and shows ads in Start.",
-          "source": [
-            "Microsoft Privacy Statement",
-            "https://privacy.microsoft.com/privacystatement"
-          ],
           "sees": [
             "diagnostic data, always",
             "app and feature usage",
             "your Microsoft account",
             "an advertising ID"
           ],
-          "detail": "Home editions can't turn diagnostic data off entirely, and the Start menu and lock screen show ads."
+          "detail": "Home editions can't turn diagnostic data off entirely, and the Start menu and lock screen show ads.",
+          "history": [
+            [
+              "2015",
+              "Windows 10 launched with telemetry that couldn't be fully turned off on Home editions."
+            ],
+            [
+              "2024",
+              "Recall was announced to screenshot your screen every few seconds; researchers showed it stored everything in a plain database, and Microsoft delayed it and made it opt-in."
+            ]
+          ],
+          "sources": [
+            [
+              "Microsoft Privacy Statement",
+              "https://privacy.microsoft.com/privacystatement"
+            ]
+          ]
         },
         {
           "id": "macos",
           "name": "macOS",
           "by": "Apple",
           "collects": "Closed source, so you can't check what it sends, and many features run through your Apple Account.",
-          "source": [
-            "Apple Privacy Policy",
-            "https://www.apple.com/legal/privacy/"
-          ],
           "logo_mono": true,
           "sees": [
             "your Apple Account activity",
             "analytics, if you allow it",
             "app launches checked online"
           ],
-          "detail": "Many features run through Apple's servers, and the closed source means you can't verify what's sent."
+          "detail": "Many features run through Apple's servers, and the closed source means you can't verify what's sent.",
+          "history": [
+            [
+              "2020",
+              "An Apple server outage revealed macOS checked each app you opened with Apple, unencrypted."
+            ],
+            [
+              "2025",
+              "Apple paid $95 million to settle claims Siri recorded people without the wake word."
+            ]
+          ],
+          "sources": [
+            [
+              "Apple Privacy Policy",
+              "https://www.apple.com/legal/privacy/"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1918,34 +2575,62 @@
           "name": "Stock Android",
           "by": "Google",
           "collects": "Google Play Services runs with deep system access and checks in often.",
-          "source": [
-            "Google Privacy Policy",
-            "https://policies.google.com/privacy"
-          ],
           "sees": [
             "your location",
             "which apps you use",
             "your contacts and calendar, synced",
             "device identifiers"
           ],
-          "detail": "Google Play Services runs with deep system access and reports back to Google regularly, even when your phone is idle."
+          "detail": "Google Play Services runs with deep system access and reports back to Google regularly, even when your phone is idle.",
+          "history": [
+            [
+              "2018",
+              "Vanderbilt study: an idle Android phone sent Google location data about 340 times a day."
+            ],
+            [
+              "2025",
+              "A jury ordered Google to pay $425 million for collecting app data from people who had turned tracking off."
+            ],
+            [
+              "2025",
+              "A California jury found Google used phones' cellular data in the background without consent ($314 million)."
+            ]
+          ],
+          "sources": [
+            [
+              "Google Privacy Policy",
+              "https://policies.google.com/privacy"
+            ]
+          ]
         },
         {
           "id": "ios",
           "name": "iOS",
           "by": "Apple",
           "collects": "Closed source, and Apple runs its own ad network in the App Store and News.",
-          "source": [
-            "Apple Privacy Policy",
-            "https://www.apple.com/legal/privacy/"
-          ],
           "logo_mono": true,
           "sees": [
             "your Apple Account activity",
             "App Store and News activity, for Apple's ads",
             "analytics, if you allow it"
           ],
-          "detail": "Better than most, but Apple runs its own ad network and you can't inspect the code."
+          "detail": "Better than most, but Apple runs its own ad network and you can't inspect the code.",
+          "history": [
+            [
+              "2019",
+              "Contractors listened to Siri recordings, including private moments."
+            ],
+            [
+              "2025",
+              "Apple paid $95 million to settle the Siri recording case."
+            ]
+          ],
+          "sources": [
+            [
+              "Apple Privacy Policy",
+              "https://www.apple.com/legal/privacy/"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -1988,16 +2673,29 @@
           "name": "Alexa",
           "by": "Amazon",
           "collects": "Voice requests go to Amazon's cloud; the local option was removed in 2025.",
-          "source": [
-            "Alexa privacy hub",
-            "https://www.amazon.com/alexaprivacy"
-          ],
           "sees": [
             "every request after the wake word",
             "voice recordings",
             "your smart home devices and routines"
           ],
-          "detail": "All voice requests go to Amazon's cloud since the local-processing option was removed in 2025."
+          "detail": "All voice requests go to Amazon's cloud since the local-processing option was removed in 2025.",
+          "history": [
+            [
+              "2023",
+              "FTC fined Amazon $25 million for keeping children's voice recordings."
+            ],
+            [
+              "2025",
+              "Removed the option to process requests on the device; everything now goes to the cloud."
+            ]
+          ],
+          "sources": [
+            [
+              "Alexa privacy hub",
+              "https://www.amazon.com/alexaprivacy"
+            ]
+          ],
+          "gov": "Amazon handed over Echo recordings in a 2017 Arkansas murder case once the defendant agreed."
         },
         {
           "id": "ring",
@@ -2010,7 +2708,27 @@
             "when you come and go",
             "your neighbours' activity"
           ],
-          "detail": "The FTC found in 2023 that Ring staff and contractors had access to customers' private videos."
+          "detail": "Ring's Community Requests let police ask owners for footage through Axon, a police-tech company. End-to-end encryption exists but turns off many features.",
+          "history": [
+            [
+              "2023",
+              "FTC fined Ring $5.8 million after staff and contractors watched customers' private videos."
+            ],
+            [
+              "2025",
+              "Announced a partnership with Flock, the license-plate surveillance company, then cancelled it in February 2026 after backlash."
+            ],
+            [
+              "2025",
+              "Launched 'Search Party', which uses neighbourhood cameras together to search for lost pets."
+            ]
+          ],
+          "sources": [
+            [
+              "Ring and Flock cancel partnership",
+              "https://blog.ring.com/about-ring/ring-and-flock-cancel-partnership/"
+            ]
+          ]
         }
       ],
       "alts": [
@@ -2069,7 +2787,21 @@
             "how you brake and accelerate",
             "phone contacts and messages, when paired"
           ],
-          "detail": "Carmakers have sold driving data to data brokers who passed it to insurers."
+          "detail": "Carmakers have sold driving data to data brokers who passed it to insurers.",
+          "history": [
+            [
+              "2023",
+              "Mozilla called cars the worst product category it had ever reviewed for privacy."
+            ],
+            [
+              "2024",
+              "NYT found GM sent driving data to LexisNexis and Verisk, and insurers raised drivers' rates."
+            ],
+            [
+              "2025",
+              "FTC banned GM from sharing that data for five years."
+            ]
+          ]
         }
       ],
       "alts": [
@@ -2098,7 +2830,8 @@
             "who you contacted",
             "your IP address and device"
           ],
-          "detail": "Even with encrypted content, the metadata alone can identify a source."
+          "detail": "Even with encrypted content, the metadata alone can identify a source.",
+          "history": []
         }
       ],
       "alts": [
@@ -2169,7 +2902,17 @@
             "who you send it to",
             "your email address"
           ],
-          "detail": "Files sit on WeTransfer's servers, and a 2025 terms update briefly claimed the right to use them to train AI."
+          "detail": "Files sit on WeTransfer's servers, and a 2025 terms update briefly claimed the right to use them to train AI.",
+          "history": [
+            [
+              "2019",
+              "A bug sent some users' files to the wrong recipients."
+            ],
+            [
+              "2025",
+              "New terms briefly claimed the right to use uploaded files to train AI, then were walked back."
+            ]
+          ]
         }
       ],
       "alts": [
@@ -2549,6 +3292,73 @@
         ]
       ],
       "logo": "mullvad"
+    }
+  },
+  "gov": {
+    "Google": {
+      "text": "Produced some data for about 89% of US government requests in the first half of 2024.",
+      "source": [
+        "Google transparency report",
+        "https://transparencyreport.google.com/user-data"
+      ]
+    },
+    "Microsoft": {
+      "text": "Received 27,412 law enforcement demands in the second half of 2025. It handed over account data in about 61% of them and actual content (emails, files, photos) in about 5%.",
+      "source": [
+        "Microsoft government requests report",
+        "https://www.microsoft.com/en-us/corporate-responsibility/law-enforcement-requests-report"
+      ]
+    },
+    "Apple": {
+      "text": "Provided data for about 77% of worldwide government requests for account data in the second half of 2024.",
+      "source": [
+        "Apple transparency report",
+        "https://www.apple.com/legal/transparency/"
+      ]
+    },
+    "Meta": {
+      "text": "Received 374,516 government requests in the first half of 2025 and produced some data for about 78% of them.",
+      "source": [
+        "Meta government requests report",
+        "https://transparency.meta.com/reports/government-data-requests"
+      ]
+    },
+    "Amazon": {
+      "text": "Gave Ring footage to police without the owner's consent or a warrant 11 times in the first half of 2022, under 'emergency' requests.",
+      "source": [
+        "AP via PBS",
+        "https://www.pbs.org/newshour/economy/amazon-handed-ring-doorbell-footage-to-police-without-user-consent"
+      ]
+    },
+    "Yahoo": {
+      "text": "Secretly scanned every customer's incoming email for US intelligence in 2015, as Reuters reported in 2016.",
+      "source": null
+    },
+    "Kape": {
+      "text": "Publishes transparency reports. ExpressVPN logged 155 government and legal requests in the second half of 2025 and says none produced user data.",
+      "source": [
+        "ExpressVPN transparency report",
+        "https://www.expressvpn.com/blog/transparency-report-h2-2025/"
+      ]
+    },
+    "Nord Security": {
+      "text": "NordVPN's no-logs claim rests on paid audits and has never been tested in court the way PIA's has.",
+      "source": null
+    },
+    "McAfee": {
+      "text": "McAfee sits on the IT Sector Coordinating Council, which works with the Department of Homeland Security. As a US company it must answer US warrants, subpoenas and national security letters.",
+      "source": [
+        "McAfee public policy",
+        "https://www.mcafee.com/en-us/consumer-support/policy/legal/public-policy.html"
+      ]
+    },
+    "Your carrier": {
+      "text": "US carriers must build wiretap access for police under CALEA. In 2024, Chinese hackers broke into those same wiretap systems.",
+      "source": null
+    },
+    "Your ISP": {
+      "text": "Your ISP answers subpoenas for who had which IP address, and in the US it must support police wiretaps under CALEA.",
+      "source": null
     }
   }
 }
