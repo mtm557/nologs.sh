@@ -31,7 +31,7 @@ def by_name(items, key="name"):
 d["categories"] = by_name(d["categories"])
 for _c in d["categories"]:
     _c["apps"] = by_name(_c["apps"])
-    _c["alts"] = by_name(_c["alts"])
+    _c["alts"] = sorted(by_name(_c["alts"]), key=lambda a: bool(a.get("flag")))  # not-recommended go last
 d["extensions"] = by_name(d["extensions"])
 for _x in d["extensions"]:
     _x["items"] = by_name(_x["items"])
@@ -39,7 +39,7 @@ d["swaps"] = by_name(d.get("swaps", []), "from")
 d["tools"] = by_name(d.get("tools", []))
 d["settings"] = by_name(d.get("settings", []), "platform")
 d["brokers"] = by_name(d.get("brokers", []))
-d["not_recommended"] = by_name(d.get("not_recommended", []))
+CONCERNS = d.get("concerns", {})
 # left in the order written on purpose: maxsetup (a step-by-step stack), monitor.watch, monitor.log (newest first)
 site = d["site"]
 e = lambda s: html.escape(str(s), quote=True)
@@ -108,11 +108,12 @@ total = 0
 fno = 0
 for c in d["categories"]:
     alts = [a for a in c["alts"] if not a.get("link")]
+    n_ok = sum(1 for a in alts if not a.get("flag"))
     if not alts:
         continue
     cid = c["id"]
     assert SAFE.match(cid), cid
-    side_cats.append(f'<li><label><input type="radio" name="cat" id="c-{cid}" class="vh"><span>{e(c["name"])}</span><i>{len(alts)}</i></label></li>')
+    side_cats.append(f'<li><label><input type="radio" name="cat" id="c-{cid}" class="vh"><span>{e(c["name"])}</span><i>{n_ok}</i></label></li>')
     pick_css.append(f"body:has(#c-{cid}:checked) #list .grp:not([data-cat={cid}]){{display:none!important}}")
     cols = []
     for ap in c["apps"]:
@@ -125,6 +126,13 @@ for c in d["categories"]:
     replaces = ", ".join(a["name"] for a in c["apps"][:3]) + ("…" if len(c["apps"]) > 3 else "")
     items = []
     for a in alts:
+        if a.get("flag"):
+            cn = CONCERNS[a["flag"]]
+            items.append(
+                f'<article class="it nope" data-flag="{e(a["flag"])}"><div class="hd"><h3>{logo(a.get("id"))}<span>{e(a["name"])}</span></h3>'
+                f'<p class="st"><span class="no">NOT RECOMMENDED</span><span class="why" tabindex="0" aria-describedby="tip-{e(a.get("id"))}">why?'
+                f'<span class="tip" role="tooltip" id="tip-{e(a.get("id"))}">{e(cn["short"])} <a href="#nr-{e(a["flag"])}">Full story →</a></span></span></p></div></article>')
+            continue
         total += 1
         gets = ", ".join(t.lower() for t in a.get("tags", [])[:4]) or str(a.get("cost", "Free")).lower()
         call = ""
@@ -139,13 +147,9 @@ for c in d["categories"]:
             + tags([a.get("effort", "easy"), a.get("cost", "Free"), HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3], REFTAG if a.get("ref") else "")
             + '</article>')
     fno += 1
-    nope = "".join(
-        f'<article class="it nope"><div class="hd"><h3>{logo(n.get("id"))}{link(n["name"], n.get("url"))}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div>'
-        f'<p class="ds">{e(n["reason"])}</p><p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in n.get("sources", []))}</p></article>'
-        for n in d.get("not_recommended", []) if n.get("category") == cid)
     groups.append(
-        f'<section class="grp" data-cat="{cid}"><h2><span><b>file_{fno:02d}</b> {e(c["name"].lower())}</span><span>{len(alts)}</span></h2>'
-        f'<ul class="col">{"".join(cols)}</ul>{"".join(items)}{nope}</section>')
+        f'<section class="grp" data-cat="{cid}"><h2><span><b>file_{fno:02d}</b> {e(c["name"].lower())}</span><span>{n_ok}</span></h2>'
+        f'<ul class="col">{"".join(cols)}</ul>{"".join(items)}</section>')
 
 # ---------- maximum isolation ----------
 mx = ['<section class="grp"><h2><span><b>file_00</b> disappear</span><span>maximum isolation · expect a learning curve</span></h2>']
@@ -232,7 +236,6 @@ mon_html = (
 
 # ---------- about ----------
 ab = site.get("about", {})
-nr = d.get("not_recommended", [])
 about_html = (
     '<section class="grp"><h2><span><b>about_01</b> what this is</span><span></span></h2>'
     f'<p class="ds">{e(site["name"])} is two things. A switching guide: tell it which big-company apps you use and it shows private alternatives, with their source code, hosting and cost laid out plainly. '
@@ -243,10 +246,13 @@ about_html = (
     '<div><dt>Business model</dt><dd>If the product is free and the company sells ads, you are the product. We look at how each one makes money.</dd></div>'
     '<div><dt>Who owns it</dt><dd>Owners decide what happens next. Ownership changes go straight onto the watchlist.</dd></div>'
     '<div><dt>No paid placement</dt><dd>Nobody can pay to be listed or to rank higher.</dd></div></dl></section>'
-    + ('<section class="grp"><h2><span><b>about_03</b> not recommended</span><span>and why</span></h2>'
-       + "".join(f'<article class="it nope"><div class="hd"><h3>{e(n["name"])}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div><p class="ds">{e(n["reason"])}</p>'
-                 f'<p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in n.get("sources", []))}</p></article>' for n in nr)
-       + '</section>' if nr else "")
+    + ('<section class="grp" id="not-recommended"><h2><span><b>about_03</b> not recommended</span><span>and why</span></h2>'
+       '<p class="ds">Some well-known names are missing on purpose. They still appear, grayed out, where you would expect them, so nobody wonders whether we forgot. Here is the full story.</p>'
+       + "".join(f'<article class="it nope" id="nr-{e(k)}"><div class="hd"><h3>{e(cn["name"])}</h3><p class="st"><span class="no">NOT RECOMMENDED</span></p></div>'
+                 f'<p class="io"><span>APPLIES TO</span><span class="ar">→</span>{e(cn.get("applies", cn["name"])).lower()}</p>'
+                 + "".join(f'<p class="ds">{e(par)}</p>' for par in cn["long"])
+                 + f'<p class="tg">{"".join(f"<a href={chr(34)}{e(u)}{chr(34)} rel={chr(34)}noreferrer noopener{chr(34)}>{e(t).upper()} ↗</a>" for t, u in cn.get("sources", []))}</p></article>' for k, cn in CONCERNS.items())
+       + '</section>' if CONCERNS else "")
     + '<section class="grp"><h2><span><b>about_04</b> who runs it</span><span></span></h2>'
     f'<p class="ds">{e(ab.get("who", ""))}</p>'
     + (f'<p class="ds">Contact: {e(ab["contact"])}</p>' if ab.get("contact") else "") + '</section>')

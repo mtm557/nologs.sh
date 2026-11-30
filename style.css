@@ -212,3 +212,23 @@ footer b{color:var(--g);font-weight:400}
 /* opening a page starts at the very top (on phones it still jumps past the sidebar to the content) */
 @media (min-width:901px){.page{scroll-margin-top:100vh}}
 @media (max-width:900px){.page{scroll-margin-top:12px}}
+
+/* not recommended: still listed where people expect them, grayed out, with the reason one hover away */
+.it.nope{opacity:1;padding:14px 0 15px}
+.it.nope h3{text-decoration:none;color:#6a6a6a;font-size:17px}
+.it.nope .lg{filter:grayscale(1) brightness(.6);opacity:.45}
+.it.nope:hover .lg{filter:grayscale(1) brightness(.6);opacity:.45}
+.it.nope .no{color:#8a6a64}
+.it.nope{position:relative}
+.it.nope:hover,.it.nope:focus-within{z-index:30}
+.why{position:static;cursor:help;color:var(--dim);border-bottom:1px dotted var(--faint);outline:none}
+.why:hover,.why:focus{color:var(--ink)}
+.tip{position:absolute;right:0;top:calc(100% - 6px);z-index:20;width:min(380px,100%);padding:12px 14px;background:#141414;border:1px solid var(--line2);border-radius:6px;
+ font:12px/1.55 var(--mono);letter-spacing:0;color:#cfcfcf;white-space:normal;text-transform:none;box-shadow:0 12px 30px rgba(0,0,0,.6);
+ opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s}
+.tip a{color:var(--g);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.why:hover .tip,.why:focus .tip,.why:focus-within .tip{opacity:1;visibility:visible;transform:none}
+body:has(#f-open:checked,#f-self:checked,#f-free:checked) #list .it.nope{display:none}
+#not-recommended .it.nope h3{color:var(--ink);font-size:19px}
+#not-recommended .it.nope{padding:20px 0 21px}
+@media (max-width:900px){.tip{left:0;right:auto;width:100%}}

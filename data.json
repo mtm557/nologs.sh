@@ -240,7 +240,8 @@
           "id": "protonmail",
           "based": "Switzerland",
           "url": "https://proton.me/mail",
-          "note": "Encrypted email from the team behind Proton VPN. Free plan, easy import from Gmail."
+          "note": "Encrypted email from the team behind Proton VPN. Free plan, easy import from Gmail.",
+          "flag": "proton"
         },
         {
           "name": "Tuta",
@@ -386,7 +387,8 @@
           "id": "protondrive",
           "based": "Switzerland",
           "url": "https://proton.me/drive",
-          "note": "Encrypted cloud storage that feels like Google Drive, with apps on every platform."
+          "note": "Encrypted cloud storage that feels like Google Drive, with apps on every platform.",
+          "flag": "proton"
         },
         {
           "name": "Filen",
@@ -481,7 +483,8 @@
           "id": "protondocs",
           "based": "Switzerland",
           "url": "https://proton.me/drive/docs",
-          "note": "Google Docs-style editing and sharing, but encrypted so Proton can't read your documents."
+          "note": "Google Docs-style editing and sharing, but encrypted so Proton can't read your documents.",
+          "flag": "proton"
         }
       ]
     },
@@ -699,7 +702,8 @@
           "id": "protoncal",
           "based": "Switzerland",
           "url": "https://proton.me/calendar",
-          "note": "Encrypted events, invites and sharing. Comes free with a Proton account."
+          "note": "Encrypted events, invites and sharing. Comes free with a Proton account.",
+          "flag": "proton"
         },
         {
           "name": "EteSync",
@@ -880,7 +884,8 @@
           "id": "protonpass",
           "based": "Switzerland",
           "url": "https://proton.me/pass",
-          "note": "Passwords, passkeys and hide-my-email aliases in one encrypted app."
+          "note": "Passwords, passkeys and hide-my-email aliases in one encrypted app.",
+          "flag": "proton"
         },
         {
           "name": "KeePassXC",
@@ -1014,7 +1019,8 @@
           "id": "protonvpn",
           "based": "Switzerland",
           "url": "https://protonvpn.com",
-          "note": "A free plan with no data cap, from the makers of Proton Mail."
+          "note": "A free plan with no data cap, from the makers of Proton Mail.",
+          "flag": "proton"
         },
         {
           "name": "Windscribe",
@@ -1060,6 +1066,19 @@
           "based": "Italy",
           "url": "https://airvpn.org",
           "note": "Run by privacy activists, with an open-source client and deep settings for power users."
+        },
+        {
+          "id": "mullvad",
+          "name": "Mullvad VPN",
+          "level": "better",
+          "effort": "easy",
+          "cost": "Paid",
+          "source": "open",
+          "url": "https://mullvad.net",
+          "tags": [],
+          "platforms": [],
+          "note": "",
+          "flag": "mullvad"
         }
       ]
     },
@@ -1909,28 +1928,6 @@
     "cost": "Paid",
     "note": "Don't want to file opt-outs one by one? Incogni sends removal requests to data brokers for you and keeps re-sending them, since brokers often list people again."
   },
-  "not_recommended": [
-    {
-      "name": "Mullvad VPN",
-      "category": "vpn",
-      "url": "https://mullvad.net",
-      "reason": "In July 2026, co-founder and co-owner Daniel Berntsson personally gave SEK 5 million to Örebropartiet, a Swedish populist party campaigning on “remigration”. Mullvad says it was a private donation and its other co-CEO said he disliked it. Part of what you pay ends up with the owners, so we don't recommend it. The VPN itself remains technically well regarded.",
-      "sources": [
-        [
-          "The Register",
-          "https://www.theregister.com/a/5275012"
-        ],
-        [
-          "Mullvad's statement",
-          "https://mullvad.net/en/blog/donation-controversy"
-        ],
-        [
-          "TechRadar",
-          "https://www.techradar.com/vpn/vpn-privacy-security/i-dont-like-that-he-made-this-donation-mullvad-ceo-reacts-to-co-founders-donation-to-controversial-swedish-populist-party"
-        ]
-      ]
-    }
-  ],
   "monitor": {
     "watch": [
       [
@@ -1955,5 +1952,57 @@
       ]
     ],
     "log": []
+  },
+  "concerns": {
+    "proton": {
+      "name": "Proton",
+      "applies": "Proton Mail, VPN, Pass, Drive, Calendar and Docs",
+      "short": "Leadership concerns. Proton's CEO publicly praised the Republican Party in 2025, and in 2026 reportedly pushed staff to adopt AI faster while brushing off a request for more security testing.",
+      "long": [
+        "In January 2025, CEO Andy Yen posted on X that Republicans, once the party of big business, had become the party of “the little guys.” Proton's official account first replied in support, then deleted that reply, called it an internal miscommunication and said the company is politically neutral.",
+        "Proton has also been folding AI into its products: a writing assistant in Proton Mail in 2024, then its Lumo chatbot in 2025. In October 2026 a leaked internal email said staff across the company would be re-interviewed about how they use AI, with results that could affect their jobs. 404 Media reported that Yen pushed engineers to adopt AI faster and called a request for more security testing “loser thinking.”",
+        "Proton apologised on October 30, 2026 and cancelled the re-interviews, but defended its wider shift toward AI-driven development. Some customers cancelled. Proton's encryption is still well regarded. Our concern is where its leadership is taking a company that holds people's most private data, so we don't recommend it."
+      ],
+      "sources": [
+        [
+          "The Intercept",
+          "https://theintercept.com/2025/01/28/proton-mail-andy-yen-trump-republicans/"
+        ],
+        [
+          "Tom's Guide",
+          "https://www.tomsguide.com/computing/vpns/proton-to-re-interview-staff-on-ai-use-and-jobs-may-be-on-the-line"
+        ],
+        [
+          "Decrypt",
+          "https://decrypt.co/382353/proton-users-revolt-ceo-calls-security-caution-loser-thinking-ai"
+        ],
+        [
+          "PrivacySavvy",
+          "https://privacysavvy.com/news/cybersecurity/proton-subscription-cancellations-ai-plans"
+        ]
+      ]
+    },
+    "mullvad": {
+      "name": "Mullvad VPN",
+      "applies": "Mullvad VPN",
+      "short": "Ownership concerns. In 2026 a co-owner personally gave SEK 5 million to a Swedish populist party campaigning on “remigration.”",
+      "long": [
+        "In July 2026, co-founder and co-owner Daniel Berntsson personally gave SEK 5 million to Örebropartiet, a Swedish populist party campaigning on “remigration”. Mullvad says it was a private donation and its other co-CEO said he disliked it. Part of what you pay ends up with the owners, so we don't recommend it. The VPN itself remains technically well regarded."
+      ],
+      "sources": [
+        [
+          "The Register",
+          "https://www.theregister.com/a/5275012"
+        ],
+        [
+          "Mullvad's statement",
+          "https://mullvad.net/en/blog/donation-controversy"
+        ],
+        [
+          "TechRadar",
+          "https://www.techradar.com/vpn/vpn-privacy-security/i-dont-like-that-he-made-this-donation-mullvad-ceo-reacts-to-co-founders-donation-to-controversial-swedish-populist-party"
+        ]
+      ]
+    }
   }
 }
