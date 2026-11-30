@@ -378,7 +378,7 @@ page = f"""<!doctype html>
 <section class="page" id="switch">
   <div class="mono" id="mono" aria-live="polite">
     <p class="m1">hello, friend.</p>
-    <p class="m2" id="m2">you didn't sign up to be watched. you just signed in.</p>
+    <p class="m2" id="m2">you didn't sign up to be watched.</p>
     <p class="m3" id="m3">tell me which apps you use. i'll show you who's on the other side, and how to shut the door.</p>
     <p class="wd">// also a watchdog: we keep checking every company listed here. if one changes its policy, gets sold or fails an audit, <a href="#monitor">we'll tell you</a>.</p>
   </div>
