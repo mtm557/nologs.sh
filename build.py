@@ -391,7 +391,7 @@ page = f"""<!doctype html>
 <style>{CSS}</style></head>
 <body><div class="shell">
 <aside>
-  <a class="brand" href="#switch"><b>{e(site["name"].split(".")[0])}<span class="g">.{e(site["name"].split(".", 1)[1])}</span></b></a>
+  <a class="brand" href="#switch" aria-label="{e(site["name"])}"><b><i class="pr" aria-hidden="true">›</i>{e(site["name"].split(".")[0])}<span class="g">.{e(site["name"].split(".", 1)[1])}</span><i class="cu" aria-hidden="true"></i></b></a>
   <nav class="pages">{nav}</nav>
   <div class="side" data-for="switch">
     <p class="count"><b id="n">{total}</b> of {total} alternatives</p>

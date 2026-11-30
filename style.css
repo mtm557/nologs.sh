@@ -310,3 +310,10 @@ footer .aff{flex-basis:100%;margin-top:6px;color:#5d5d5d;font-size:11px;line-hei
 .who .tip .hy i{font-style:normal;color:var(--g);display:inline-block;width:52px;text-indent:0}
 .who .tip .sr{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line2)}
 .who .tip .sr a{white-space:normal}
+
+/* wordmark: > nologs.sh _ */
+.brand b{display:inline-flex;align-items:baseline}
+.brand .pr{font-style:normal;color:var(--g);font-weight:700;margin-right:.45em}
+.brand .cu{display:inline-block;width:.62em;height:.18em;background:var(--g);margin-left:.4em;animation:cu 1.06s steps(1) infinite}
+@keyframes cu{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.brand .cu{animation:none}}
