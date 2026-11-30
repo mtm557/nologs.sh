@@ -123,7 +123,8 @@
           ],
           "id": "librewolf",
           "url": "https://librewolf.net",
-          "note": "Firefox with the telemetry stripped out and strict privacy defaults. Ships with uBlock Origin."
+          "note": "Firefox with the telemetry stripped out and strict privacy defaults. Ships with uBlock Origin.",
+          "pick": true
         }
       ]
     },
@@ -160,7 +161,8 @@
           "id": "duckduckgo",
           "based": "United States",
           "url": "https://duckduckgo.com",
-          "note": "The easiest swap. Searches aren't tied to a profile and there's no account."
+          "note": "The easiest swap. Searches aren't tied to a profile and there's no account.",
+          "pick": true
         },
         {
           "name": "Startpage",
@@ -187,7 +189,8 @@
           ],
           "id": "bravesearch",
           "url": "https://search.brave.com",
-          "note": "Runs on its own web index instead of renting Google's or Bing's."
+          "note": "Runs on its own web index instead of renting Google's or Bing's.",
+          "pick": true
         },
         {
           "name": "Kagi",
@@ -284,7 +287,8 @@
           "id": "tuta",
           "based": "Germany",
           "url": "https://tuta.com",
-          "note": "Encrypts more than most, including subject lines and your calendar."
+          "note": "Encrypts more than most, including subject lines and your calendar.",
+          "pick": true
         },
         {
           "name": "Fastmail",
@@ -354,7 +358,8 @@
           "id": "signal",
           "based": "United States",
           "url": "https://signal.org",
-          "note": "Encrypted texts, calls and groups that everyone can use. Even Signal can't see who you talk to."
+          "note": "Encrypted texts, calls and groups that everyone can use. Even Signal can't see who you talk to.",
+          "pick": true
         },
         {
           "name": "Session",
@@ -430,7 +435,8 @@
           "id": "filen",
           "based": "Germany",
           "url": "https://filen.io",
-          "note": "Encrypted cloud storage with a generous free plan and lifetime deals."
+          "note": "Encrypted cloud storage with a generous free plan and lifetime deals.",
+          "pick": true
         },
         {
           "name": "Syncthing",
@@ -496,7 +502,8 @@
           ],
           "id": "libreoffice",
           "url": "https://www.libreoffice.org",
-          "note": "A full office suite on your computer. Writer, Calc and Impress open your existing Office files."
+          "note": "A full office suite on your computer. Writer, Calc and Impress open your existing Office files.",
+          "pick": true
         },
         {
           "name": "Proton Docs",
@@ -590,7 +597,8 @@
           ],
           "id": "obsidian",
           "url": "https://obsidian.md",
-          "note": "Your notes are plain files on your own device. Nothing leaves it unless you turn on sync."
+          "note": "Your notes are plain files on your own device. Nothing leaves it unless you turn on sync.",
+          "pick": true
         },
         {
           "name": "Anytype",
@@ -651,7 +659,8 @@
             "Web"
           ],
           "url": "https://ente.io",
-          "note": "The closest thing to Google Photos without the scanning: automatic backup, albums, sharing and search, all encrypted before it leaves your phone. You can run the server yourself."
+          "note": "The closest thing to Google Photos without the scanning: automatic backup, albums, sharing and search, all encrypted before it leaves your phone. You can run the server yourself.",
+          "pick": true
         },
         {
           "id": "internxt",
@@ -1066,7 +1075,8 @@
           "id": "windscribe",
           "based": "Canada",
           "url": "https://windscribe.com",
-          "note": "Every app is open source, with a free plan and a built-in tracker blocker."
+          "note": "Every app is open source, with a free plan and a built-in tracker blocker.",
+          "pick": true
         },
         {
           "name": "IVPN",
@@ -1485,7 +1495,8 @@
           ],
           "id": "lineageos",
           "url": "https://lineageos.org",
-          "note": "Keeps older and non-Pixel phones updated without Google built in."
+          "note": "Keeps older and non-Pixel phones updated without Google built in.",
+          "pick": true
         },
         {
           "name": "GrapheneOS",
@@ -1613,7 +1624,8 @@
           ],
           "id": "securedrop",
           "url": "https://securedrop.org",
-          "note": "Send documents to journalists anonymously. Find an outlet's SecureDrop address and open it in Tor Browser."
+          "note": "Send documents to journalists anonymously. Find an outlet's SecureDrop address and open it in Tor Browser.",
+          "pick": true
         },
         {
           "name": "GlobaLeaks",

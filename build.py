@@ -33,7 +33,7 @@ _rank = {cid: i for i, cid in enumerate(d.get("category_order", []))}
 d["categories"] = sorted(by_name(d["categories"]), key=lambda c: _rank.get(c["id"], len(_rank)))
 for _c in d["categories"]:
     _c["apps"] = by_name(_c["apps"])
-    _c["alts"] = sorted(by_name(_c["alts"]), key=lambda a: bool(a.get("flag")))  # not-recommended go last
+    _c["alts"] = sorted(by_name(_c["alts"]), key=lambda a: (not a.get("pick"), bool(a.get("flag"))))  # staff picks first, not-recommended last
 d["extensions"] = by_name(d["extensions"])
 for _x in d["extensions"]:
     _x["items"] = by_name(_x["items"])
@@ -142,11 +142,12 @@ for c in d["categories"]:
             call = '<blockquote>You run the server, so nobody else holds the data. Budget an evening for setup.</blockquote>'
         cost = "free" if str(a.get("cost", "Free")).lower().startswith("free") else "paid"
         items.append(
-            f'<article class="it" data-src="{e(a.get("source", ""))}" data-host="{e(a.get("hosting", ""))}" data-cost="{cost}">'
+            f'<article class="it{" pick" if a.get("pick") else ""}" data-src="{e(a.get("source", ""))}" data-host="{e(a.get("hosting", ""))}" data-cost="{cost}">'
             f'<div class="hd"><h3>{logo(a.get("id"))}{link(a["name"], a.get("url"), a.get("ref"))}</h3>{status(a.get("source", ""))}</div>'
             f'<p class="io"><span>{e(replaces.upper())}</span><span class="ar">→</span>{e(gets)}</p>'
             f'<p class="ds">{e(a.get("note", ""))}</p>{call}'
-            + tags([a.get("effort", "easy"), a.get("cost", "Free"), HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3], REFTAG if a.get("ref") else "")
+            + tags([a.get("effort", "easy"), a.get("cost", "Free")], ('<span class="sp">STAFF PICK</span>' if a.get("pick") else "")
+                   + "".join(f"<span>{e(t).upper()}</span>" for t in [HOST.get(a.get("hosting"))] + a.get("platforms", [])[:3] if t) + (REFTAG if a.get("ref") else ""))
             + '</article>')
     fno += 1
     groups.append(
