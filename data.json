@@ -3,7 +3,7 @@
     "name": "nologs.sh",
     "tagline": "Swap the apps that watch you for ones that don't, and know when one goes bad.",
     "reviewed": "Nov 2026",
-    "repo": "#",
+    "repo": "https://github.com/mtm557/nologs.sh",
     "onion": "",
     "host_logs": "Fill in your host and how long it keeps server logs.",
     "support": {
