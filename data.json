@@ -3259,7 +3259,8 @@
     "url": "https://incogni.com",
     "ref": "",
     "cost": "Paid",
-    "note": "Don't want to file opt-outs one by one? Incogni sends removal requests to data brokers for you and keeps re-sending them, since brokers often list people again."
+    "note": "Don't want to file opt-outs one by one? Incogni sends removal requests to data brokers for you and keeps re-sending them, since brokers often list people again.",
+    "hidden": true
   },
   "monitor": {
     "watch": [

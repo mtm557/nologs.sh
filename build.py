@@ -226,7 +226,7 @@ for p in d["settings"]:
 hd.append('</div></section><section class="grp" id="h-brokers"><h2><span>Data brokers</span><span>get your details taken down</span></h2>')
 bs = d.get("broker_service")
 incogni_card = ""
-if bs:
+if bs and not bs.get("hidden"):  # set "hidden": false in data.json to bring the Incogni card back
     wide = find("logos", f'{bs.get("logo", "")}.png')
     img = f'<img class="wide" src="data:image/png;base64,{b64(wide)}" alt="{e(bs["name"])}" height="24">' if wide else f'<b>{e(bs["name"])}</b>'
     href, rel = (bs["ref"], "sponsored noreferrer noopener") if bs.get("ref") else (bs.get("url", "#"), "noreferrer noopener")
