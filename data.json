@@ -1609,6 +1609,23 @@
       ],
       "alts": [
         {
+          "name": "Vaultwarden",
+          "level": "better",
+          "effort": "hard",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "selfhost",
+          "tags": [
+            "Self-hosted",
+            "End-to-end encrypted",
+            "Audited"
+          ],
+          "id": "vaultwarden",
+          "url": "https://github.com/dani-garcia/vaultwarden",
+          "pick": true,
+          "note": "A lightweight, community-built server you run yourself, so your vault never touches Bitwarden's cloud. It works with the Bitwarden apps and browser extensions you already know. Licensed AGPL-3.0, with published security audits."
+        },
+        {
           "name": "Bitwarden",
           "level": "basic",
           "effort": "easy",
@@ -1622,7 +1639,8 @@
           "id": "bitwarden",
           "based": "United States",
           "url": "https://bitwarden.com",
-          "note": "Works on every device and browser, with a generous free plan. You can also run your own server."
+          "note": "Works on every device and browser, with a generous free plan. You can also run your own server.",
+          "flag": "bitwarden"
         },
         {
           "name": "Proton Pass",
@@ -3309,6 +3327,36 @@
         ]
       ],
       "logo": "mullvad"
+    },
+    "bitwarden": {
+      "name": "Bitwarden",
+      "applies": "Bitwarden",
+      "logo": "bitwarden",
+      "short": "Licensing concerns. Since October 2026, the apps Bitwarden ships through app stores and its website use a commercial license, not the open-source GPL.",
+      "long": [
+        "In October 2024, Bitwarden added a dependency under a non-free license that meant the desktop app could no longer be built as free software. After a backlash it called this a packaging bug and moved the code back under GPLv3.",
+        "In 2026 the company changed leadership without announcing it: the longtime CEO moved to an advisory role and was replaced by an executive with a private-equity and acquisitions background. The “always free” wording briefly disappeared from its pricing page, then came back.",
+        "In October 2026, Bitwarden moved the official builds in app stores, browser extension stores and on its website to its commercial Bitwarden License. A GPLv3 version stays on GitHub, but new features can be commercial-only, so the two versions may drift apart. Bitwarden says self-hosting and compatible servers aren't affected.",
+        "Your vault is still end-to-end encrypted and the apps still work. We've grayed it out because the open-source promise that made it the default pick is now conditional. If you like Bitwarden's apps, run them against your own Vaultwarden server instead of Bitwarden's cloud."
+      ],
+      "sources": [
+        [
+          "The Register: SDK licence drama, 2024",
+          "https://www.theregister.com/2024/10/24/bitwarden_foss_doubts/"
+        ],
+        [
+          "The Register: back to GPLv3",
+          "https://www.theregister.com/2024/11/04/bitwarden_gpls_password_manager/"
+        ],
+        [
+          "It's FOSS: quiet changes at Bitwarden, May 2026",
+          "https://itsfoss.com/news/bitwarden-quiet-changes/"
+        ],
+        [
+          "Linuxiac: official builds move to commercial license, Oct 2026",
+          "https://linuxiac.com/bitwarden-moves-official-app-builds-to-commercial-license-keeps-gplv3-version/"
+        ]
+      ]
     }
   },
   "gov": {
