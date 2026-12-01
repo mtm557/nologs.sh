@@ -472,7 +472,7 @@ page = f"""<!doctype html>
 {chr(10).join(ext)}
 </section>
 <section class="page" id="harden">
-  <div class="intro"><h1>Not ready to leave? Then don't make it easy for them.</h1><p>You don't have to switch everything. These make the apps you keep leak less.</p></div>
+  <div class="intro"><h1>Not ready to leave? Then don't make it easy for them.</h1><p>You don't need to replace everything at once. These settings limit how much data the apps you keep can collect.</p></div>
 {chr(10).join(hd)}
 </section>
 <section class="page" id="receipts">
