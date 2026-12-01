@@ -468,7 +468,7 @@ page = f"""<!doctype html>
 {mon_html}
 </section>
 <section class="page" id="extensions">
-  <div class="intro"><h1>Every extension is a stranger in your browser.</h1><p>These are the few we'd let in. Each one can read what you read, so each one earned it.</p></div>
+  <div class="intro"><h1>Every extension is a stranger in your browser.</h1><p>Prevent browser leaks, and kill tracking and ads before they start.</p></div>
 {chr(10).join(ext)}
 </section>
 <section class="page" id="harden">
