@@ -1609,6 +1609,23 @@
       ],
       "alts": [
         {
+          "name": "AliasVault",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "canselfhost",
+          "tags": [
+            "End-to-end encrypted",
+            "Email aliases",
+            "EU-based"
+          ],
+          "id": "aliasvault",
+          "url": "https://www.aliasvault.net",
+          "pick": true,
+          "note": "A password manager with its own email alias server built in, so every account gets a unique password and a unique address that can't be linked back to you. End-to-end encrypted, open source and free, with browser extensions and iOS and Android apps. Use the hosted version or run it yourself."
+        },
+        {
           "name": "Vaultwarden",
           "level": "better",
           "effort": "hard",
@@ -1622,7 +1639,6 @@
           ],
           "id": "vaultwarden",
           "url": "https://github.com/dani-garcia/vaultwarden",
-          "pick": true,
           "note": "A lightweight, community-built server you run yourself, so your vault never touches Bitwarden's cloud. It works with the Bitwarden apps and browser extensions you already know. Licensed AGPL-3.0, with published security audits."
         },
         {
