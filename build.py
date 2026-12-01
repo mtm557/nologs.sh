@@ -266,7 +266,7 @@ form_html = ((f'<form class="nl" method="{e(nl.get("method", "post"))}" action="
 mon_html = (
     '<section class="mn-card" id="signup">'
     '<div class="mn-main"><p class="mn-status"><i></i>waitlist open · alerts start at launch</p>'
-    '<h3>Get one email when something you use gets worse.</h3>'
+    '<h3>Get one email when something you use is compromised.</h3>'
     '<p class="mn-sub">No digest, no marketing. Only a changed policy, a failed audit, a sale or a breach.</p>'
     + form_html + '</div>'
     '<ul class="mn-promise"><li><b>alerts only</b>your email is never sold or shared</li><li><b>plain text</b>no tracking pixels, no tracked links</li>'
