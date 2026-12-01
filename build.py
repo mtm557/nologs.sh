@@ -366,6 +366,9 @@ sp_rows = []
 for label, key, host in [("Buy me a coffee", "buymeacoffee", "buymeacoffee.com"), ("Liberapay", "liberapay", "liberapay.com")]:
     if sup.get(key) and sup[key] != "#":
         sp_rows.append(f'<li><span>{label}</span><a href="{e(sup[key])}" rel="noreferrer noopener">{host} →</a></li>')
+if sup.get("kofi"):
+    sp_rows.insert(0, f'<li><span>Ko-fi</span><div class="addr"><a href="{e(sup["kofi"])}" rel="noreferrer noopener">{e(sup["kofi"].split("//", 1)[-1])} →</a>'
+                      '<small>card or PayPal, no crypto needed. Ko-fi\'s own site uses cookies and analytics.</small></div></li>')
 for label, key, note in [("Monero (XMR)", "monero", "private: amounts and addresses stay hidden"),
                          ("Ethereum (ETH)", "ethereum", "public: every donation is visible on the blockchain")]:
     if sup.get(key):
