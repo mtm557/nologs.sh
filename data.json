@@ -1391,6 +1391,23 @@
       ],
       "alts": [
         {
+          "name": "CoMaps",
+          "level": "basic",
+          "effort": "easy",
+          "cost": "Free",
+          "source": "open",
+          "hosting": "offline",
+          "tags": [
+            "No ads",
+            "No tracking",
+            "Community-run"
+          ],
+          "id": "comaps",
+          "url": "https://www.comaps.app",
+          "pick": true,
+          "note": "A community-made fork of Organic Maps, started in 2025 by its own contributors over governance and profit concerns. Not-for-profit, fully offline, and it removed Organic Maps' Kayak affiliate links and Google Firebase. Preinstalled on CalyxOS and iodéOS."
+        },
+        {
           "name": "Organic Maps",
           "level": "basic",
           "effort": "easy",
@@ -1403,7 +1420,7 @@
           ],
           "id": "organicmaps",
           "url": "https://organicmaps.app",
-          "note": "Download maps once and navigate fully offline. Great for hiking and travel."
+          "note": "The original. Still works offline, but it's run by Organic Maps OÜ, a for-profit company, and it added Kayak affiliate links. Many of its contributors left to start CoMaps in 2025."
         },
         {
           "name": "OpenStreetMap",
