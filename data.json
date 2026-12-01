@@ -526,20 +526,19 @@
           "pick": true
         },
         {
-          "name": "Fastmail",
+          "name": "Posteo",
           "level": "better",
           "effort": "easy",
           "cost": "Paid",
-          "source": "closed",
           "tags": [
-            "No ads",
-            "Custom domains",
-            "Masked email"
+            "Anonymous signup",
+            "Anonymous payment",
+            "Green energy"
           ],
-          "id": "fastmail",
-          "based": "Australia",
-          "url": "https://www.fastmail.com",
-          "note": "Fast, polished paid email with no ads or tracking. Not end-to-end encrypted, so it trades some privacy for convenience."
+          "id": "posteo",
+          "based": "Germany",
+          "url": "https://posteo.de/en",
+          "note": "€1 a month, with no ads and no tracking. Sign up without giving your name, and pay anonymously, even with cash by post. Mail is stored encrypted, but it isn't end-to-end encrypted by default; add PGP if you need that."
         }
       ]
     },
