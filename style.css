@@ -331,3 +331,47 @@ footer .aff{flex-basis:100%;margin-top:6px;color:#5d5d5d;font-size:11px;line-hei
 .sgf .sgn{color:var(--faint);margin:0}
 .sgf button{justify-self:start;font:12px var(--mono);color:#0b0b0b;background:var(--g);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
 .sg+footer{margin-top:20px}
+
+/* ---- monitor page ---- */
+.mn-card{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;margin:26px 0 8px;padding:28px;border:1px solid var(--line2);border-radius:12px;background:linear-gradient(180deg,rgba(95,242,160,.045),rgba(95,242,160,0) 60%),#0c0c0c;box-shadow:0 0 0 1px rgba(95,242,160,.06) inset}
+.mn-status{display:inline-flex;align-items:center;gap:8px;font:11px var(--mono);letter-spacing:.06em;color:var(--g);border:1px solid rgba(95,242,160,.3);border-radius:99px;padding:4px 10px;margin-bottom:16px}
+.mn-status i{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);animation:mnp 2.4s ease-in-out infinite}
+@keyframes mnp{50%{opacity:.35}}
+.mn-card h3{font:600 24px/1.25 var(--mono);letter-spacing:-.02em;color:var(--ink);max-width:22ch}
+.mn-sub{color:var(--dim);font-size:14px;line-height:1.6;margin-top:8px;max-width:52ch}
+.mn-card .nl{margin-top:20px}
+.mn-card .nl .chips{margin-bottom:0}
+.mn-promise{list-style:none;display:grid;gap:14px;align-content:start;padding-left:24px;border-left:1px solid var(--line2);font-size:12px;line-height:1.55;color:var(--faint)}
+.mn-promise b{display:block;color:var(--g);font-weight:400;font-size:12px;margin-bottom:2px}
+.mn-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mn-steps li{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:6px;align-content:start}
+.mn-steps i{font-style:normal;font-size:11px;color:var(--g);letter-spacing:.1em}
+.mn-steps b{font:600 16px var(--mono);color:var(--ink)}
+.mn-steps span{font-size:13px;line-height:1.55;color:var(--dim)}
+.mn-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.mn-t{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:6px;align-content:start;background:#0b0b0b}
+.mn-t>i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:rgba(95,242,160,.08);color:var(--g);font-size:13px;margin-bottom:4px}
+.mn-t b{font:600 15px var(--mono);color:var(--ink)}
+.mn-t p{font-size:13px;line-height:1.55;color:var(--dim)}
+.mn-t .eg{margin-top:6px;padding-top:10px;border-top:1px dashed var(--line2);font-size:12px;color:var(--faint)}
+.mn-t .eg span{display:block;color:var(--g);opacity:.85}
+.mn-mail{margin-top:16px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;max-width:720px;font-size:13px}
+.mn-mail .mh{padding:12px 18px;border-bottom:1px solid var(--line2);background:#111;color:var(--ink)}
+.mn-mail .mh span{color:var(--faint);margin-right:12px;font-size:11px;letter-spacing:.08em}
+.mn-mail dl{padding:6px 18px 10px}
+.mn-mail dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mn-mail dl div:last-child{border:0}
+.mn-mail dt{color:var(--faint);font-size:12px}
+.mn-mail dd{color:var(--dim);line-height:1.55}
+.mn-mail a{color:var(--g)}
+.mn-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mn-stats div{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.mn-stats b{display:block;font:600 22px var(--mono);color:var(--ink)}
+.mn-stats span{font-size:11px;color:var(--faint);letter-spacing:.06em}
+.mn-empty{margin-top:14px;font-size:13px;color:var(--faint)}
+@media (max-width:900px){.mn-card{grid-template-columns:1fr;padding:20px;gap:22px}.mn-promise{padding:18px 0 0;border-left:0;border-top:1px solid var(--line2);grid-template-columns:1fr 1fr}.mn-steps{grid-template-columns:1fr}.mn-mail dl div{grid-template-columns:1fr;gap:2px}.mn-stats b{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.mn-status i{animation:none}}
+.mn-skip{background:transparent;border-style:dashed}
+.mn-skip>i{background:rgba(255,107,94,.08);color:var(--no)}
+.mn-card h3{font-weight:700;font-size:22px;letter-spacing:-.03em}
+@media (max-width:900px){.mn-stats b{font-size:16px}}

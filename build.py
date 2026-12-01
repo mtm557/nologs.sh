@@ -249,22 +249,51 @@ log_html = ("".join(
     + (f' <a href="{e(x["source"])}" rel="noreferrer noopener">source ↗</a>' if x.get("source") else "") + '</p></li>' for x in log)
     if log else f'<li class="none"><span>{e(site["reviewed"].lower())}</span><p>Nothing flagged yet. Alerts will show up here, newest first.</p></li>')
 form_on = bool(nl.get("action"))
-mon_html = (
-    '<section class="grp"><h2><span><b>watch_01</b> what we track</span><span>every company listed on this site</span></h2>'
-    '<dl class="kv">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in mon.get("watch", [])) + '</dl></section>'
-    '<section class="grp"><h2><span><b>watch_02</b> alert log</span><span>newest first</span></h2>'
-    f'<ul class="log">{log_html}</ul></section>'
-    '<section class="grp" id="signup"><h2><span><b>watch_03</b> join the waitlist</span><span>one email, only when it matters</span></h2>'
-    '<p class="ds">Alerts aren\'t live yet. Join the waitlist and you\'ll be first to get them. After that we\'ll write only when something you use changes for the worse: a new privacy policy, a failed audit, a sale to a new owner, a breach. No digest, no marketing, nothing else.</p>'
-    + (f'<form class="nl" method="{e(nl.get("method", "post"))}" action="{e(nl["action"])}">' if form_on else '<form class="nl off">')
+n_watch = watch_opts.count("<label>")
+EX = {"Policy changes": ("WeTransfer, Jul 2025", "new terms claimed the right to train AI on uploaded files"),
+      "Audits": ("any VPN", "a no-logs audit more than two years old, or one that's never been published"),
+      "Ownership": ("Surfshark, 2022", "merged into Nord Security, NordVPN's parent company"),
+      "Breaches and demands": ("Authy, Jul 2024", "33 million phone numbers pulled from an unsecured endpoint"),
+      "Product changes": ("Firefox, Jul 2024", "ad measurement switched on by default")}
+GLYPH = {"Policy changes": "§", "Audits": "✓", "Ownership": "$", "Breaches and demands": "!", "Product changes": "+"}
+form_html = ((f'<form class="nl" method="{e(nl.get("method", "post"))}" action="{e(nl["action"])}">' if form_on else '<form class="nl off">')
     + f'<label class="em"><span>email</span><input type="email" name="{e(nl.get("email_field", "email"))}" required autocomplete="email" placeholder="you@example.com"{"" if form_on else " disabled"}></label>'
     '<input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="waitlist">'
     '<fieldset><legend>watch</legend><div class="chips"><label><input type="radio" name="scope" value="all" class="vh" checked><span>everything listed</span></label>'
     '<label><input type="radio" name="scope" value="some" class="vh"><span>only what I pick</span></label></div>'
     f'<div class="chips pickw">{watch_opts}</div></fieldset>'
-    f'<button type="submit"{"" if form_on else " disabled"}>{"join the waitlist →" if form_on else "waitlist opens soon"}</button></form>'
-    '<ul class="promise"><li>Your email is used for alerts and nothing else. Never sold, never shared.</li><li>Signups are handled by Buttondown. You\'ll get one email to confirm it\'s really you.</li><li>Plain-text emails. No tracking pixels, no tracked links.</li>'
-    '<li>Every email has a one-click unsubscribe, and unsubscribing deletes your address.</li></ul></section>')
+    f'<button type="submit"{"" if form_on else " disabled"}>{"join the waitlist →" if form_on else "waitlist opens soon"}</button></form>')
+mon_html = (
+    '<section class="mn-card" id="signup">'
+    '<div class="mn-main"><p class="mn-status"><i></i>waitlist open · alerts start at launch</p>'
+    '<h3>Get one email when something you use gets worse.</h3>'
+    '<p class="mn-sub">No digest, no marketing. Only a changed policy, a failed audit, a sale or a breach.</p>'
+    + form_html + '</div>'
+    '<ul class="mn-promise"><li><b>alerts only</b>your email is never sold or shared</li><li><b>plain text</b>no tracking pixels, no tracked links</li>'
+    '<li><b>one-click out</b>unsubscribing deletes your address</li><li><b>via Buttondown</b>you confirm once, by email</li></ul></section>'
+
+    '<section class="grp" id="mn-how"><h2><span><b>watch_01</b> how it works</span></h2><ol class="mn-steps">'
+    f'<li><i>01</i><b>we check</b><span>All {n_watch} apps on this site, every week: policies, audits, owners, incidents.</span></li>'
+    '<li><i>02</i><b>we confirm</b><span>Every change is read in full and checked against a primary source before it counts.</span></li>'
+    '<li><i>03</i><b>you hear once</b><span>One short email saying what changed, why it matters and what to switch to.</span></li></ol></section>'
+
+    '<section class="grp" id="mn-what"><h2><span><b>watch_02</b> what we watch</span><span>real past examples</span></h2><div class="mn-tiles">'
+    + "".join(f'<div class="mn-t"><i>{GLYPH.get(k, "·")}</i><b>{e(k)}</b><p>{e(v)}</p>'
+              + (f'<p class="eg"><span>e.g. {e(EX[k][0])}</span>{e(EX[k][1])}</p>' if k in EX else "") + '</div>'
+              for k, v in mon.get("watch", []))
+    + '<div class="mn-t mn-skip"><i>×</i><b>What we skip</b><p>Rumours, hot takes and anything without a primary source. If we can\'t link to it, we don\'t send it.</p></div></div></section>'
+
+    '<section class="grp" id="mn-eg"><h2><span><b>watch_03</b> what an alert looks like</span><span>example</span></h2>'
+    '<div class="mn-mail"><div class="mh"><span>subject</span>WeTransfer changed its terms of service</div>'
+    '<dl><div><dt>what</dt><dd>New terms gave WeTransfer the right to use files you upload to train AI.</dd></div>'
+    '<div><dt>why it matters</dt><dd>Anything you send through it could end up inside a model. The wording was walked back days later, after a backlash.</dd></div>'
+    '<div><dt>what to do</dt><dd>Send files with <a href="#c-sharing">OnionShare</a> instead. It goes straight from your computer to theirs.</dd></div>'
+    '<div><dt>source</dt><dd>wetransfer.com/legal/terms · Jul 2025</dd></div></dl></div></section>'
+
+    '<section class="grp" id="mn-log"><h2><span><b>watch_04</b> alert log</span><span>newest first</span></h2>'
+    f'<div class="mn-stats"><div><b>{n_watch}</b><span>apps watched</span></div><div><b>{len(log)}</b><span>alerts sent</span></div><div><b>{e(site["reviewed"])}</b><span>last full review</span></div></div>'
+    + (f'<ul class="log">{log_html}</ul>' if log else '<p class="mn-empty">Nothing flagged yet. When something is, it shows up here and in your inbox.</p>')
+    + '</section>')
 
 # ---------- bottom of the main page: the watchdog and the data broker shortcut ----------
 home_extra = (
@@ -410,7 +439,7 @@ page = f"""<!doctype html>
   <div class="side" data-for="harden"><p class="count">keep your apps, leak less</p><h4>ON THIS PAGE</h4><ul class="cats">
     <li><a href="#h-swaps"><span>Quick swaps</span><i>{len(d["swaps"])}</i></a></li><li><a href="#h-tools"><span>Tools</span><i>{len(d["tools"])}</i></a></li>
     <li><a href="#h-settings"><span>Settings</span><i>{len(d["settings"])}</i></a></li><li><a href="#h-brokers"><span>Data brokers</span><i>{len(d["brokers"]) + (1 if bs else 0)}</i></a></li></ul></div>
-  <div class="side" data-for="monitor"><p class="count">watching every company here</p><h4>ON THIS PAGE</h4><ul class="cats"><li><a href="#signup"><span>Get the alert</span><i>→</i></a></li></ul></div>
+  <div class="side" data-for="monitor"><p class="count">watching every company here</p><h4>ON THIS PAGE</h4><ul class="cats"><li><a href="#signup"><span>Get the alert</span><i>→</i></a></li><li><a href="#mn-how"><span>How it works</span><i>→</i></a></li><li><a href="#mn-what"><span>What we watch</span><i>→</i></a></li><li><a href="#mn-eg"><span>Example alert</span><i>→</i></a></li><li><a href="#mn-log"><span>Alert log</span><i>→</i></a></li></ul></div>
   <div class="side" data-for="about"><p class="count">what this is, and who</p></div>
   <div class="side" data-for="receipts"><p class="count">proof, not promises</p></div>
   <div class="side" data-for="support"><p class="count">thank you</p></div>
@@ -435,7 +464,7 @@ page = f"""<!doctype html>
 
 </section>
 <section class="page" id="monitor">
-  <div class="intro"><h1>Trust, but keep checking.</h1><p>A private app today can be sold, rewrite its policy or fail an audit tomorrow. {e(site["name"])} watches every company it recommends and tells you when one slips.</p></div>
+  <div class="intro"><h1>Trust, but keep checking.</h1><p>A private app today can be sold, rewrite its policy or fail an audit tomorrow. We watch every company we recommend and tell you when one slips.</p></div>
 {mon_html}
 </section>
 <section class="page" id="extensions">
