@@ -348,7 +348,11 @@ aside ul.cats li label:has(:checked){background:var(--ink);border-color:var(--in
 aside ul.cats li i{margin-left:4px}
 aside h4{margin:14px 2px 8px}
 .count{margin:0 2px 8px}
-aside .apps{padding:0}
+aside .apps{padding:0 0 4px;max-height:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+aside .apps::-webkit-scrollbar{display:none}
+aside .apps label{flex:none}
+body:has(#appsall:checked) aside .apps{flex-wrap:wrap;overflow:visible}
+nav.pages,aside ul.cats{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
 .togs{grid-template-columns:1fr 1fr;gap:0 10px}.tog{padding:6px 2px;font-size:13px}
 .acts{margin:10px 2px 0}.coffee{margin:14px 2px 0}
 main{padding-top:18px}
