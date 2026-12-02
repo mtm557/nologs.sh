@@ -120,7 +120,7 @@ html:not(.js) .win{display:none}html:not(.js) .hero{grid-template-columns:1fr}
 #list .grp,#max .grp,#extensions .grp,#h-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 #list .grp>:not(.it),#list .grp>.it.nope,#max .grp>:not(.it),#extensions .grp>:not(.it),#h-tools>:not(.it){grid-column:1/-1}
 #list .grp>h2,#max .grp>h2,#extensions .grp>h2,#h-tools>h2{margin-bottom:2px}
-.it{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.it{position:relative;background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
 .it:not(.nope):hover{transform:translateY(-3px);box-shadow:var(--lift)}
 .it+.it{margin-top:0}
 #harden .it,#about .it,#monitor .it{margin-top:12px}
@@ -142,7 +142,7 @@ blockquote{padding:2px 0 2px 12px;border-left:2px solid var(--g);font-size:14px;
 .tg a{font-size:12px;color:var(--gt)}
 .tg .go{margin-left:auto;font-weight:500}
 .tg .refl{margin-left:auto;color:var(--faint);text-decoration:underline;text-underline-offset:3px}.tg .refl:hover{color:var(--ink)}
-.it.pick{box-shadow:0 0 0 2px var(--g),0 14px 34px -20px var(--g)}
+.it.pick::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--g);pointer-events:none}
 .empty{padding:48px 0;color:var(--faint)}
 
 /* what they see */
